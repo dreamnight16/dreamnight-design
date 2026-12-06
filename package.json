@@ -6,6 +6,11 @@
   "author": "DreamNight",
   "style": "css/dndl.css",
   "main": "js/dndl.js",
+  "scripts": {
+    "build": "node scripts/build-tokens.mjs --write",
+    "check": "node scripts/build-tokens.mjs --check",
+    "test": "npm run check"
+  },
   "files": [
     "css",
     "js",
@@ -13,6 +18,8 @@
     "language",
     "system",
     "docs",
+    "scripts",
+    "examples",
     "index.html",
     "tokens.json",
     "LANGUAGE.md",

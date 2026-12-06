@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased
+
+### 变更
+
+- `tokens.json` 成为 CSS 自定义属性的唯一来源：新增 `css` 映射，`css/dndl.css` 的 token 块由 `scripts/build-tokens.mjs` 生成；`npm run build` 写回，`npm run check` 校验。无运行时依赖。
+- token 与文档对齐到实际渲染值：默认系统配色、五级内容色、space 步长、表达轴预设、组件圆角与偏移影；`data-theme` 从未实现，文档与示例已移除该属性。
+- token 三层文档改为实际结构：reference / system 由 `tokens.json` 生成，组件保留局部决策变量，没有全局 `--comp-*` 层。
+
+### 新增
+
+- `examples/token-gallery.html`：运行时读取 `tokens.json`，展示参考色、系统角色、四个产品配色与表达预设；控件使用 DNDL 类名，并计算正文对比度。
+
 ## 2.0.0 — 2026-12-05
 
 首个正式版本。DNDL 从单产品艺术指导升级为可迁移的通用产品设计语言。

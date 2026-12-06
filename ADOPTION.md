@@ -19,7 +19,16 @@ tokens.json
 <script src="/dndl/js/dndl.js"></script>
 ```
 
-`DNDL.init()` 会处理 reveal、camera、stagger。页面需要 `data-product` 和 `data-theme`。
+`DNDL.init()` 会处理 reveal、camera、stagger。页面用 `data-product` 选择参考配色；不写则用默认配色。`data-theme` 不是本仓库的开关——自定义品牌请覆盖 `--sys-*` 角色。
+
+### 1.1 Token 同步
+
+`tokens.json` 是 CSS 自定义属性的唯一来源。`css/dndl.css` 中 `@tokens` 标记块由脚本生成，不要手改；改完 token 后运行：
+
+```bash
+npm run build   # 重新生成 CSS 里的 token 块
+npm run check   # 校验块是否过期、映射变量是否在块外重复声明
+```
 
 ### 2. 先写对象，不先画卡片
 
@@ -40,7 +49,7 @@ tokens.json
 在根节点设置：
 
 ```html
-<body data-product="your-product" data-theme="dark">
+<body data-product="your-product">
 ```
 
 通过系统角色覆盖品牌：
@@ -54,7 +63,7 @@ tokens.json
 }
 ```
 
-不要把 `--ref-*` 直接写进组件。组件只引用 `--sys-*` 或 `--comp-*`。
+不要把 `--ref-*` 直接写进组件。组件只引用 `--sys-*`，以及自身局部的决策变量（例如 `.d-btn` 的 `--btn-bg`）。
 
 ### 4. 接空间与运动
 
@@ -90,6 +99,8 @@ tokens.json
 
 - `css/dndl.css` — 核心 token、组件、相机、动效。
 - `js/dndl.js` — reveal、camera、motion、toast、copy。
-- `tokens.json` — 参考 / 系统 / 组件 / 运动 / 表达轴。
+- `tokens.json` — 自定义属性唯一来源：参考 / 系统 / 产品 / 组件决策 / 运动 / 表达轴，含 CSS 映射。
+- `scripts/build-tokens.mjs` — 生成并校验 CSS token 块。
+- `examples/token-gallery.html` — 运行时读取 tokens.json 的消费者示例。
 - `LANGUAGE.md` — 语言规则。
 - `language/` — 可操作的语言规格页。

@@ -49,11 +49,11 @@ OBJECT → PROPERTY → RELATION → ACTION → SPACE
 ```
 REFERENCE  --ref-blue: #4238FF
 SYSTEM     --sys-primary: var(--ref-blue)
-COMPONENT  --comp-btn-bg: var(--sys-primary)
-STATE      --comp-btn-bg-hover: color-mix(...)
+COMPONENT  .d-btn { --btn-bg: var(--sys-primary) }
+STATE      .d-btn:hover { box-shadow: 6px 7px 0 var(--btn-edge) }
 ```
 
-命名的不是颜色，是用途。值可以换，角色不能换。完整值见 [tokens.json](tokens.json)。
+命名的不是颜色，是用途。值可以换，角色不能换。前两层由 `tokens.json` 生成到 `css/dndl.css` 的 `@tokens` 标记块；组件决策记录在 `tokens.json` 的 `components`，具体声明留在组件自己的规则里（如 `--btn-*`），没有全局 `--comp-*` 层。改完运行 `npm run build`，提交前运行 `npm run check`。
 
 ## 5. 运动规则
 
@@ -85,6 +85,8 @@ STATE      --comp-btn-bg-hover: color-mix(...)
 
 - 语言页：`language/`
 - 对象实验室：`system/`
-- 四个产品：`site/apps/{signal,shot,lab,dream}/`
+- Token 消费者示例：`examples/token-gallery.html`
+- 四个产品的验证记录：[docs/CROSS-PRODUCT.md](docs/CROSS-PRODUCT.md)
+- Token 生成：`scripts/build-tokens.mjs`（`npm run build` / `npm run check`）
 - 采用指南：[ADOPTION.md](ADOPTION.md)
 - 变更记录：[CHANGELOG.md](CHANGELOG.md)

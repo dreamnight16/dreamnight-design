@@ -13,6 +13,7 @@ Start with the information object. Its properties, relations and possible action
 
 - [Language specification](language/) — object chain, support layers, tokens, motifs, motion, expression, adoption
 - [Object lab](system/) — track, selection, run and work as real information objects
+- [Token gallery](examples/token-gallery.html) — runtime consumer of `tokens.json`; open it over HTTP, not `file://`
 - [Screenshots](docs/)
 
 ![Language](docs/preview-language.png)
@@ -33,18 +34,33 @@ Then:
 ```html
 <link rel="stylesheet" href="/dndl/css/dndl.css">
 <script src="/dndl/js/dndl.js"></script>
-<body data-product="your-product" data-theme="dark">
+<body data-product="your-product">
 ```
 
+Omit `data-product` to keep the default palette; `signal`, `shot`, `lab` and `dream` select the four reference palettes. There is no `data-theme` switch: a custom palette overrides the `--sys-*` roles (see [ADOPTION.md](ADOPTION.md)).
+
 `DNDL.init()` handles reveal, camera and stagger. Page space is driven by `.cam` layers; motion is exposed as `DNDL.motion` (`enter`, `pop`, `scale`, `press`, `expand`, `stagger`, `swap`, `draw`).
+
+## Tokens
+
+`tokens.json` is the source of truth for the CSS custom properties. `css/dndl.css` contains one generated block between the `@tokens` markers; the `css` map in `tokens.json` binds each token path to a custom property. After editing `tokens.json`:
+
+```bash
+npm run build   # regenerate the token block in css/dndl.css
+npm run check   # fail if the block is stale or a mapped property is declared elsewhere
+```
+
+The generator is dependency-free and needs Node 18 or newer.
 
 ## What is in the package
 
 | Path | Role |
 | --- | --- |
-| `css/dndl.css` | reference / system / component tokens, shape, type, colour, material, camera, motion |
+| `css/dndl.css` | generated token block, shape, type, colour, material, camera, motion, components |
 | `js/dndl.js` | reveal, camera, motion helpers, toast, copy/download |
-| `tokens.json` | machine-readable tokens and expression presets |
+| `tokens.json` | source of truth for custom properties, component decisions and expression presets |
+| `scripts/build-tokens.mjs` | writes and checks the generated block in `css/dndl.css` |
+| `examples/token-gallery.html` | runtime consumer of `tokens.json`, including a WCAG contrast check |
 | `language/` | operable specification page |
 | `system/` | information-object lab |
 | `LANGUAGE.md` | rules behind the tokens |
@@ -69,6 +85,7 @@ Then:
 - Space is per-page 2.5D, not cross-page 3D. Shared-element flight and neighbour yield are fully wired in the original SIGNAL case only.
 - Safari / Firefox / screen reader / real touch / low-end GPU / long-page performance are not fully tested.
 - Dela Gothic One is included unsubsetted. Component API is not frozen.
+- `npm run check` verifies token/CSS parity locally. This repository has no CI workflow, so the check is not enforced by a remote gate.
 
 ## License
 
