@@ -1,0 +1,40 @@
+{
+  "name": "@dreamnight/dndl",
+  "version": "2.0.0",
+  "description": "DNDL — a framework-agnostic design language for information",
+  "license": "MIT",
+  "author": "DreamNight",
+  "style": "css/dndl.css",
+  "main": "js/dndl.js",
+  "files": [
+    "css",
+    "js",
+    "assets",
+    "language",
+    "system",
+    "docs",
+    "index.html",
+    "tokens.json",
+    "LANGUAGE.md",
+    "ADOPTION.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "README.md"
+  ],
+  "keywords": [
+    "design-system",
+    "design-language",
+    "css",
+    "tokens",
+    "information-architecture",
+    "japanese-design"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/dreamnight16/dreamnight-design.git"
+  },
+  "homepage": "https://github.com/dreamnight16/dreamnight-design",
+  "engines": {
+    "node": ">=18"
+  }
+}
