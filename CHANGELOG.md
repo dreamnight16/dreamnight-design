@@ -11,6 +11,9 @@
 ### 新增
 
 - `examples/token-gallery.html`：运行时读取 `tokens.json`，展示参考色、系统角色、四个产品配色与表达预设；控件使用 DNDL 类名，并计算正文对比度。
+- Qt 与移动端 token 导出：`scripts/export-platform-tokens.mjs` 生成 `dist/qt/dndl_tokens.h`、`dist/mobile/dndl-tokens.css`、`dist/mobile/dndl-tokens.json`；`npm run build` 写入，`npm run check` 检测漂移。Qt 导出为 C++17 头文件，移动端保留同一套选择器；不引入运行时依赖。
+- `examples/qt-tokens.cpp`：不依赖 Qt 的头文件编译示例；验证 token 表、产品覆盖和表达覆盖可用。
+- `examples/mobile-tokens.html`：只加载 `dist/mobile/dndl-tokens.css`，切换产品配色并回读计算后的自定义属性；浏览器可直接验证该 token 层可解析。
 
 ## 2.0.0 — 2026-12-05
 

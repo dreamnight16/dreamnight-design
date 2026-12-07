@@ -7,8 +7,9 @@
   "style": "css/dndl.css",
   "main": "js/dndl.js",
   "scripts": {
-    "build": "node scripts/build-tokens.mjs --write",
-    "check": "node scripts/build-tokens.mjs --check",
+    "build": "node scripts/build-tokens.mjs --write && node scripts/export-platform-tokens.mjs --write",
+    "check": "node scripts/build-tokens.mjs --check && node scripts/export-platform-tokens.mjs --check",
+    "check:platform": "node scripts/export-platform-tokens.mjs --check",
     "test": "npm run check"
   },
   "files": [
@@ -20,6 +21,7 @@
     "docs",
     "scripts",
     "examples",
+    "dist",
     "index.html",
     "tokens.json",
     "LANGUAGE.md",

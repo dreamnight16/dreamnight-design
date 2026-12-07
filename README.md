@@ -14,6 +14,7 @@ Start with the information object. Its properties, relations and possible action
 - [Language specification](language/) — object chain, support layers, tokens, motifs, motion, expression, adoption
 - [Object lab](system/) — track, selection, run and work as real information objects
 - [Token gallery](examples/token-gallery.html) — runtime consumer of `tokens.json`; open it over HTTP, not `file://`
+- [Mobile token example](examples/mobile-tokens.html) — loads only the generated mobile token CSS and reads the computed values back
 - [Screenshots](docs/)
 
 ![Language](docs/preview-language.png)
@@ -21,13 +22,15 @@ Start with the information object. Its properties, relations and possible action
 
 ## Install
 
-Copy:
+For the web runtime, copy:
 
 ```
 css/dndl.css
 js/dndl.js
 tokens.json
 ```
+
+Qt and mobile token consumers can copy `dist/` instead; see [Platform exports](#platform-exports).
 
 Then:
 
@@ -46,11 +49,50 @@ Omit `data-product` to keep the default palette; `signal`, `shot`, `lab` and `dr
 `tokens.json` is the source of truth for the CSS custom properties. `css/dndl.css` contains one generated block between the `@tokens` markers; the `css` map in `tokens.json` binds each token path to a custom property. After editing `tokens.json`:
 
 ```bash
-npm run build   # regenerate the token block in css/dndl.css
-npm run check   # fail if the block is stale or a mapped property is declared elsewhere
+npm run build   # regenerate css/dndl.css and dist/ platform exports
+npm run check   # fail if any generated output is stale or a mapped property is declared elsewhere
 ```
 
 The generator is dependency-free and needs Node 18 or newer.
+
+## Platform exports
+
+The same `tokens.json` drives three non-web artifacts. They are generated, committed, and checked by `npm run check`:
+
+| Path | Consumer | Shape |
+| --- | --- | --- |
+| `dist/qt/dndl_tokens.h` | Qt / C++17 | Header-only `dndl::tokens` namespace with typed constants, a base table, and product/expression override sets. Values that use `var()` are resolved. |
+| `dist/mobile/dndl-tokens.css` | Mobile WebView / browser | The same eight selectors as the web token block. Aliases stay as `var()`; set `data-product` or `data-expression` on the root element. |
+| `dist/mobile/dndl-tokens.json` | JS, TypeScript, native bridge | `selectors` map with resolved values; no browser CSS engine needed. |
+
+Qt example — the header is data, not a Qt binding, so no Qt headers or runtime are required:
+
+```cpp
+#include "dndl_tokens.h"
+
+auto background = dndl::tokens::kSysBg;
+auto shotBackground = dndl::tokens::productValue("shot", "--sys-bg");
+auto petalRadius = dndl::tokens::value("--shape-petal");
+```
+
+```bash
+g++ -std=c++17 -Wall -Wextra -Wpedantic -I dist/qt examples/qt-tokens.cpp -o dndl-qt-tokens
+./dndl-qt-tokens
+```
+
+Mobile example:
+
+```html
+<link rel="stylesheet" href="dist/mobile/dndl-tokens.css">
+<body data-product="shot">
+```
+
+Compatibility boundaries:
+
+- Generated from `tokens.json` version `2.0.0`; rerun `npm run build` after changing tokens. `npm run check` fails on missing, stale, or hand-edited generated files.
+- Qt export requires C++17. It exposes values as `std::string_view`; colors are hex or `rgba()`, spacing and durations carry `px`/`ms`, and composite values such as `--shape-petal` remain CSS strings. The consumer converts them to `QColor`, numbers, or QSS. No QSS or QML export is generated: Qt Style Sheets have no custom-property layer, and widget selectors would add an API the tokens do not define.
+- Mobile CSS is a token layer, not component CSS. It needs a CSS custom-property engine and is not a native widget theme.
+- No Swift, Kotlin, Flutter, React Native, or QML binding is included. The generator has no npm runtime dependencies and writes no package outside this repository.
 
 ## What is in the package
 
@@ -60,7 +102,13 @@ The generator is dependency-free and needs Node 18 or newer.
 | `js/dndl.js` | reveal, camera, motion helpers, toast, copy/download |
 | `tokens.json` | source of truth for custom properties, component decisions and expression presets |
 | `scripts/build-tokens.mjs` | writes and checks the generated block in `css/dndl.css` |
+| `scripts/export-platform-tokens.mjs` | writes and checks the Qt header and mobile token assets |
+| `dist/qt/dndl_tokens.h` | generated C++17 token header |
+| `dist/mobile/dndl-tokens.css` | generated mobile token layer |
+| `dist/mobile/dndl-tokens.json` | generated resolved token map |
 | `examples/token-gallery.html` | runtime consumer of `tokens.json`, including a WCAG contrast check |
+| `examples/mobile-tokens.html` | browser consumer of `dist/mobile/dndl-tokens.css`; reads computed custom properties |
+| `examples/qt-tokens.cpp` | compile example for the generated Qt header |
 | `language/` | operable specification page |
 | `system/` | information-object lab |
 | `LANGUAGE.md` | rules behind the tokens |
@@ -85,7 +133,8 @@ The generator is dependency-free and needs Node 18 or newer.
 - Space is per-page 2.5D, not cross-page 3D. Shared-element flight and neighbour yield are fully wired in the original SIGNAL case only.
 - Safari / Firefox / screen reader / real touch / low-end GPU / long-page performance are not fully tested.
 - Dela Gothic One is included unsubsetted. Component API is not frozen.
-- `npm run check` verifies token/CSS parity locally. This repository has no CI workflow, so the check is not enforced by a remote gate.
+- `npm run check` verifies token/CSS parity and platform exports locally. This repository has no CI workflow, so the check is not enforced by a remote gate.
+- The Qt header example is compile-tested with g++ 16.1.0 in C++17 mode. The mobile CSS is generated and structurally validated, but real-device WebView behaviour is not tested.
 
 ## License
 
