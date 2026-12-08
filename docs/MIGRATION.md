@@ -80,6 +80,29 @@ No radius, new font family, new control height or new shadow was introduced.
    record exceptions, then migrate the next page. Never batch-refactor an
    unstable design language.
 
+## Qt and native consumers
+
+Qt has no custom-property cascade, so it cannot link `tokens.css` directly.
+`node tools/export-qt.mjs` parses the token file (comments stripped) and writes
+`dist/qt/dndl3_tokens.h`: 133 name → paper/terminal pairs, six density
+overrides and `kVersion`. The inline SVG `--d3-check-icon` is skipped on
+purpose; paint it in code instead of embedding a data URL.
+
+A Qt product resolves each token once through `d3::value("--d3-…", dark)` and
+builds its stylesheet from those values. Do not copy literal colours, heights or
+font stacks into C++; that is how the 2.0 drift started. The header is generated,
+so regenerate it instead of editing it by hand:
+
+```bash
+node tools/export-qt.mjs
+g++ -std=c++17 examples/qt-tokens.cpp -o dist/qt/qt-tokens && dist/qt/qt-tokens
+```
+
+`examples/qt-tokens.cpp` asserts the exported surface (version, canvas, signal,
+radius, compact control height and base font size). It is a compile check for
+the export, not a Qt component package: widgets, spacing and states are still
+implemented by each product.
+
 ## Known limits
 
 - This trial is a static page, not yet wired into the Astro build. That is

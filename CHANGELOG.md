@@ -56,9 +56,23 @@ to "ship a language an agent can execute consistently".
   lede at 390 px; the project sample tag no longer covers the plate title.
 - Migration trial uses the shared status marker instead of a second dot.
 
+### Post-tag hardening
+
+The `dndl-3.0.0-rc.1` tag points at `2af9962`. The commits below land after it
+and keep the same version until the final `3.0.0` release; the tag is a
+snapshot, not a moving reference.
+
+- Ink panels no longer inherit dark body text (1.96:1); selected list metadata
+  and figures reach AA in the terminal theme; the 520 px top bar uses 9 px type.
+- Tabs are 32 px high; rail index, breadcrumb, section action and topbar links
+  have at least a 28 px hit area.
+- Added `tools/export-qt.mjs` and generated `dist/qt/dndl3_tokens.h`: 133
+  tokens with paper/terminal values, 6 density overrides and `kVersion`.
+  `examples/qt-tokens.cpp` compiles against the header and asserts the surface.
+
 ### Not in this candidate
 
 - Safari/Firefox and screen-reader certification.
 - Batch migration of projects already on 2.0.
 - A JavaScript component runtime or framework adapters.
-- Qt/Flutter component packages (portable rules only).
+- Qt/Flutter component packages (portable rules and a Qt token header only).

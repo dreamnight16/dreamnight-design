@@ -12,3 +12,5 @@ DNDL2-R3/
 archive/dndl-2.0/experiments/
 screenshots/_raw/
 tools/.cache/
+dist/qt/*.exe
+examples/*.exe

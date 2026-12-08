@@ -37,10 +37,12 @@ node tools/serve.mjs 4173
 | `dndl.css` | 基础样式、22 个章节、全部核心组件 |
 | `pages.css` | 七个参考页面的产品层样式（不是固定层） |
 | `js/dndl.js` | 无依赖增强：主题、密度、Dialog、Tabs、菜单、原位展开、视差、倾斜 |
+| `dist/qt/` | 由 `tokens.css` 生成的 Qt 头文件（133 Token + 6 密度覆盖） |
+| `examples/` | 消费方最小示例：Qt 头文件编译与断言 |
 | `pages/` | 7 个参考页面：档案、浏览、工具、设置、实验、企划、组件 |
 | `assets/` | 四种字体子集、图标、原创抽象媒体 |
 | `docs/` | AI 接入、迁移、视觉验收、第三方来源、2.0 归档 |
-| `tools/` | 静态服务器、视觉回归、Token 构建与检查 |
+| `tools/` | 静态服务器、视觉回归、Token 构建与检查、Qt 导出 |
 | `screenshots/` | 真实浏览器截图与 `report.json` |
 | `migration/` | 一个真实项目的迁移验证（爱丽丝生日会 About 页） |
 | `archive/` | DNDL 1.0 源码与 2.0 发布/研究归档；只作历史资料 |
