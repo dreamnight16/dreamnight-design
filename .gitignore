@@ -1,8 +1,14 @@
+node_modules/
+reports/
+.vercel
+.env*
+.DS_Store
+Thumbs.db
+*.log
+
 .runtime-*/
 DNDL2-精修/
 DNDL2-R3/
 archive/dndl-2.0/experiments/
-node_modules/
-*.log
 screenshots/_raw/
 tools/.cache/

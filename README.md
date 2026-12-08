@@ -10,7 +10,7 @@ Arknights UI / ak-ui and QIANSI.
 | --- | --- |
 | [`dndl-3/`](dndl-3/) | DNDL 3.0: tokens, CSS, components, six reference screens plus a component index, specification, AI guide, verification tools and a real migration trial. |
 | [`archive/dndl-1.0/`](archive/dndl-1.0/) | The recovered 1.0 source (GitHub tag `v1.1.0`), kept verbatim. |
-| [`archive/dndl-2.0/`](archive/dndl-2.0/) | DNDL 2.0 frozen as experimental research: release, package, experiments and design records. |
+| [`archive/dndl-2.0/`](archive/dndl-2.0/) | DNDL 2.0 frozen as experimental research: release, package and design records. |
 | [`archive/README.md`](archive/README.md) | Provenance, SHA-256 manifest and how the archive was assembled. |
 
 ## Start here

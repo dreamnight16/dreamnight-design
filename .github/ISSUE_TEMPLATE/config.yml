@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Read the language specification
+    url: https://github.com/dreamnight16/dreamnight-design/tree/main/language
+    about: Check the object chain, token roles and material rules before filing a change.
