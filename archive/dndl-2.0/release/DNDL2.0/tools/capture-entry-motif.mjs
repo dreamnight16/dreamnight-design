@@ -1,0 +1,14 @@
+import { connectPage } from "../../DNDL2-R2/tools/cdp.mjs";
+const p=await connectPage("DNDL2-R5");const base="F:/项目/设计规范/DNDL2-R5/shots/";
+await p.send("Network.enable");await p.send("Network.setCacheDisabled",{cacheDisabled:true});
+await p.send("Emulation.setDeviceMetricsOverride",{width:1440,height:900,deviceScaleFactor:1,mobile:false});
+await p.goto("http://127.0.0.1:4187/DNDL2-R5/index.html?d="+Date.now(),900);await p.evaluate("document.fonts.ready.then(function(){return true})");await p.wait(900);await p.mouse("mouseMoved",1435,8);await p.wait(300);
+await p.shot(base+"r5-entry-final.png");
+console.log('DESK',JSON.stringify(await p.evaluate("(function(){var ims=[].slice.call(document.images);return {errs:(window.__errs||[]).slice(),sw:document.documentElement.scrollWidth,imgs:ims.map(function(i){return i.naturalWidth}),links:document.querySelectorAll('a').length,motifs:document.querySelectorAll('.motifrow .mi').length}})()")));
+await p.evaluate("document.documentElement.style.scrollBehavior='auto';scrollTo(0,720)");await p.wait(500);await p.shot(base+"r5-entry-products.png");
+await p.evaluate("(function(){var e=document.querySelector('.motifrow');scrollTo(0,e.getBoundingClientRect().top+scrollY-420)})()");await p.wait(500);await p.shot(base+"r5-entry-motif.png");
+await p.send("Emulation.setDeviceMetricsOverride",{width:390,height:844,deviceScaleFactor:2,mobile:true});
+await p.goto("http://127.0.0.1:4187/DNDL2-R5/index.html?m="+Date.now(),800);await p.evaluate("document.fonts.ready.then(function(){return true})");await p.wait(900);await p.shot(base+"r5-entry-mobile.png");
+await p.evaluate("(function(){var e=document.querySelector('.motifrow');scrollTo(0,e.getBoundingClientRect().top+scrollY-240)})()");await p.wait(400);await p.shot(base+"r5-entry-motif-mobile.png");
+console.log('MOBILE',JSON.stringify(await p.evaluate("(function(){return {sw:document.documentElement.scrollWidth,iw:innerWidth,errs:(window.__errs||[]).slice(),motifs:document.querySelectorAll('.motifrow .mi').length}})()")));
+process.exit(0);

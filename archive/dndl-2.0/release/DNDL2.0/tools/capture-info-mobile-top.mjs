@@ -1,0 +1,10 @@
+import { connectPage } from "../../DNDL2-R2/tools/cdp.mjs";
+const p=await connectPage("DNDL2-R5");
+await p.send("Network.enable");await p.send("Network.setCacheDisabled",{cacheDisabled:true});
+await p.send("Emulation.setDeviceMetricsOverride",{width:390,height:844,deviceScaleFactor:2,mobile:true});
+await p.goto("http://127.0.0.1:4187/DNDL2-R5/site/system/index.html?t="+Date.now(),1200);
+await p.evaluate("document.fonts.ready.then(function(){return true})");await p.wait(800);
+const r=await p.evaluate("(function(){var h=document.querySelector('.sys-head h1');var a=document.querySelector('.sys-head');return {errs:(window.__errs||[]).slice(),sw:document.documentElement.scrollWidth,iw:innerWidth,h1:h?h.getBoundingClientRect().width:0,h1sw:h?h.scrollWidth:0,head:a?a.getBoundingClientRect().height:0}})()");
+console.log(JSON.stringify(r));
+await p.shot("F:/项目/设计规范/DNDL2-R5/shots/r5-info-mobile-top.png");
+process.exit(0);

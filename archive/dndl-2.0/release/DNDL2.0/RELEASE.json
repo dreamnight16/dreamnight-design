@@ -1,0 +1,67 @@
+{
+  "name": "DNDL — DreamNight Design Language",
+  "version": "2.0.0",
+  "released": "2026-12-05",
+  "status": "released",
+  "license": "MIT",
+  "philosophy": [
+    "Information as Interface",
+    "Object → Property → Relation → Action → Space"
+  ],
+  "surfaces": [
+    "entry",
+    "language",
+    "system",
+    "signal",
+    "shot",
+    "lab",
+    "dream"
+  ],
+  "products": {
+    "signal": "8 tracks, search/filter/sort, inline lyrics, WebAudio, doujin program",
+    "shot": "8 tools, frame controls, undo/redo, PNG export, mark history",
+    "lab": "18 runs, KPIs, chart, inline run detail, synthetic seed 7024",
+    "dream": "5 works, orbit, inline records, about/contact"
+  },
+  "foundations": [
+    "shape",
+    "type",
+    "color",
+    "material",
+    "motion",
+    "space",
+    "composition",
+    "motif"
+  ],
+  "motifs": [
+    "spark",
+    "petal",
+    "orbit",
+    "bubble",
+    "beat",
+    "kana"
+  ],
+  "motion": {
+    "spatial": [
+      "350ms .42,1.67,.21,.90",
+      "500ms .38,1.21,.22,1.00",
+      "650ms .39,1.29,.35,.98"
+    ],
+    "effects": [
+      "150ms .31,.94,.34,1.00"
+    ]
+  },
+  "audits": {
+    "apps": "audit/release-apps.json",
+    "info": "audit/release-info.json",
+    "entryLanguage": "audit/release-entry-language.json",
+    "motion": "shots/motion2.json"
+  },
+  "knownGaps": [
+    "2.5D per-page camera, not cross-page 3D",
+    "shared-element flight and neighbor yield fully wired only in SIGNAL",
+    "Safari/Firefox/screen reader/touch/low-end GPU untested",
+    "Dela Gothic One not subset",
+    "component API not frozen"
+  ]
+}

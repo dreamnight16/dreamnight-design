@@ -1,0 +1,68 @@
+{
+  "when": "2026-12-05T14:40:23.338Z",
+  "base": {
+    "errs": [],
+    "objects": 4,
+    "stageRole": "tabpanel",
+    "stageTab": "0",
+    "stageOpen": "false",
+    "cols": "236px 732px 296px",
+    "h1w": 872,
+    "h1sw": 872,
+    "sw": 1440,
+    "iw": 1440
+  },
+  "enter": {
+    "index": 0,
+    "id": "track",
+    "title": "TRACK",
+    "open": true,
+    "read": 5
+  },
+  "esc": {
+    "state": {
+      "index": 0,
+      "id": "track",
+      "title": "TRACK",
+      "open": false,
+      "read": 5
+    },
+    "focus": "objStage",
+    "open": "false"
+  },
+  "work": {
+    "index": 3,
+    "id": "work",
+    "title": "WORK",
+    "open": false,
+    "read": 5
+  },
+  "workOpen": {
+    "index": 3,
+    "id": "work",
+    "title": "WORK",
+    "open": true,
+    "read": 5
+  },
+  "mobile": {
+    "state": {
+      "index": 1,
+      "id": "selection",
+      "title": "SELECTION",
+      "open": true,
+      "read": 5
+    },
+    "objects": 4,
+    "cols": "362px",
+    "stageW": 362,
+    "h1w": 362,
+    "h1sw": 362,
+    "railW": 362,
+    "railSW": 812,
+    "topH": 54,
+    "sw": 390,
+    "iw": 390,
+    "errs": []
+  },
+  "doc": 200
+}

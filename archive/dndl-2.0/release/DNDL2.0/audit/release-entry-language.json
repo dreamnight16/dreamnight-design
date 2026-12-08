@@ -1,0 +1,21 @@
+{
+  "when": "2026-12-05T15:17:44.326Z",
+  "entry": "{\"title\":\"DNDL 2.0.0 — One Language, Four Products\",\"pill\":\"RELEASED / 2.0.0\",\"links\":19,\"imgs\":[{\"ok\":true,\"w\":1440},{\"ok\":true,\"w\":1440},{\"ok\":true,\"w\":1440},{\"ok\":true,\"w\":1440}],\"lang\":true,\"header\":true,\"errs\":[],\"sw\":1440,\"iw\":1440}",
+  "language": {
+    "base": "{\"title\":\"LANGUAGE.\",\"sections\":[\"chain\",\"foundations\",\"tokens\",\"motion\",\"components\",\"expression\",\"adopt\"],\"chain\":5,\"tokens\":5,\"motion\":4,\"support\":6,\"expression\":4,\"errs\":[],\"sw\":1440,\"iw\":1440,\"h\":5595}",
+    "light": "{\"theme\":\"light\",\"bg\":\"rgb(244, 233, 226)\",\"ink\":\"rgb(26, 16, 32)\",\"errs\":[]}"
+  },
+  "mobile": {
+    "language": "{\"sw\":390,\"iw\":390,\"titleW\":358,\"titleSW\":358,\"index\":\"none\",\"errs\":[]}",
+    "entry": "{\"sw\":390,\"iw\":390,\"errs\":[]}"
+  },
+  "docs": {
+    "LANGUAGE.md": 200,
+    "ADOPTION.md": 200,
+    "CHANGELOG.md": 200,
+    "README.md": 200,
+    "INFORMATION-AS-INTERFACE.md": 200,
+    "tokens.json": 200,
+    "package.json": 200
+  }
+}

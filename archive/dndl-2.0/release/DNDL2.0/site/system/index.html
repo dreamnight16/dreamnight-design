@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DNDL 2.0 / INFORMATION — objects before components</title>
+<link rel="stylesheet" href="../css/dndl.css"><link rel="stylesheet" href="system.css">
+</head>
+<body data-product="system" data-theme="dark">
+<a class="skip" href="#main">跳至主要内容</a>
+<div class="d-shell">
+  <aside class="d-rail" aria-label="产品导航">
+    <a class="d-mark" href="../../index.html" aria-label="DNDL 2.0.0 入口"><i></i></a>
+    <a class="d-rbtn" href="../apps/signal/index.html">LIB<span>信号</span></a>
+    <a class="d-rbtn" href="../apps/shot/index.html">SHOT<span>截图</span></a>
+    <a class="d-rbtn" href="../apps/lab/index.html">LAB<span>实验</span></a>
+    <a class="d-rbtn" href="../apps/dream/index.html">DRM<span>企划</span></a>
+    <a class="d-rbtn on" href="index.html" aria-current="page">SYS<span>系统</span></a>
+    <div class="d-rfoot"><a class="d-mini icon" href="../../index.html" aria-label="返回入口">↖</a></div>
+  </aside>
+  <div class="d-stage">
+    <header class="d-top sys-top">
+      <div class="d-crumb">DNDL <i>/</i> <b>SYSTEM</b> <span>2.0.0 / INFORMATION FIRST</span></div>
+      <div class="d-topact"><button class="d-mini" id="themeBtn" type="button">LIGHT / DARK</button><a class="d-mini" href="../../index.html">ENTRY ↗</a></div>
+    </header>
+    <main class="d-main" id="main" tabindex="-1"><div class="d-page sys-page">
+      <header class="sys-head">
+        <div><div class="d-kicker">2.0.0 / SYSTEM / INFORMATION FIRST</div><h1 class="d-display">INFORMATION</h1><p class="sys-jp d-jp">情報が、かたちになる。</p></div>
+        <div class="d-side"><p class="d-note">不是从组件出发，而是从信息对象出发。内容、属性、关系、状态先决定形态与行为；组件、token 与动画只负责支撑。下面四个对象都来自真实界面，数字可追溯。</p><div class="d-stats"><div class="d-stat"><b>04</b><span>OBJECTS</span></div><div class="d-stat"><b>08</b><span>SUPPORT LAYERS</span></div><div class="d-stat"><b>32</b><span>CORE TOKENS</span></div></div></div>
+      </header>
+
+      <section class="sys-objs cam" data-cam="1" style="--d:.44" id="objects" aria-labelledby="objTitle">
+        <div class="obj-head">
+          <div><div class="d-kicker">00 / INFORMATION OBJECTS</div><h2 class="d-h2" id="objTitle">Content is the interface.</h2></div>
+          <div class="obj-state" id="objState">04 OBJECTS / LIVE</div>
+        </div>
+        <div class="obj-grid">
+          <div class="obj-list" role="tablist" aria-label="Information objects">
+            <button class="obj-row on" type="button" data-obj="track" role="tab" aria-selected="true"><span>01 / TRACK</span><b>夜をほどく</b><i>118 BPM · 3:42</i></button>
+            <button class="obj-row" type="button" data-obj="selection" role="tab" aria-selected="false"><span>02 / SELECTION</span><b>1440 × 900</b><i>3 marks · PNG</i></button>
+            <button class="obj-row" type="button" data-obj="run" role="tab" aria-selected="false"><span>03 / RUN</span><b>field-latent</b><i>loss .184 · 92.4%</i></button>
+            <button class="obj-row" type="button" data-obj="work" role="tab" aria-selected="false"><span>04 / WORK</span><b>SIGNAL</b><i>music / web / 2026</i></button>
+          </div>
+          <div class="obj-stage" id="objStage" role="tabpanel" tabindex="0" aria-expanded="false" aria-label="Information object preview"></div>
+          <aside class="obj-read" id="objRead" aria-live="polite"></aside>
+        </div>
+        <div class="obj-foot"><span>OBJECT → PROPERTY → RELATION → ACTION → SPACE</span><span>CLICK THE OBJECT TO OPEN IN PLACE · ESC TO RETURN</span></div>
+      </section>
+      <section class="sys-live cam" data-cam="1" style="--d:.58" aria-labelledby="liveTitle">
+        <div class="live-head"><div><div class="d-kicker">01 / COMPONENTS ARE SUPPORT</div><h2 class="d-h2" id="liveTitle">Controls support the object.</h2></div><div class="live-state" id="liveState">SUPPORT / NOT THE SUBJECT</div></div>
+        <div class="live-body">
+          <div class="live-controls">
+            <div class="d-field"><span class="d-label"><span>SEARCH</span><span>01</span></span><input class="d-input" id="demoInput" placeholder="搜索 / type anything"></div>
+            <div class="live-row"><button class="d-btn" type="button" id="demoBtn">确认 / CONFIRM</button><button class="d-btn soft" type="button" id="demoSoft">次动作</button><button class="d-btn ghost" type="button">文字</button></div>
+            <div class="live-row"><div class="d-seg" id="demoSeg"><button class="on" type="button">每日</button><button type="button">每周</button><button type="button">每年</button></div><div class="d-chipbox"><button class="d-chip on" type="button">ALL</button><button class="d-chip" type="button">VOCAL</button><button class="d-chip" type="button">BEAT</button></div></div>
+            <div class="live-row"><button class="d-switch on" id="demoSwitch" type="button" aria-pressed="true" aria-label="切换状态"></button><span class="live-small">STATE / 开关不是装饰，它改变列表行为。</span></div>
+          </div>
+          <div class="live-side"><div class="live-meter"><span>PRESS / 03px</span><span>EDGE / 1.5px</span><span>SHADOW / 6px</span><span>RADIUS / 44px</span></div><div class="live-plate"><span class="d-kana">ことば / かたち / うごき</span><strong id="liveWord">余白</strong><em>同一个控件语法落在四种产品上。</em></div></div>
+        </div>
+      </section>
+      <section class="sys-sec" id="shape" aria-labelledby="shapeTitle">
+        <div class="sec-side"><span class="sec-no">02</span><h2 id="shapeTitle">SHAPE</h2><p class="d-jp">かたちは意味を持つ。</p><p class="sec-note">直角的工具、圆形的播放、长条的内容、叶形的标签。每种形状只回答一个问题。</p></div>
+        <div class="sec-body"><div class="shape-grid" id="shapeGrid"></div><div class="token-line" id="shapeReadout">CLICK A SHAPE TO COPY ITS CSS TOKEN</div></div>
+      </section>
+      <section class="sys-sec" id="type" aria-labelledby="typeTitle">
+        <div class="sec-side"><span class="sec-no">03</span><h2 id="typeTitle">TYPE</h2><p class="d-jp">文字が、画面になる。</p><p class="sec-note">Dela 负责主体，圆体负责界面，Noto 负责阅读，Zen Maru 负责情绪，Mono 负责状态。五个角色不混用。</p></div>
+        <div class="sec-body"><div class="type-stack"><div class="type-row"><span>DISPLAY / DELA</span><b class="tr-display">SIGNAL</b><i>主体与标题</i></div><div class="type-row"><span>UI / ROUNDED</span><b class="tr-ui">LIBRARY 图书馆</b><i>控件与数字</i></div><div class="type-row"><span>JP / ZEN MARU</span><b class="tr-jp">夜をほどく、また戻る。</b><i>曲名、情绪、现场</i></div><div class="type-row"><span>BODY / NOTO</span><b class="tr-body">界面自己就是内容。没有背景场景，也没有角色立绘。</b><i>解释与长文</i></div><div class="type-row"><span>MONO / PLEX</span><b class="tr-mono">FIELD / GRID / SEED 7024 / 118 BPM</b><i>坐标、状态、证据</i></div></div><div class="type-lab"><label for="weightRange">WEIGHT / 字重 <b id="weightVal">900</b></label><input type="range" id="weightRange" min="300" max="900" step="100" value="900"><div class="type-preview" id="typePreview">萌二不是粉色。</div></div></div>
+      </section>
+      <section class="sys-sec" id="color" aria-labelledby="colorTitle">
+        <div class="sec-side"><span class="sec-no">04</span><h2 id="colorTitle">COLOUR</h2><p class="d-jp">色は状態、ブランドは関係。</p><p class="sec-note">品牌不是一套固定色。每个产品只取需要的角色；功能色表达状态，内容色表达身份，背景色决定温度。</p></div>
+        <div class="sec-body"><div class="role-grid" id="roleGrid"></div><div class="color-foot"><div><span class="d-label"><span>PICK A ROLE</span><span>LIVE</span></span><div class="role-bar" id="roleBar"></div></div><div class="color-card" id="colorCard"><b>Aa</b><span id="colorName">PRIMARY / 动作</span><em id="colorHex">#4238FF</em></div></div></div>
+      </section>
+      <section class="sys-sec" id="material" aria-labelledby="matTitle">
+        <div class="sec-side"><span class="sec-no">05</span><h2 id="matTitle">MATERIAL</h2><p class="d-jp">平らな板、硬い影、必要な時だけ透明。</p><p class="sec-note">深度只来自偏移、层序和边缘，不来自渐变。半透明只用于浮层与覆盖，不用于内容卡。</p></div>
+        <div class="sec-body"><div class="mat-grid"><button class="mat-card" type="button" data-mat="flat"><span>FLAT</span><b>平</b><i>0 offset</i></button><button class="mat-card" type="button" data-mat="edge"><span>EDGE</span><b>边</b><i>1.5px ink</i></button><button class="mat-card" type="button" data-mat="lift"><span>LIFT</span><b>起</b><i>8px offset</i></button><button class="mat-card acrylic" type="button" data-mat="acrylic"><span>ACRYLIC</span><b>透</b><i>overlay only</i></button></div><div class="token-line" id="matReadout">SELECT A MATERIAL / 选择材质</div></div>
+      </section>
+      <section class="sys-sec" id="motion" aria-labelledby="motionTitle">
+        <div class="sec-side"><span class="sec-no">06</span><h2 id="motionTitle">MOTION</h2><p class="d-jp">押して、離して、戻る。</p><p class="sec-note">M3 Expressive 的 Web 回退曲线：fast / default / slow spatial 分别 350 / 500 / 650ms；颜色与透明度走 effects，不用同一条曲线，也不做过冲。</p></div>
+        <div class="sec-body"><div class="motion-row"><button class="d-btn" type="button" data-motion="press">FAST / 350ms</button><button class="d-btn soft" type="button" data-motion="enter">DEFAULT / 500ms</button><button class="d-btn ghost" type="button" data-motion="spring">SLOW / 650ms</button></div><div class="motion-stage"><div class="motion-runner" id="motionRunner"></div><span id="motionRead">IDLE / 点击上方按钮</span></div></div>
+      </section>
+      <section class="sys-sec" id="space" aria-labelledby="spaceTitle">
+        <div class="sec-side"><span class="sec-no">07</span><h2 id="spaceTitle">SPACE</h2><p class="d-jp">同じ平面に、違う距離。</p><p class="sec-note">多层视差、真实透视、连续镜头、原位展开。移动指针看层与层之间的相对运动；这不是背景动画。</p></div>
+        <div class="sec-body"><div class="space-stage" id="spaceStage"><div class="space-layer l1"><span>FIELD / 01</span><b>布局</b></div><div class="space-layer l2"><span>OBJECT / 02</span><b>对象</b></div><div class="space-layer l3"><span>DETAIL / 03</span><b>详情</b></div><div class="space-lens"></div></div><div class="token-line" id="spaceRead">MOVE POINTER / 移动指针</div></div>
+      </section>
+      <section class="sys-sec sys-motif" id="motif" aria-labelledby="motifTitle">
+        <div class="sec-side"><span class="sec-no">08</span><h2 id="motifTitle">MOTIF</h2><p class="d-jp">記号は、状態を持つ。</p><p class="sec-note">星、花、軌道、吹き出し、拍、かな。六种母题都能落到控件、状态或内容上；它们不是贴在页面上的贴纸，而是可复用的形状角色。</p></div>
+        <div class="sec-body">
+          <div class="motif-grid">
+            <article class="motif-card">
+              <header><span class="code">01 / SPARK</span><b>ACTIVE</b></header>
+              <div class="motif-demo"><span class="d-spark xl" style="color:var(--sys-primary)"></span><span class="motif-word">LIVE</span><span class="d-chip on" style="height:26px"><span class="d-spark sm"></span>19:50</span></div>
+              <p>四角星只表示“正在发生”：当前行、正在播放、刚开启。它不是装饰，是状态。</p>
+            </article>
+            <article class="motif-card">
+              <header><span class="code">02 / PETAL</span><b>CONTENT</b></header>
+              <div class="motif-demo"><span class="motif-tile">夜</span><span class="motif-word">OWNED</span></div>
+              <p>花瓣切角属于内容对象：曲目、作品、截图。对象有身份，形状就跟着它走。</p>
+            </article>
+            <article class="motif-card">
+              <header><span class="code">03 / ORBIT</span><b>PLAYING</b></header>
+              <div class="motif-demo"><span class="motif-play"><span class="d-orbit"></span><span class="motif-tri">▶</span></span><span class="motif-word">0:24</span></div>
+              <p>轨道是时间与播放：圆环给速度，节点给相位。它能在播放器、加载和实验运行中复用。</p>
+            </article>
+            <article class="motif-card">
+              <header><span class="code">04 / BUBBLE</span><b>SPEECH</b></header>
+              <div class="motif-demo"><span class="motif-bubble">またね。</span><span class="motif-word">TOAST / HINT</span></div>
+              <p>气泡不是可爱贴纸，是“界面在说话”。Toast、提示、空态共用同一只角。</p>
+            </article>
+            <article class="motif-card">
+              <header><span class="code">05 / BEAT</span><b>RHYTHM</b></header>
+              <div class="motif-demo"><span class="d-beat" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i></i></span><span class="motif-word">24 SEC</span></div>
+              <p>拍格把连续进度切成可数的单位。音乐、加载、步骤都能用它，不需要另一套进度条。</p>
+            </article>
+            <article class="motif-card">
+              <header><span class="code">06 / KANA</span><b>VOICE</b></header>
+              <div class="motif-demo"><span class="motif-kana d-jp">きく、ならべる、<br>また戻る。</span></div>
+              <p>圆体假名不是装饰文案。它承担节奏、语气和日本网络文化的现场感；只在有语义时出现。</p>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section class="sys-sec" id="compose" aria-labelledby="composeTitle">
+        <div class="sec-side"><span class="sec-no">07</span><h2 id="composeTitle">COMPOSITION</h2><p class="d-jp">構図は共有しない。</p><p class="sec-note">同一套形状和字级，落在四种构图上。切换密度，看信息如何重排，而不是换皮。</p></div>
+        <div class="sec-body"><div class="compose-tabs d-seg" id="composeTabs"><button class="on" type="button" data-density="soft">SOFT / 音乐</button><button type="button" data-density="hard">HARD / 工具</button><button type="button" data-density="precise">PRECISE / 实验</button></div><div class="compose-demo" id="composeDemo" data-density="soft"><div class="cd-head"><span>FIELD / 03</span><b>余白</b><em>composition is not a template</em></div><div class="cd-grid"><div class="cd-a">01<br><b>色带</b></div><div class="cd-b">02<br><b>奶油板</b></div><div class="cd-c">03<br><b>字</b></div><div class="cd-d">04<br><b>控件</b></div></div></div></div>
+      </section>
+      <section class="sys-tokens" aria-labelledby="tokTitle"><div class="tok-head"><div><div class="d-kicker">APPENDIX / TOKEN LAYERS</div><h2 class="d-h2" id="tokTitle">Reference → System → Component</h2></div><p class="d-note">命名的不是颜色，是用途。值可以换，角色不能换。下面是三层各一条真实记录。</p></div><div class="tok-table" id="tokTable"></div></section>
+      <footer class="sys-foot"><span>DNDL 2.0.0 / INFORMATION</span><span>RELEASED / 2.0.0</span><span>NO MASCOT / NO WORLD-BUILDING PACKAGE</span></footer>
+    </div></main>
+  </div>
+</div>
+<div class="d-toast" id="toast" role="status"></div>
+<script src="../js/dndl.js"></script><script src="system.js"></script><script src="objects.js"></script>
+</body></html>

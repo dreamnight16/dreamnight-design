@@ -1,0 +1,83 @@
+{
+  "info": {
+    "errs": [],
+    "sw": 1440,
+    "iw": 1440,
+    "hero": {
+      "x": 84,
+      "y": 62,
+      "width": 1356,
+      "height": 672,
+      "top": 62,
+      "right": 1440,
+      "bottom": 734,
+      "left": 84
+    },
+    "arch": {
+      "x": 996,
+      "y": 106,
+      "width": 408,
+      "height": 512,
+      "top": 106,
+      "right": 1404,
+      "bottom": 618,
+      "left": 996
+    },
+    "works": {
+      "x": 120,
+      "y": 752,
+      "width": 1284,
+      "height": 515.59375,
+      "top": 752,
+      "right": 1404,
+      "bottom": 1267.59375,
+      "left": 120
+    },
+    "rows": 5,
+    "title": "Dela, JP, Sans, system-ui, sans-serif"
+  },
+  "open": {
+    "open": 1,
+    "h": 261.9375,
+    "aria": "true",
+    "errs": []
+  },
+  "light": {
+    "theme": "light",
+    "bg": "rgb(244, 233, 226)",
+    "ink": "rgb(26, 16, 32)",
+    "errs": []
+  },
+  "mobile": {
+    "sw": 390,
+    "iw": 390,
+    "hero": {
+      "x": 0,
+      "y": 56,
+      "width": 390,
+      "height": 852.75,
+      "top": 56,
+      "right": 390,
+      "bottom": 908.75,
+      "left": 0
+    },
+    "arch": {
+      "x": 20,
+      "y": 508.75,
+      "width": 350,
+      "height": 400,
+      "top": 508.75,
+      "right": 370,
+      "bottom": 908.75,
+      "left": 20
+    },
+    "rows": 5,
+    "errs": []
+  },
+  "mobileOpen": {
+    "open": 1,
+    "sw": 390,
+    "iw": 390,
+    "errs": []
+  }
+}

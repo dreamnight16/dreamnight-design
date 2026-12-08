@@ -1,0 +1,89 @@
+{
+  "when": "2026-12-05T13:31:50.467Z",
+  "apps": {
+    "signal": {
+      "errs": [],
+      "sw": 1440,
+      "iw": 1440,
+      "rows": 8,
+      "openedByEnter": 1,
+      "state": "PLAYING",
+      "cam": 2,
+      "fonts": {
+        "dela": true,
+        "ui": true
+      },
+      "playing": "PLAYING"
+    },
+    "shot": {
+      "errs": [],
+      "sw": 1440,
+      "iw": 1440,
+      "history": 0,
+      "tools": 8,
+      "cam": 0,
+      "marksBeforeUndo": 6,
+      "marksAfterUndo": 4
+    },
+    "lab": {
+      "errs": [],
+      "sw": 1440,
+      "iw": 1440,
+      "rows": 18,
+      "open": 1,
+      "cam": 1,
+      "data": false,
+      "afterEsc": 0
+    },
+    "dream": {
+      "errs": [],
+      "sw": 1440,
+      "iw": 1440,
+      "works": 5,
+      "open": 1,
+      "detail": true,
+      "cam": 1
+    }
+  },
+  "mobile": {
+    "signal": {
+      "errs": [],
+      "sw": 390,
+      "iw": 390
+    },
+    "shot": {
+      "errs": [],
+      "sw": 390,
+      "iw": 390
+    },
+    "lab": {
+      "errs": [],
+      "sw": 390,
+      "iw": 390
+    },
+    "dream": {
+      "errs": [],
+      "sw": 390,
+      "iw": 390
+    }
+  },
+  "entry": {
+    "desk": {
+      "errs": [],
+      "sw": 1440,
+      "iw": 1440,
+      "imgs": [
+        1440,
+        1440,
+        1440,
+        1440
+      ],
+      "links": 12
+    },
+    "mobile": {
+      "errs": [],
+      "sw": 390,
+      "iw": 390
+    }
+  }
+}

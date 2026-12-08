@@ -1,0 +1,53 @@
+{
+  "info": {
+    "rows": 8,
+    "errs": [],
+    "sw": 1440,
+    "iw": 1440,
+    "deck": true,
+    "first": {
+      "x": 126,
+      "y": 474.390625,
+      "width": 1272,
+      "height": 77,
+      "top": 474.390625,
+      "right": 1398,
+      "bottom": 551.390625,
+      "left": 126
+    },
+    "shelf": {
+      "x": 114,
+      "y": 432.390625,
+      "width": 1296,
+      "height": 700,
+      "top": 432.390625,
+      "right": 1410,
+      "bottom": 1132.390625,
+      "left": 114
+    },
+    "font": true
+  },
+  "open": {
+    "open": 1,
+    "h": 343,
+    "aria": "true",
+    "deck": "夜をほどく",
+    "errs": []
+  },
+  "mobile": {
+    "sw": 409,
+    "iw": 409,
+    "rows": 8,
+    "deck": {
+      "x": 8,
+      "y": 736,
+      "width": 393,
+      "height": 76,
+      "top": 736,
+      "right": 401,
+      "bottom": 812,
+      "left": 8
+    },
+    "errs": []
+  }
+}

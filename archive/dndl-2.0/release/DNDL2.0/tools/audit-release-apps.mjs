@@ -1,0 +1,37 @@
+import { connectPage } from "../../DNDL2-R2/tools/cdp.mjs";
+import fs from "node:fs/promises";
+const p=await connectPage("DNDL2.0");
+const root="http://127.0.0.1:4187/DNDL2.0/";
+const out={when:new Date().toISOString(),apps:{},mobile:{},system:{},entry:{}};
+await p.send("Network.enable");await p.send("Network.setCacheDisabled",{cacheDisabled:true});
+async function load(url,w,h,mobile){await p.send("Emulation.setDeviceMetricsOverride",{width:w,height:h,deviceScaleFactor:mobile?2:1,mobile:mobile});await p.goto(url+"?a="+Date.now(),800);await p.evaluate("document.fonts.ready.then(function(){return true})");await p.wait(700);}
+const errs=()=>p.evaluate("(window.__errs||[]).slice()");
+await load(root+"site/apps/signal/index.html",1440,900,false);
+out.apps.signal=await p.evaluate("(function(){return {rows:document.querySelectorAll('.rec').length,cam:document.querySelectorAll('.cam').length,sw:document.documentElement.scrollWidth,iw:innerWidth}})()");
+await p.evaluate("document.querySelectorAll('.rec-main')[0].click()");await p.wait(450);
+out.apps.signal.open=await p.evaluate("(function(){var rs=document.querySelectorAll('.rec');return {open:document.querySelectorAll('.rec.is-open').length,has:document.querySelector('#list').classList.contains('has-open'),other:getComputedStyle(rs[1]).opacity,fly:!!document.querySelector('.d-fly')}})()");
+await p.wait(500);out.apps.signal.flyCleaned=await p.evaluate("!document.querySelector('.d-fly')");
+await p.evaluate("document.querySelector('#play').click()");await p.wait(900);out.apps.signal.state=await p.evaluate("document.querySelector('#deckState').textContent");await p.evaluate("document.querySelector('#play').click()");
+await p.mouse("mouseMoved",1200,460);await p.wait(450);out.apps.signal.camX=await p.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--cam-x')");out.apps.signal.errs=await errs();
+await load(root+"site/apps/shot/index.html",1440,900,false);
+out.apps.shot=await p.evaluate("(function(){return {tools:document.querySelectorAll('.shot-tool').length,cam:document.querySelectorAll('.cam').length,sw:document.documentElement.scrollWidth,iw:innerWidth}})()");
+await p.evaluate("document.querySelector('[data-tool=\"rect\"]').click()");await p.wait(150);await p.evaluate("(function(){var f=document.querySelector('#frame');f.setPointerCapture=function(){};function ev(t,x,y,b){return new PointerEvent(t,{bubbles:true,clientX:x,clientY:y,pointerId:7,pointerType:'mouse',button:0,buttons:b})}f.dispatchEvent(ev('pointerdown',520,600,1));f.dispatchEvent(ev('pointermove',720,690,1));f.dispatchEvent(ev('pointerup',720,690,0));})()");await p.wait(300);
+out.apps.shot.inkBefore=await p.evaluate("document.querySelector('#ink').childElementCount");await p.evaluate("window.__shotUndo()");await p.wait(300);out.apps.shot.inkAfter=await p.evaluate("document.querySelector('#ink').childElementCount");out.apps.shot.undoChanged=out.apps.shot.inkBefore!==out.apps.shot.inkAfter;
+await p.mouse("mouseMoved",1200,460);await p.wait(450);out.apps.shot.camX=await p.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--cam-x')");out.apps.shot.errs=await errs();
+await load(root+"site/apps/lab/index.html",1440,900,false);
+out.apps.lab=await p.evaluate("(function(){return {rows:document.querySelectorAll('.run-row').length,cam:document.querySelectorAll('.cam').length,sw:document.documentElement.scrollWidth,iw:innerWidth}})()");
+await p.evaluate("document.querySelector('.run-main').click()");await p.wait(350);out.apps.lab.open=await p.evaluate("document.querySelectorAll('.run-row.is-open').length");
+await p.mouse("mouseMoved",1200,460);await p.wait(450);out.apps.lab.camX=await p.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--cam-x')");out.apps.lab.errs=await errs();
+await load(root+"site/apps/dream/index.html",1440,900,false);
+out.apps.dream=await p.evaluate("(function(){return {works:document.querySelectorAll('.drm-row').length,cam:document.querySelectorAll('.cam').length,sw:document.documentElement.scrollWidth,iw:innerWidth}})()");
+await p.evaluate("document.querySelector('.drm-row-main').click()");await p.wait(350);out.apps.dream.open=await p.evaluate("document.querySelectorAll('.drm-row.is-open').length");
+await p.mouse("mouseMoved",1200,460);await p.wait(450);out.apps.dream.camX=await p.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--cam-x')");out.apps.dream.errs=await errs();
+await load(root+"site/system/index.html",1440,900,false);
+out.system=await p.evaluate("(function(){return {sections:document.querySelectorAll('.sys-sec').length,shapes:document.querySelectorAll('.shape-tile').length,roles:document.querySelectorAll('#roleGrid .role').length,tokens:document.querySelectorAll('.tok-row').length,sw:document.documentElement.scrollWidth,iw:innerWidth}})()");
+out.system.color=await p.evaluate("(function(){var b=document.querySelectorAll('#roleGrid .role')[5];b.click();return {primary:getComputedStyle(document.documentElement).getPropertyValue('--sys-primary').trim(),name:document.querySelector('#colorName').textContent}})()");
+out.system.space=await p.evaluate("(function(){var st=document.querySelector('#spaceStage');var r=st.getBoundingClientRect();st.dispatchEvent(new PointerEvent('pointermove',{clientX:r.left+r.width*.72,clientY:r.top+r.height*.4,bubbles:true}));return {sx:st.style.getPropertyValue('--sx'),sy:st.style.getPropertyValue('--sy')}})()");out.system.errs=await errs();
+await load(root,1440,900,false);
+out.entry=await p.evaluate("(function(){var imgs=[].slice.call(document.querySelectorAll('img'));return {imgs:imgs.length,loaded:imgs.map(function(i){return i.naturalWidth}),links:document.querySelectorAll('a').length,system:!!document.querySelector('a[href=\"site/system/\"]'),sw:document.documentElement.scrollWidth,iw:innerWidth}})()");out.entry.errs=await errs();
+for(const app of ["signal","shot","lab","dream","system"]){await load(root+"site/"+(app==="system"?"system/":"apps/"+app+"/")+"index.html",390,844,true);out.mobile[app]=await p.evaluate("(function(){return {sw:document.documentElement.scrollWidth,iw:innerWidth,errs:(window.__errs||[]).slice()}})()");}
+await fs.mkdir("F:/项目/设计规范/DNDL2.0/audit",{recursive:true});await fs.writeFile("F:/项目/设计规范/DNDL2.0/audit/release-apps.json",JSON.stringify(out,null,2));
+console.log(JSON.stringify(out,null,2));process.exit(0);

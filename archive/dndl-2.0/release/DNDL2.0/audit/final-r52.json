@@ -1,0 +1,108 @@
+{
+  "when": "2026-12-05T14:41:15.601Z",
+  "apps": {
+    "signal": {
+      "rows": 8,
+      "cam": 4,
+      "sw": 1440,
+      "iw": 1440,
+      "open": {
+        "open": 1,
+        "has": true,
+        "other": "0.360141",
+        "fly": true
+      },
+      "flyCleaned": true,
+      "state": "PLAYING",
+      "camX": "7.78px",
+      "errs": []
+    },
+    "shot": {
+      "tools": 8,
+      "cam": 5,
+      "sw": 1440,
+      "iw": 1440,
+      "inkBefore": 6,
+      "inkAfter": 4,
+      "undoChanged": true,
+      "camX": "7.78px",
+      "errs": []
+    },
+    "lab": {
+      "rows": 18,
+      "cam": 5,
+      "sw": 1440,
+      "iw": 1440,
+      "open": 1,
+      "camX": "7.78px",
+      "errs": []
+    },
+    "dream": {
+      "works": 5,
+      "cam": 4,
+      "sw": 1440,
+      "iw": 1440,
+      "open": 1,
+      "camX": "7.78px",
+      "errs": []
+    }
+  },
+  "mobile": {
+    "signal": {
+      "sw": 390,
+      "iw": 390,
+      "errs": []
+    },
+    "shot": {
+      "sw": 390,
+      "iw": 390,
+      "errs": []
+    },
+    "lab": {
+      "sw": 390,
+      "iw": 390,
+      "errs": []
+    },
+    "dream": {
+      "sw": 390,
+      "iw": 390,
+      "errs": []
+    },
+    "system": {
+      "sw": 390,
+      "iw": 390,
+      "errs": []
+    }
+  },
+  "system": {
+    "sections": 8,
+    "shapes": 10,
+    "roles": 8,
+    "tokens": 4,
+    "sw": 1440,
+    "iw": 1440,
+    "color": {
+      "primary": "#C4B2FF",
+      "name": "LILAC / 计算 / 辅助"
+    },
+    "space": {
+      "sx": "13.20px",
+      "sy": "-4.40px"
+    },
+    "errs": []
+  },
+  "entry": {
+    "imgs": 4,
+    "loaded": [
+      1440,
+      1440,
+      1440,
+      1440
+    ],
+    "links": 14,
+    "system": true,
+    "sw": 1440,
+    "iw": 1440,
+    "errs": []
+  }
+}

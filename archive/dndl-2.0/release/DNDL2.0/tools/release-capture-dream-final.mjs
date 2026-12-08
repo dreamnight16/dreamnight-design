@@ -1,0 +1,22 @@
+import { connectPage } from "../../DNDL2-R2/tools/cdp.mjs";
+const p=await connectPage("DNDL2.0");
+const base="F:/项目/设计规范/DNDL2.0/shots/";
+await p.send("Network.enable");await p.send("Network.setCacheDisabled",{cacheDisabled:true});
+async function ready(){await p.evaluate("document.fonts.ready.then(function(){return true})");await p.wait(800)}
+await p.send("Emulation.setDeviceMetricsOverride",{width:1440,height:900,deviceScaleFactor:1,mobile:false});
+await p.goto("http://127.0.0.1:4187/DNDL2.0/site/apps/dream/index.html?v="+Date.now(),500);
+await p.evaluate("localStorage.removeItem('dndl-dream-theme');location.reload()");
+await p.wait(900);await ready();await p.evaluate("scrollTo(0,0)");await p.wait(500);
+await p.shot(base+"r5-dream-final.png");
+await p.evaluate("scrollTo(0,610)");await p.wait(600);
+await p.shot(base+"r5-dream-work-02.png");
+await p.evaluate("(function(){var b=document.querySelector('.drm-row-main');if(b)b.click()})()");await p.wait(800);
+await p.shot(base+"r5-dream-open-02.png");
+console.log("DESK",JSON.stringify(await p.evaluate("(function(){var d=document.querySelector('.drm-detail');return {errs:(window.__errs||[]).slice(),theme:document.body.dataset.theme,statement:!!document.querySelector('.drm-statement'),detail:d?getComputedStyle(d).gridTemplateRows:null,sw:document.documentElement.scrollWidth,iw:innerWidth}})()")));
+await p.evaluate("scrollTo(0,document.body.scrollHeight-1700)");await p.wait(500);await p.shot(base+"r5-dream-about-01.png");
+await p.send("Emulation.setDeviceMetricsOverride",{width:390,height:844,deviceScaleFactor:2,mobile:true});
+await p.goto("http://127.0.0.1:4187/DNDL2.0/site/apps/dream/index.html?m="+Date.now(),600);
+await p.wait(900);await ready();await p.evaluate("scrollTo(0,0)");await p.wait(500);await p.shot(base+"r5-dream-mobile-final.png");
+console.log("MOBILE",JSON.stringify(await p.evaluate("(function(){var h=document.querySelector('.drm-title');var b=h.getBoundingClientRect();var n=document.querySelector('.drm-now');return {errs:(window.__errs||[]).slice(),title:{w:b.width,right:b.right,fs:getComputedStyle(h).fontSize},now:getComputedStyle(n).display,sw:document.documentElement.scrollWidth,iw:innerWidth}})()")));
+await p.evaluate("document.querySelector('#themeBtn').click()");await p.wait(700);await ready();await p.shot(base+"r5-dream-mobile-light-02.png");
+console.log("done");process.exit(0);

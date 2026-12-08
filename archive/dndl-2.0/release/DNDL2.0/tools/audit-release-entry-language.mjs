@@ -1,0 +1,30 @@
+import { connectPage } from "../../DNDL2-R2/tools/cdp.mjs";
+import fs from "node:fs/promises";
+const p=await connectPage("DNDL2.0");
+const root="http://127.0.0.1:4187/DNDL2.0/";
+const out={when:new Date().toISOString(),entry:{},language:{},mobile:{},docs:{}};
+await p.send("Network.enable");await p.send("Network.setCacheDisabled",{cacheDisabled:true});
+await p.send("Page.addScriptToEvaluateOnNewDocument",{source:"window.__errs=[];addEventListener(\"error\",e=>window.__errs.push(String(e.message)));addEventListener(\"unhandledrejection\",e=>window.__errs.push(String(e.reason)));"});
+async function go(url,w,h,m){await p.send("Emulation.setDeviceMetricsOverride",{width:w,height:h,deviceScaleFactor:m?2:1,mobile:!!m});await p.goto(url+"?z="+Date.now(),900);await p.evaluate("document.fonts.ready.then(()=>true)");await p.wait(800)}
+await go(root,1440,900,false);
+out.entry=await p.evaluate("JSON.stringify({title:document.title,pill:(document.querySelector(\".pill\")||{}).textContent,links:document.querySelectorAll(\"a[href]\").length,imgs:[...document.images].map(i=>({ok:i.complete&&i.naturalWidth>0,w:i.naturalWidth})),lang:!!document.querySelector(\"a[href*=language]\"),header:document.querySelector(\"header\").innerHTML.includes(\"</a></nav>\"),errs:window.__errs||[],sw:document.documentElement.scrollWidth,iw:innerWidth})");
+await p.shot("F:/项目/设计规范/DNDL2.0/shots/release-entry.png");
+await go(root+"site/language/",1440,900,false);
+out.language.base=await p.evaluate("JSON.stringify({title:(document.querySelector(\".lg-title\")||{}).textContent,sections:[...document.querySelectorAll(\"main section[id]\")].map(s=>s.id),chain:document.querySelectorAll(\".lg-step\").length,tokens:document.querySelectorAll(\".lg-tr\").length,motion:document.querySelectorAll(\".lg-mrow\").length,support:document.querySelectorAll(\".lg-comp\").length,expression:document.querySelectorAll(\"[data-expr]\").length,errs:window.__errs||[],sw:document.documentElement.scrollWidth,iw:innerWidth,h:document.documentElement.scrollHeight})");
+await p.evaluate("(()=>{if(document.body.dataset.theme!==\"light\")document.querySelector(\"#themeBtn\").click();})()");await p.wait(1000);
+out.language.light=await p.evaluate("JSON.stringify({theme:document.body.dataset.theme,bg:getComputedStyle(document.body).backgroundColor,ink:getComputedStyle(document.body).color,errs:window.__errs||[]})");
+await p.shot("F:/项目/设计规范/DNDL2.0/shots/release-language-light.png");
+await p.evaluate("(()=>{if(document.body.dataset.theme!==\"dark\")document.querySelector(\"#themeBtn\").click();})()");await p.wait(700);
+await p.evaluate("(()=>{const el=document.getElementById(\"motion\");scrollTo({top:el.getBoundingClientRect().top+scrollY-56,behavior:\"instant\"})})()");await p.wait(500);await p.shot("F:/项目/设计规范/DNDL2.0/shots/release-language-motion.png");
+await go(root+"site/language/",390,844,true);
+out.mobile.language=await p.evaluate("JSON.stringify({sw:document.documentElement.scrollWidth,iw:innerWidth,titleW:document.querySelector(\".lg-title\").getBoundingClientRect().width,titleSW:document.querySelector(\".lg-title\").scrollWidth,index:getComputedStyle(document.querySelector(\".lg-index\")).display,errs:window.__errs||[]})");
+await p.shot("F:/项目/设计规范/DNDL2.0/shots/release-language-mobile.png");
+await go(root,390,844,true);
+out.mobile.entry=await p.evaluate("JSON.stringify({sw:document.documentElement.scrollWidth,iw:innerWidth,errs:window.__errs||[]})");
+await p.shot("F:/项目/设计规范/DNDL2.0/shots/release-entry-mobile.png");
+const docs=["LANGUAGE.md","ADOPTION.md","CHANGELOG.md","README.md","INFORMATION-AS-INTERFACE.md","tokens.json","package.json"];
+for(const d of docs){const r=await fetch(root+d,{method:"HEAD"});out.docs[d]=r.status}
+await fs.mkdir("F:/项目/设计规范/DNDL2.0/audit",{recursive:true});
+await fs.writeFile("F:/项目/设计规范/DNDL2.0/audit/release-entry-language.json",JSON.stringify(out,null,2));
+console.log(JSON.stringify(out,null,2));
+p.ws.close(); await new Promise(r=>setTimeout(r,250)); process.exit(0);

@@ -1,0 +1,12 @@
+import { connectPage } from "../../DNDL2-R2/tools/cdp.mjs";
+const p=await connectPage("DNDL2-R5");const base="F:/项目/设计规范/DNDL2-R5/shots/";
+await p.send("Network.enable");await p.send("Network.setCacheDisabled",{cacheDisabled:true});
+await p.send("Emulation.setDeviceMetricsOverride",{width:1440,height:900,deviceScaleFactor:1,mobile:false});
+await p.goto("http://127.0.0.1:4187/DNDL2-R5/index.html?d="+Date.now(),900);await p.evaluate("document.fonts.ready.then(function(){return true});document.documentElement.style.scrollBehavior='auto'");await p.wait(800);
+await p.evaluate("(function(){var e=document.querySelector('.motifband');scrollTo(0,e.getBoundingClientRect().top+scrollY-360)})()");await p.wait(500);await p.shot(base+"r5-entry-motif.png");
+console.log('DESK',JSON.stringify(await p.evaluate("(function(){return {errs:(window.__errs||[]).slice(),sw:document.documentElement.scrollWidth,motifs:document.querySelectorAll('.motifband .mi').length,kana:getComputedStyle(document.querySelector('.mi-k')).whiteSpace}})()")));
+await p.send("Emulation.setDeviceMetricsOverride",{width:390,height:844,deviceScaleFactor:2,mobile:true});
+await p.goto("http://127.0.0.1:4187/DNDL2-R5/index.html?m="+Date.now(),800);await p.evaluate("document.fonts.ready.then(function(){return true});document.documentElement.style.scrollBehavior='auto'");await p.wait(800);
+await p.evaluate("(function(){var e=document.querySelector('.motifband');scrollTo(0,e.getBoundingClientRect().top+scrollY-160)})()");await p.wait(700);await p.shot(base+"r5-entry-motif-mobile.png");
+console.log('MOB',JSON.stringify(await p.evaluate("(function(){return {errs:(window.__errs||[]).slice(),sw:document.documentElement.scrollWidth,iw:innerWidth,motifs:document.querySelectorAll('.motifband .mi').length,cols:getComputedStyle(document.querySelector('.motifband .motifrow')).gridTemplateColumns}})()")));
+process.exit(0);

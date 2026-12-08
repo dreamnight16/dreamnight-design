@@ -1,0 +1,11 @@
+import { connectPage } from "../../DNDL2-R2/tools/cdp.mjs";
+const p=await connectPage("DNDL2-R5");
+await p.send("Network.enable");await p.send("Network.setCacheDisabled",{cacheDisabled:true});
+await p.send("Emulation.setDeviceMetricsOverride",{width:1440,height:900,deviceScaleFactor:1,mobile:false});
+await p.goto("http://127.0.0.1:4187/DNDL2-R5/site/system/index.html?d="+Date.now(),1200);
+await p.wait(900);
+await p.evaluate("(function(){var e=document.querySelector('#motion');scrollTo(0,e.getBoundingClientRect().top+scrollY-150)})()");await p.wait(500);
+await p.evaluate("document.querySelector('[data-motion=press]').click()");await p.wait(500);
+const info=await p.evaluate("(function(){return {label:document.querySelector('[data-motion=press]').textContent,read:document.querySelector('#motionRead').textContent,note:document.querySelector('#motion .sec-note').textContent,errs:(window.__errs||[]).slice(),sw:document.documentElement.scrollWidth,iw:innerWidth}})()");
+await p.shot("F:/项目/设计规范/DNDL2-R5/shots/r5-system-motion.png");
+console.log(JSON.stringify(info));process.exit(0);

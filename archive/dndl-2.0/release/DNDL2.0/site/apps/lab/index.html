@@ -1,0 +1,30 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LAB / DNDL 2.0 2.0.0</title><link rel="stylesheet" href="../../css/dndl.css"><link rel="stylesheet" href="./lab.css"></head>
+<body data-product="lab" data-expression="functional">
+<a class="skip" href="#main">跳到内容</a>
+<div class="d-shell"><aside class="d-rail" aria-label="产品导航"><a class="d-mark" href="../../../index.html" aria-label="DNDL 2.0.0"><i></i></a>
+<a class="d-rbtn" href="../signal/index.html">LIB<span>信号</span></a><a class="d-rbtn" href="../shot/index.html">SHOT<span>截图</span></a><a class="d-rbtn on" href="./index.html" aria-current="page">LAB<span>实验</span></a><a class="d-rbtn" href="../dream/index.html">DREAM<span>企划</span></a>
+<div class="d-rfoot"><a class="d-mini icon" href="../../../index.html" aria-label="返回入口">⌂</a></div></aside>
+<div class="d-stage"><header class="d-top"><div class="d-crumb"><span>DNDL 2.0.0</span><i>—</i><b>FIELD LAB</b></div><div class="d-topact"><span class="lab-sync"><i></i>SYNCED 14:02</span><a class="d-mini" href="../shot/index.html">PREV: SHOT ←</a><a class="d-mini" href="../dream/index.html">NEXT: DREAM →</a></div></header>
+<main class="d-main" id="main" tabindex="-1"><div class="lab-body">
+  <aside class="lab-side" aria-label="实验导航">
+    <div class="lab-side-head"><span>WORKSPACE</span><b>field-07</b></div>
+    <label class="lab-search"><svg><use href="#i-search"/></svg><input id="runSearch" placeholder="搜索 run / 标签" autocomplete="off"></label>
+    <nav class="lab-nav" aria-label="视图"><a class="on" href="#runs">RUNS <span>18</span></a><a href="#datasets">DATASETS <span>04</span></a><a href="#env">ENVIRONMENT <span>01</span></a><a href="#logs">LOGS <span>128</span></a></nav>
+    <div class="lab-side-note"><b>DEMO DATA</b><p>这些 run、指标与日志是固定种子的合成数据，用于验证高密度科研界面，不代表真实实验结论。</p></div>
+    <div class="lab-side-foot"><span>STATION / LOCAL</span><span>v0.5.1</span></div>
+  </aside>
+  <section class="lab-main">
+    <header class="lab-hero cam-tilt" data-cam="1" style="--d:.25"><div><div class="d-kicker">FIELD / LATENT STUDY / 18 RUNS</div><h1 class="d-display">FIELD<br><em>LAB</em></h1></div><div class="lab-hero-side"><p class="lab-jp">まだ、途中の結果を。</p><div class="lab-run-no"><span>ACTIVE RUN</span><b>024</b></div><p class="d-note">高密度实验台：指标、曲线、条件与记录共用一个阅读顺序。所有数据来自可复现的合成种子。</p></div></header>
+    <section class="lab-kpis cam" data-cam="1" style="--d:.4" aria-label="关键指标"><div class="kpi"><span>LOSS / VAL</span><b>0.184</b><i>−0.031 / 1K</i></div><div class="kpi"><span>ACCURACY</span><b>92.4<small>%</small></b><i>+1.8 / 1K</i></div><div class="kpi"><span>STEP</span><b>12.8<small>K</small></b><i>OF 16K</i></div><div class="kpi"><span>WALL / GPU</span><b>03:12</b><i>A100 · 1×</i></div></section>
+    <div class="lab-grid">
+      <section class="lab-chart d-card" aria-label="指标曲线"><div class="lab-card-head"><div><span class="lab-kicker">CURVE / 曲线</span><h2>Training trace</h2></div><div class="d-seg" id="metricSeg"><button class="on" data-metric="loss">LOSS</button><button data-metric="acc">ACC</button><button data-metric="lr">LR</button></div></div><div class="chart-wrap"><svg id="chart" viewBox="0 0 760 260" role="img" aria-label="训练曲线"><g id="grid"></g><g id="lines"></g><g id="axis"></g></svg></div><div class="chart-legend"><span><i style="background:#4238FF"></i>run 024 / field</span><span><i style="background:#FF5B7C"></i>run 021 / baseline</span><span><i style="background:#55E3B8"></i>run 019 / warm</span><span class="chart-note">X / 0–16K STEP · Y / NORMALIZED</span></div></section>
+      <aside class="lab-config d-card" aria-label="实验条件"><div class="lab-card-head"><div><span class="lab-kicker">CONFIG / 条件</span><h2>Run parameters</h2></div><span class="lab-tag">EDITABLE</span></div><div class="cfg-grid"><label class="d-field"><span class="d-label">LEARNING RATE</span><input id="lr" class="d-input" value="0.00024"></label><label class="d-field"><span class="d-label">BATCH</span><select id="batch" class="d-input"><option>128</option><option>256</option><option>512</option></select></label><label class="d-field"><span class="d-label">SEED</span><input id="seed" class="d-input" value="7024"></label><label class="d-field"><span class="d-label">SCHEDULER</span><select id="sched" class="d-input"><option>cosine</option><option>linear</option><option>one-cycle</option></select></label></div><div class="cfg-cmd"><span>COMMAND</span><code id="cmd">run --lr .00024 --batch 128 --seed 7024 --sched cosine</code></div><button class="d-btn soft" id="copyCmd">COPY COMMAND</button><div class="cfg-foot"><span>EST. 03:12</span><span>GPU 1× A100</span><span>FP16</span></div></aside>
+    </div>
+    <section class="lab-runs" aria-label="实验记录"><div class="lab-runs-head"><div><span class="lab-kicker">RECORDS / 记录</span><h2>18 runs in this sweep</h2></div><div class="lab-runs-tools"><label class="lab-search small"><svg><use href="#i-search"/></svg><input id="tableSearch" placeholder="filter runs" autocomplete="off"></label><div class="d-seg" id="statusSeg"><button class="on" data-status="all">ALL</button><button data-status="done">DONE</button><button data-status="running">RUN</button><button data-status="failed">FAIL</button></div></div></div>
+      <div class="run-table"><div class="run-head"><span>RUN</span><span>NAME / TAGS</span><span>LOSS</span><span>ACC</span><span>STEP</span><span>STATE</span><span></span></div><div id="runs"></div></div><div class="run-foot"><span>18 / 18 RUNS</span><span>SYNTHETIC DEMO DATA / SEED 7024</span><span>CLICK A ROW TO OPEN</span></div></section>
+    <footer class="lab-foot"><span>DNDL 2.0.0 / FIELD LAB</span><span>READ, COMPARE, RE-RUN</span><span>RELEASED 2.0.0</span></footer>
+  </section>
+</div></main></div></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></symbol></svg>
+<script src="../../js/dndl.js"></script><script src="./lab.js"></script></body></html>

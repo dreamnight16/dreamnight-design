@@ -1,0 +1,64 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SIGNAL / DNDL 2.0 2.0.0</title>
+<link rel="stylesheet" href="../../css/dndl.css"><link rel="stylesheet" href="./signal.css">
+</head><body data-product="signal" data-expression="expressive">
+<a class="skip" href="#main">跳到内容</a>
+<div class="d-shell">
+  <aside class="d-rail" aria-label="产品导航">
+    <a class="d-mark" href="../../../index.html" aria-label="DNDL 2.0.0 入口"><i></i></a>
+    <a class="d-rbtn on" href="./index.html" aria-current="page">LIB<span>信号</span></a>
+    <a class="d-rbtn" href="../shot/index.html">SHOT<span>截图</span></a>
+    <a class="d-rbtn" href="../lab/index.html">LAB<span>实验</span></a>
+    <a class="d-rbtn" href="../dream/index.html">DREAM<span>企划</span></a>
+    <div class="d-rfoot"><a class="d-mini icon" href="../../../index.html" aria-label="返回设计语言入口">⌂</a></div>
+  </aside>
+  <div class="d-stage">
+    <header class="d-top"><div class="d-crumb"><span>DNDL 2.0.0</span><i>—</i><b>SIGNAL</b></div><div class="d-topact"><button class="d-mini" id="themeBtn">NIGHT / LIGHT</button><a class="d-mini" href="../../../index.html">LANGUAGE ↗</a><a class="d-mini" href="../lab/index.html">NEXT: LAB →</a></div></header>
+    <main class="d-main" id="main" tabindex="-1">
+      <div class="d-page sig-page">
+        <header class="sig-head d-head cam-tilt" data-cam="1" style="--d:.28">
+          <div><div class="d-kicker">2.0.0 / LISTENING OBJECT / 08 TRACKS</div><h1 class="d-display">SIGNAL</h1><p class="sig-sub">きく、ならべる、また戻る。</p></div>
+          <div class="d-side"><p class="d-note">一张可以真正操作的音乐列表。色带不是装饰，它是曲目的身份；奶油板不是卡片，它是列表所在的平面。行在原地展开，底部播放器属于同一块平面。</p><div class="d-stats"><div class="d-stat"><b id="stCount">08</b><span>TRACKS</span></div><div class="d-stat"><b>34</b><span>MINUTES</span></div><div class="d-stat"><b>24</b><span>SEC SYNTH</span></div></div></div>
+          <div class="d-wordrail" aria-hidden="true">音の / 棚 / と / 再生</div>
+        </header>
+        <section class="sig-toolbar cam" data-cam="1" style="--d:.42" aria-label="搜索与筛选">
+          <label class="sig-search"><svg aria-hidden="true"><use href="#i-search"/></svg><input id="q" class="d-input" placeholder="搜索曲名、作者、标签…" autocomplete="off"></label>
+          <div class="d-seg" id="sortSeg" role="group" aria-label="排序"><button class="on" data-sort="new">NEW</button><button data-sort="bpm">BPM</button><button data-sort="az">A–Z</button></div>
+          <div class="d-chipbox" id="filters" aria-label="筛选"><button class="d-chip on" data-filter="all">ALL <span id="allCount">08</span></button><button class="d-chip" data-filter="vocal">VOCAL</button><button class="d-chip" data-filter="beat">BEAT</button><button class="d-chip" data-filter="night">NIGHT</button></div>
+        </section>
+        <section class="shelf cam" data-cam="1" style="--d:.72" aria-label="曲目列表">
+          <div class="shelf-head"><span>NO.</span><span>TITLE / ARTIST</span><span>TAGS</span><span>BPM</span><span>LEN</span><span></span></div>
+          <div id="list" class="sig-list"></div>
+          <div class="shelf-foot"><span id="listCount">08 / 08 TRACKS</span><span>ORIGINAL SYNTH / NO SAMPLES</span><span>CLICK A ROW TO OPEN</span></div>
+        </section>
+        <section class="sig-program cam" data-cam="1" style="--d:.58" aria-labelledby="progTitle">
+          <div class="prog-head">
+            <div><div class="d-kicker">02 / DOUJIN PROGRAM / 2026.12.20</div><h2 class="d-title" id="progTitle">PROGRAM</h2><p class="prog-jp d-jp">同人イベント、その日の順番。</p></div>
+            <div class="prog-side"><p class="d-note">一场虚构的公开试听会。时间、类型、时长、状态都是真实信息；每一行仍然原地展开，原路返回。这不是装饰日程，它验证的是另一种真实信息结构。</p><div class="prog-facts"><span><b>01</b> ROOM</span><span><b>04</b> SESSIONS</span><span><b>19:00</b> DOORS</span></div></div>
+            <div class="d-wordrail" aria-hidden="true">同人 / 音源 / 頒布 / 試聴</div>
+          </div>
+          <div class="prog-table" id="programList"></div>
+          <div class="prog-foot"><span>ALL SESSIONS / DEMO</span><span>ONE ROOM / 105 MIN</span><span>ENTRY FREE / NO RECORDING</span></div>
+        </section>
+        <footer class="sig-foot"><span>DNDL 2.0.0 / SIGNAL</span><span>TYPE, SHAPE, COLOR, MOTION — ONE LANGUAGE</span><span>RELEASED 2.0.0</span></footer>
+      </div>
+    </main>
+  </div>
+</div>
+<div class="deck" id="deck" aria-label="播放器">
+  <div class="deck-cover" id="deckCover" aria-hidden="true"><span>夜</span></div>
+  <div class="deck-info"><div class="deck-meta"><span id="deckState">READY</span><span id="deckNo">NO. 03</span></div><strong id="deckTitle">夜をほどく</strong><span id="deckArtist">灯 / Akari</span></div>
+  <div class="deck-progress"><div class="deck-bar"><i id="bar"></i></div><div class="deck-time"><span id="elapsed">0:00</span><span id="total">0:24 / EXCERPT</span></div></div>
+  <div class="deck-controls"><button class="deck-btn" id="prev" aria-label="上一首"><svg><use href="#i-prev"/></svg></button><button class="deck-play" id="play" aria-label="播放"><svg><use href="#i-play"/></svg></button><button class="deck-btn" id="next" aria-label="下一首"><svg><use href="#i-next"/></svg></button></div>
+</div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+<symbol id="i-prev" viewBox="0 0 24 24"><path d="M7 5v14M18 6.5v11L9.5 12z"/></symbol>
+<symbol id="i-next" viewBox="0 0 24 24"><path d="M17 5v14M6 6.5v11L14.5 12z"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+</svg>
+<script src="../../js/dndl.js"></script>
+<script src="./signal.js"></script>
+</body></html>

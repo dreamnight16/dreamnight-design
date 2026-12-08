@@ -1,0 +1,68 @@
+{
+  "when": "2026-12-05T14:10:36.749Z",
+  "desktop": {
+    "system": {
+      "cards": [
+        "ACTIVE",
+        "CONTENT",
+        "PLAYING",
+        "SPEECH",
+        "RHYTHM",
+        "VOICE"
+      ],
+      "cols": "334px 334px 334px",
+      "star": true,
+      "petal": true,
+      "orbit": true,
+      "bubble": true,
+      "beat": 16,
+      "kana": true,
+      "errs": []
+    },
+    "signal": {
+      "playing": true,
+      "rows": 1,
+      "rowStar": "9px",
+      "deckNode": "1",
+      "barBg": "repeating-linear-gradient(90deg, rgba(18, 16, 31, 0.18) 0px,",
+      "errs": []
+    },
+    "shot": {
+      "active": "rect",
+      "spark": "8px",
+      "radius": "20px 20px 20px 5px",
+      "hist": "24px 24px 24px 6px",
+      "errs": []
+    },
+    "lab": {
+      "kpi": 4,
+      "r1": "32px 32px 32px 8px",
+      "r2": "8px 32px 32px",
+      "run": 2,
+      "star": "polygon(50% 0px, 62% 38%, 100%",
+      "errs": []
+    },
+    "dream": {
+      "open": 1,
+      "star": "9px",
+      "color": "rgb(176, 35, 88)",
+      "errs": []
+    }
+  },
+  "mobile": {
+    "system": {
+      "sw": 390,
+      "iw": 390,
+      "cols": "362px",
+      "errs": []
+    },
+    "signal": {
+      "sw": 390,
+      "iw": 390,
+      "playing": true,
+      "rows": 1,
+      "errs": []
+    }
+  },
+  "errs": []
+}

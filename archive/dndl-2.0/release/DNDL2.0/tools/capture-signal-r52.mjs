@@ -1,0 +1,23 @@
+import { connectPage } from "../../DNDL2-R2/tools/cdp.mjs";
+const p=await connectPage("DNDL2-R5");
+const base="F:/项目/设计规范/DNDL2-R5/shots/";
+await p.send("Network.enable");await p.send("Network.setCacheDisabled",{cacheDisabled:true});
+async function ready(){await p.evaluate("document.fonts.ready.then(function(){return true})");await p.wait(800)}
+await p.send("Emulation.setDeviceMetricsOverride",{width:1440,height:900,deviceScaleFactor:1,mobile:false});
+await p.goto("http://127.0.0.1:4187/DNDL2-R5/site/apps/signal/index.html?d="+Date.now(),1000);await ready();
+await p.mouse("mouseMoved",1280,420);await p.wait(700);
+console.log("DESK",JSON.stringify(await p.evaluate("(function(){var q=document.querySelector('.sig-program');return {errs:(window.__errs||[]).slice(),sw:document.documentElement.scrollWidth,iw:innerWidth,prog:document.querySelectorAll('.prog-row').length,camX:getComputedStyle(document.documentElement).getPropertyValue('--cam-x'),q:q?{y:q.getBoundingClientRect().top,h:q.getBoundingClientRect().height}:null}})()")));
+await p.evaluate("document.documentElement.style.scrollBehavior='auto';(function(){var el=document.querySelector('.sig-program');window.scrollTo(0,el.getBoundingClientRect().top+window.scrollY-84)})()");await p.wait(900);console.log("SCROLL",JSON.stringify(await p.evaluate("(function(){return {y:scrollY,prog:document.querySelector('.sig-program').getBoundingClientRect().top}})()")));await p.shot(base+"r5-signal-program-01.png");
+await p.evaluate("document.querySelector('.prog-main').click()");await p.wait(700);await p.evaluate("document.documentElement.style.scrollBehavior='auto';(function(){var el=document.querySelector('.prog-row.is-open');window.scrollTo(0,el.getBoundingClientRect().top+window.scrollY-120)})()");await p.wait(500);await p.shot(base+"r5-signal-program-open-01.png");
+console.log("PROG",JSON.stringify(await p.evaluate("(function(){var o=document.querySelector('.prog-row.is-open');return {open:document.querySelectorAll('.prog-row.is-open').length,aria:o?o.querySelector('.prog-main').getAttribute('aria-expanded'):null,h:o?o.getBoundingClientRect().height:0,errs:(window.__errs||[]).slice()}})()")));
+await p.evaluate("document.querySelector('.prog-main').click()");await p.wait(500);
+await p.evaluate("document.documentElement.style.scrollBehavior='auto';window.scrollTo(0,0)");await p.wait(800);
+await p.evaluate("document.querySelector('.rec-main').click()");await p.wait(350);await p.shot(base+"r5-signal-open-flight.png");await p.wait(700);await p.shot(base+"r5-signal-open-02.png");
+console.log("OPEN",JSON.stringify(await p.evaluate("(function(){return {open:document.querySelectorAll('.rec.is-open').length,deckY:document.querySelector('.deck').getBoundingClientRect().top,errs:(window.__errs||[]).slice()}})()")));
+await p.send("Emulation.setDeviceMetricsOverride",{width:390,height:844,deviceScaleFactor:2,mobile:true});
+await p.goto("http://127.0.0.1:4187/DNDL2-R5/site/apps/signal/index.html?m="+Date.now(),1200);await ready();
+console.log("MOBILE-TOP",JSON.stringify(await p.evaluate("(function(){return {errs:(window.__errs||[]).slice(),sw:document.documentElement.scrollWidth,iw:innerWidth}})()")));
+await p.evaluate("document.documentElement.style.scrollBehavior='auto';(function(){var el=document.querySelector('.sig-program');window.scrollTo(0,el.getBoundingClientRect().top+window.scrollY-58)})()");await p.wait(900);await p.shot(base+"r5-signal-mobile-program.png");
+await p.evaluate("document.querySelector('.prog-main').click()");await p.wait(800);await p.evaluate("document.documentElement.style.scrollBehavior='auto';(function(){var el=document.querySelector('.prog-row.is-open');window.scrollTo(0,el.getBoundingClientRect().top+window.scrollY-90)})()");await p.wait(500);await p.shot(base+"r5-signal-mobile-program-open.png");
+console.log("MOBILE-PROG",JSON.stringify(await p.evaluate("(function(){return {sw:document.documentElement.scrollWidth,iw:innerWidth,open:document.querySelectorAll('.prog-row.is-open').length,h:document.querySelector('.prog-row.is-open').getBoundingClientRect().height,errs:(window.__errs||[]).slice()}})()")));
+process.exit(0);

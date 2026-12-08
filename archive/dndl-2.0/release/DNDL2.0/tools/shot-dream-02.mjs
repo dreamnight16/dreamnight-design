@@ -1,0 +1,13 @@
+import { connectPage } from "../../DNDL2-R2/tools/cdp.mjs";
+const p=await connectPage("DNDL2-R5");
+await p.send("Network.enable");await p.send("Network.setCacheDisabled",{cacheDisabled:true});
+await p.send("Emulation.setDeviceMetricsOverride",{width:1440,height:900,deviceScaleFactor:1,mobile:false});
+await p.goto("http://127.0.0.1:4187/DNDL2-R5/site/apps/dream/index.html?l="+Date.now(),1000);await p.wait(500);
+await p.evaluate("document.querySelector('#themeBtn').click()");await p.wait(1200);
+const a=await p.evaluate("(function(){var r=document.querySelector('.d-rail');return {theme:document.body.getAttribute('data-theme'),rail:getComputedStyle(r).backgroundColor,railRect:r.getBoundingClientRect().toJSON(),top:getComputedStyle(document.querySelector('.d-top')).backgroundColor}})()");console.log(a);
+await p.mouse("mouseMoved",1432,8);await p.shot("F:/项目/设计规范/DNDL2-R5/shots/r5-dream-light-02.png");
+await p.send("Emulation.setDeviceMetricsOverride",{width:390,height:844,deviceScaleFactor:2,mobile:true});
+await p.goto("http://127.0.0.1:4187/DNDL2-R5/site/apps/dream/index.html?m2="+Date.now(),1000);await p.wait(500);await p.mouse("mouseMoved",384,8);
+const m=await p.evaluate("(function(){var h=document.querySelector('.drm-title'),r=h.getBoundingClientRect();return {title:r.toJSON(),font:getComputedStyle(h).fontSize,sw:document.documentElement.scrollWidth,iw:innerWidth}})()");console.log(m);
+await p.shot("F:/项目/设计规范/DNDL2-R5/shots/r5-dream-mobile-02.png");
+process.exit(0);

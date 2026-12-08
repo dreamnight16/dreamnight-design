@@ -1,0 +1,60 @@
+{
+  "info": {
+    "errs": [],
+    "sw": 1440,
+    "iw": 1440,
+    "frame": {
+      "x": 182,
+      "y": 112.875,
+      "width": 924,
+      "height": 614.25,
+      "top": 112.875,
+      "right": 1106,
+      "bottom": 727.125,
+      "left": 182
+    },
+    "img": {
+      "x": 231,
+      "y": 161.875,
+      "width": 826,
+      "height": 516.25,
+      "top": 161.875,
+      "right": 1057,
+      "bottom": 678.125,
+      "left": 231
+    },
+    "marks": 2,
+    "notes": 1,
+    "history": 4
+  },
+  "drawn": {
+    "marks": 4,
+    "count": "4 MARKS",
+    "errs": []
+  },
+  "undone": {
+    "marks": 4,
+    "count": "4 MARKS"
+  },
+  "exported": {
+    "toast": "EXPORT / signal-library · 0.9 MB",
+    "errs": [],
+    "saved": 5
+  },
+  "mobile": {
+    "sw": 390,
+    "iw": 390,
+    "errs": [],
+    "tools": 8,
+    "frame": {
+      "x": 12,
+      "y": 125,
+      "width": 394.109375,
+      "height": 263.5625,
+      "top": 125,
+      "right": 406.109375,
+      "bottom": 388.5625,
+      "left": 12
+    }
+  }
+}

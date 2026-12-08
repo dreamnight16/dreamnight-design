@@ -1,0 +1,70 @@
+{
+ "sig0": {
+  "errs": [],
+  "row": true,
+  "inner": true,
+  "rows": "0px",
+  "innerOp": "0"
+ },
+ "sigOpen90": {
+  "rows": "128.359px",
+  "innerOp": "0.685716",
+  "innerTr": "matrix(0.988299, 0, 0, 0.988299, 0, -10.9212)",
+  "tabAnim": "d-pop",
+  "open": 1
+ },
+ "sigOpen640": {
+  "rows": "297px",
+  "innerOp": "1",
+  "innerTr": "none"
+ },
+ "sigClose120": {
+  "rows": "15.0938px",
+  "innerOp": "0.00263636",
+  "innerTr": "matrix(0.986586, 0, 0, 0.986586, 0, -12.5196)",
+  "open": 0
+ },
+ "sigPlay": {
+  "playing": true,
+  "ring": "d-orbit-spin",
+  "node": "d-breathe",
+  "cover": "d-breathe",
+  "coverAnims": 1,
+  "errs": []
+ },
+ "labOpen80": {
+  "rows": "72.4219px",
+  "innerOp": "1",
+  "open": 1,
+  "chart": "0px"
+ },
+ "labOpen680": {
+  "rows": "139px",
+  "innerOp": "1",
+  "errs": []
+ },
+ "dream120": {
+  "rows": "135.562px",
+  "innerOp": "1",
+  "open": 1,
+  "errs": []
+ },
+ "shotTool": {
+  "on": true,
+  "anim": "d-pop",
+  "frame": "d-scale-in",
+  "errs": []
+ },
+ "systemSwitch": {
+  "art": true,
+  "anim": "none",
+  "anims": 1,
+  "title": "WORK",
+  "errs": []
+ },
+ "mobile": {
+  "sw": 390,
+  "iw": 390,
+  "errs": []
+ }
+}

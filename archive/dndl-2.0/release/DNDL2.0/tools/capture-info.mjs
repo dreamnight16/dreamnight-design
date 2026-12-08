@@ -1,0 +1,35 @@
+import { connectPage } from "../../DNDL2-R2/tools/cdp.mjs";
+const p=await connectPage("DNDL2-R5");
+const base="F:/项目/设计规范/DNDL2-R5/shots/";
+const fs=await import("node:fs/promises");
+await p.send("Network.enable");await p.send("Network.setCacheDisabled",{cacheDisabled:true});
+async function ready(){await p.evaluate("document.fonts.ready.then(function(){return true})");await p.wait(700)}
+async function go(url,w,h,m){await p.send("Emulation.setDeviceMetricsOverride",{width:w,height:h,deviceScaleFactor:m?2:1,mobile:!!m});await p.goto(url+"?d="+Date.now(),1200);await ready()}
+const url="http://127.0.0.1:4187/DNDL2-R5/site/system/index.html";
+await go(url,1440,900,false);
+const a=await p.evaluate("(function(){var h=document.querySelector('.sys-head h1');var g=document.querySelector('.obj-grid');return {errs:(window.__errs||[]).slice(),sw:document.documentElement.scrollWidth,iw:innerWidth,h1:h?h.textContent:null,h1w:h?h.getBoundingClientRect().width:0,h1sw:h?h.scrollWidth:0,cols:g?getComputedStyle(g).gridTemplateColumns:null,rows:document.querySelectorAll('.obj-row').length,stage:document.querySelector('#objStage').getBoundingClientRect().height,state:document.querySelector('#objState').textContent,dt:document.querySelectorAll('.obj-read dt').length}})()");
+console.log("TOP",JSON.stringify(a));
+await p.shot(base+"r5-info-system.png");
+await p.evaluate("document.querySelector('[data-obj=work]').click()");await p.wait(500);
+console.log("WORK",JSON.stringify(await p.evaluate("window.__infoState()")));
+await p.shot(base+"r5-info-work.png");
+await p.evaluate("document.querySelector('[data-obj=selection]').click()");await p.wait(300);
+await p.evaluate("document.querySelector('#objStage').click()");await p.wait(500);
+await p.shot(base+"r5-info-selection-open.png");
+console.log("OPEN",JSON.stringify(await p.evaluate("window.__infoState()")));
+await p.evaluate("document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}))");await p.wait(200);
+console.log("ESC",JSON.stringify(await p.evaluate("window.__infoState()")));
+await p.evaluate("document.querySelector('[data-obj=track]').click()");await p.wait(300);
+await p.evaluate("document.documentElement.style.scrollBehavior='auto';(function(){var e=document.querySelector('#objects');window.scrollTo(0,e.getBoundingClientRect().top+scrollY-56)})()");await p.wait(300);
+await p.shot(base+"r5-info-track.png");
+await go(url,390,844,true);
+await p.evaluate("document.querySelector('[data-obj=track]').click()");await p.wait(300);
+await p.evaluate("document.documentElement.style.scrollBehavior='auto';(function(){var e=document.querySelector('#objects');window.scrollTo(0,e.getBoundingClientRect().top+scrollY-56)})()");await p.wait(400);
+const m=await p.evaluate("(function(){var g=document.querySelector('.obj-grid');return {errs:(window.__errs||[]).slice(),sw:document.documentElement.scrollWidth,iw:innerWidth,cols:g?getComputedStyle(g).gridTemplateColumns:null,rows:document.querySelectorAll('.obj-row').length,stage:document.querySelector('#objStage').getBoundingClientRect().width}})()");
+console.log("MOB",JSON.stringify(m));
+await p.shot(base+"r5-info-mobile.png");
+await p.evaluate("document.querySelector('[data-obj=selection]').click();document.querySelector('#objStage').click()");await p.wait(500);
+await p.shot(base+"r5-info-mobile-open.png");
+await fs.mkdir("F:/项目/设计规范/DNDL2-R5/audit",{recursive:true});
+await fs.writeFile("F:/项目/设计规范/DNDL2-R5/audit/info-r5.json",JSON.stringify({when:new Date().toISOString(),top:a,mobile:m,open:await p.evaluate("window.__infoState()")},null,2));
+process.exit(0);

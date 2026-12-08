@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DNDL — A Design Language for Information</title>
+<link rel="stylesheet" href="css/dndl.css">
+<style>
+:root{--edge:clamp(20px,4vw,56px)}
+body{background:var(--sys-bg);color:var(--sys-ink);font-family:var(--type-body)}
+.wrap{max-width:1440px;margin:0 auto;padding:0 var(--edge)}
+.top{height:64px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--sys-line);font-family:var(--type-mono);font-size:10px;letter-spacing:.1em}
+.brand{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none;font-family:var(--type-ui);font-size:16px;font-weight:900}
+.brand i{width:23px;height:23px;border:1.5px solid currentColor;border-radius:7px 7px 2px 7px;position:relative}
+.brand i::after{content:"";position:absolute;inset:6px 5px 6px 6px;border-left:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:skewX(-12deg)}
+.top nav{display:flex;gap:24px}.top nav a{color:inherit;text-decoration:none;opacity:.7}
+.hero{padding:clamp(56px,9vw,130px) 0 54px;border-bottom:1px solid var(--sys-line)}
+.kicker{font-family:var(--type-mono);font-size:10px;letter-spacing:.13em;color:var(--sys-primary);margin-bottom:24px}
+h1{font-family:var(--type-display);font-size:clamp(64px,9.3vw,158px);line-height:.84;letter-spacing:-.055em;margin:0;max-width:1200px}
+h1 em{font-style:normal;color:var(--sys-primary)}
+.jp{font-family:var(--type-jp);font-weight:900;color:var(--moe-sakura);font-size:clamp(18px,2vw,28px);margin:20px 0 0}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:40px;align-items:end;margin-top:44px}
+.hero p{margin:0;color:var(--sys-muted);line-height:1.75;font-size:14px;max-width:670px}
+.hero .jp{color:var(--moe-sakura)}
+.chain{font-family:var(--type-mono);font-size:11px;line-height:1.7;letter-spacing:.06em;color:var(--sys-primary);margin-top:18px}
+.stats{display:flex;gap:28px;margin-top:24px}.stats b{display:block;font-family:var(--type-display);font-size:32px;line-height:1}.stats span{font-family:var(--type-mono);font-size:9px;letter-spacing:.1em;color:var(--sys-muted)}
+.entries{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:40px 0 56px}
+.entry{display:block;color:var(--sys-ink);text-decoration:none;background:var(--moe-cream);border:1.5px solid var(--sys-ink);border-radius:44px 44px 44px 8px;padding:30px 32px 28px;box-shadow:11px 11px 0 var(--sys-primary);transition:transform .5s cubic-bezier(.38,1.21,.22,1),box-shadow .5s cubic-bezier(.38,1.21,.22,1)}
+.entry:nth-child(2){box-shadow:11px 11px 0 var(--ref-coral)}
+.entry:hover{transform:translate(-4px,-5px);box-shadow:17px 17px 0 var(--sys-primary)}
+.entry:nth-child(2):hover{box-shadow:17px 17px 0 var(--ref-coral)}
+.entry small{font-family:var(--type-mono);font-size:9px;letter-spacing:.12em;color:var(--sys-ink);opacity:.6}
+.entry h2{font-family:var(--type-display);font-size:clamp(36px,4vw,62px);line-height:.95;letter-spacing:-.04em;margin:14px 0 8px}
+.entry p{font-size:13px;line-height:1.6;color:var(--sys-ink);opacity:.68;margin:0;max-width:420px}
+.entry .go{display:flex;justify-content:space-between;align-items:end;margin-top:26px;font-family:var(--type-mono);font-size:10px;letter-spacing:.1em}
+.use{display:grid;grid-template-columns:1fr 1fr;gap:38px;padding:8px 0 66px}.use>div{min-width:0}pre{max-width:100%}
+.use h3{font-family:var(--type-ui);font-weight:900;font-size:22px;margin:0 0 12px}
+pre{background:#0A0814;color:#F4EEDC;border:1px solid var(--sys-line);border-radius:18px;padding:20px;overflow:auto;font-family:var(--type-mono);font-size:11px;line-height:1.7}
+.docs{display:flex;flex-wrap:wrap;gap:10px}.docs a{font-family:var(--type-mono);font-size:10px;letter-spacing:.05em;padding:8px 12px;border:1px solid var(--sys-line);border-radius:999px;color:inherit;text-decoration:none}
+footer{border-top:1px solid var(--sys-line);padding:22px 0 40px;display:flex;justify-content:space-between;gap:20px;font-family:var(--type-mono);font-size:9px;letter-spacing:.08em;color:var(--sys-muted)}
+@media(max-width:900px){.hero-grid,.use{grid-template-columns:1fr}.entries{grid-template-columns:1fr}.top nav{display:none}h1{font-size:clamp(48px,12vw,76px)}.stats{flex-wrap:wrap}footer{flex-direction:column}}
+@media(max-width:600px){h1{font-size:clamp(34px,9.2vw,40px);line-height:.94;letter-spacing:-.05em}.l2{display:block}h1 br{display:none}.hero{padding-top:48px}.jp{margin-top:16px}.use{gap:28px}}
+</style>
+</head>
+<body data-product="dndl" data-theme="dark">
+<div class="wrap">
+<header class="top">
+  <a class="brand" href="index.html"><i></i><b>DNDL</b></a>
+  <nav><a href="language/">LANGUAGE</a><a href="system/">SYSTEM</a><a href="docs/INFORMATION-AS-INTERFACE.md">PHILOSOPHY</a><a href="https://github.com/dreamnight16/dreamnight-design">GITHUB ↗</a></nav>
+  <span>2.0.0 / DESIGN LANGUAGE</span>
+</header>
+
+<section class="hero">
+  <div class="kicker">DNDL 2.0 / INFORMATION AS INTERFACE / 2026</div>
+  <h1>A <span class="l2">LANGUAGE</span><br>FOR <em>INFORMATION.</em></h1>
+  <p class="jp">情報が、かたちになる。</p>
+  <div class="hero-grid">
+    <div>
+      <p>不是组件库，也不是一套页面模板。它先确定信息对象、属性、关系与动作，再让形状、字体、颜色、材质、运动与空间从这些关系里长出来。</p>
+      <div class="chain">OBJECT → PROPERTY → RELATION → ACTION → SPACE</div>
+      <div class="stats"><div><b>08</b><span>SUPPORT LAYERS</span></div><div><b>32</b><span>CORE TOKENS</span></div><div><b>06</b><span>MOTIFS</span></div><div><b>2.0.0</b><span>RELEASE</span></div></div>
+    </div>
+    <div><p>去掉角色、插画与装饰后，界面仍然成立。萌二与亚文化落在形状角色、圆润日文、酸色状态与真实内容结构上，不靠吉祥物，不靠贴纸。</p></div>
+  </div>
+</section>
+
+<section class="entries">
+  <a class="entry" href="language/"><small>01 / SPECIFICATION</small><h2>LANGUAGE</h2><p>可操作的语言规格：对象链、八个支撑层、token 三层、六种母题、运动曲线与采用步骤。</p><div class="go"><span>OPEN SPEC ↗</span><span>07 SECTIONS</span></div></a>
+  <a class="entry" href="system/"><small>02 / OBJECT LAB</small><h2>SYSTEM</h2><p>四个真实信息对象：曲目、截图选区、实验记录、作品。看对象如何决定形态、行为与空间，而不是反过来。</p><div class="go"><span>OPEN LAB ↗</span><span>04 OBJECTS</span></div></a>
+</section>
+
+<section class="use">
+  <div><h3>Use it in an afternoon.</h3><p style="color:var(--sys-muted);font-size:13px;line-height:1.7">一份 CSS、一份原生 JS、一份 tokens.json。框架无关，无运行时依赖。</p><div class="docs"><a href="ADOPTION.md">ADOPTION</a><a href="LANGUAGE.md">LANGUAGE.md</a><a href="tokens.json">TOKENS.JSON</a><a href="CHANGELOG.md">CHANGELOG</a></div></div>
+  <div><pre>&lt;link rel="stylesheet" href="/dndl/css/dndl.css"&gt;
+&lt;script src="/dndl/js/dndl.js"&gt;&lt;/script&gt;
+&lt;body data-product="your-product" data-theme="dark"&gt;</pre></div>
+</section>
+
+<footer><span>DNDL 2.0.0 · DREAMNIGHT DESIGN LANGUAGE</span><span>NO MASCOT / NO WORLD-BUILDING PACKAGE / MIT</span></footer>
+</div>
+</body>
+</html>

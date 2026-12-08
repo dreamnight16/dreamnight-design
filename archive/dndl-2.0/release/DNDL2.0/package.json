@@ -1,0 +1,35 @@
+{
+  "name": "@dreamnight/dndl",
+  "version": "2.0.0",
+  "private": false,
+  "description": "DNDL — Information as Interface. A general product design language.",
+  "license": "MIT",
+  "style": "site/css/dndl.css",
+  "main": "site/js/dndl.js",
+  "files": [
+    "site/css/dndl.css",
+    "site/js/dndl.js",
+    "tokens.json",
+    "LANGUAGE.md",
+    "ADOPTION.md",
+    "THIRD_PARTY.md"
+  ],
+  "keywords": [
+    "design-system",
+    "design-language",
+    "information-as-interface",
+    "css",
+    "vanilla-js"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/dreamnight16/dreamnight-design"
+  },
+  "scripts": {
+    "audit": "node tools/audit-release-apps.mjs",
+    "serve": "npx serve ."
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

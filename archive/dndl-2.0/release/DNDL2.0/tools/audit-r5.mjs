@@ -1,0 +1,25 @@
+import { connectPage } from "../../DNDL2-R2/tools/cdp.mjs";
+import fs from "node:fs/promises";
+const p=await connectPage("DNDL2-R5");
+const root="http://127.0.0.1:4187/DNDL2-R5/";
+const out={when:new Date().toISOString(),apps:{},mobile:{},entry:{}};
+await p.send("Network.enable");await p.send("Network.setCacheDisabled",{cacheDisabled:true});
+async function load(url,w,h,mobile){await p.send("Emulation.setDeviceMetricsOverride",{width:w,height:h,deviceScaleFactor:mobile?2:1,mobile:mobile});await p.goto(url+"?a="+Date.now(),700);await p.evaluate("document.fonts.ready.then(function(){return true})");await p.wait(700);}
+await p.send("Emulation.setDeviceMetricsOverride",{width:1440,height:900,deviceScaleFactor:1,mobile:false});
+await load(root+"site/apps/signal/index.html",1440,900,false);
+out.apps.signal=await p.evaluate("(function(){var rows=document.querySelectorAll('.rec').length;var f=document.querySelector('.rec-main');f.focus();var k=new KeyboardEvent('keydown',{key:'Enter',bubbles:true});f.dispatchEvent(k);var op=document.querySelectorAll('.rec.is-open').length;document.querySelector('#play').click();return {errs:(window.__errs||[]).slice(),sw:document.documentElement.scrollWidth,iw:innerWidth,rows:rows,openedByEnter:op,state:document.querySelector('#deckState').textContent,cam:document.querySelectorAll('.cam').length,fonts:{dela:document.fonts.check('40px Dela','SIGNAL'),ui:document.fonts.check('700 20px \"DNDL UI\"','LIB')}}})()");await p.wait(1200);out.apps.signal.playing=await p.evaluate("document.querySelector('#deckState').textContent");await p.evaluate("document.querySelector('#play').click()");
+await load(root+"site/apps/shot/index.html",1440,900,false);
+await p.evaluate("document.querySelector('[data-tool=\"rect\"]').click()");await p.wait(200);await p.mouse("mousePressed",520,600,{button:"left",buttons:1,clickCount:1});await p.mouse("mouseMoved",720,690,{button:"left",buttons:1});await p.mouse("mouseReleased",720,690,{button:"left",buttons:0,clickCount:1});await p.wait(300);
+const before=await p.evaluate("document.querySelector('#ink').childElementCount");await p.evaluate("window.__shotUndo()");await p.wait(300);
+out.apps.shot=await p.evaluate("(function(){return {errs:(window.__errs||[]).slice(),sw:document.documentElement.scrollWidth,iw:innerWidth,history:document.querySelectorAll('.shot-ver').length,tools:document.querySelectorAll('.shot-tool').length,cam:document.querySelectorAll('.cam').length}})()");out.apps.shot.marksBeforeUndo=before;out.apps.shot.marksAfterUndo=await p.evaluate("document.querySelector('#ink').childElementCount");
+await load(root+"site/apps/lab/index.html",1440,900,false);
+await p.evaluate("document.querySelector('.run-row .run-main').click()");await p.wait(400);
+out.apps.lab=await p.evaluate("(function(){return {errs:(window.__errs||[]).slice(),sw:document.documentElement.scrollWidth,iw:innerWidth,rows:document.querySelectorAll('.run-row').length,open:document.querySelectorAll('.run-row.is-open').length,cam:document.querySelectorAll('.cam').length,data:!!document.querySelector('.lab-demo')}})()");
+await p.evaluate("document.querySelector('.run-main').focus();document.querySelector('.run-main').dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}))");await p.wait(300);out.apps.lab.afterEsc=await p.evaluate("document.querySelectorAll('.run-row.is-open').length");
+await load(root+"site/apps/dream/index.html",1440,900,false);await p.evaluate("document.querySelector('.drm-row-main').click()");await p.wait(400);
+out.apps.dream=await p.evaluate("(function(){return {errs:(window.__errs||[]).slice(),sw:document.documentElement.scrollWidth,iw:innerWidth,works:document.querySelectorAll('.drm-row').length,open:document.querySelectorAll('.drm-row.is-open').length,detail:!!document.querySelector('.drm-detail'),cam:document.querySelectorAll('.cam').length}})()");
+await p.send("Emulation.setDeviceMetricsOverride",{width:390,height:844,deviceScaleFactor:2,mobile:true});
+for(const n of ["signal","shot","lab","dream"]){await load(root+"site/apps/"+n+"/index.html",390,844,true);out.mobile[n]=await p.evaluate("(function(){return {errs:(window.__errs||[]).slice(),sw:document.documentElement.scrollWidth,iw:innerWidth}})()");}
+await load(root+"index.html",1440,900,false);out.entry.desk=await p.evaluate("(function(){return {errs:(window.__errs||[]).slice(),sw:document.documentElement.scrollWidth,iw:innerWidth,imgs:[].slice.call(document.images).map(function(i){return i.naturalWidth}),links:document.querySelectorAll('a').length}})()");
+await p.send("Emulation.setDeviceMetricsOverride",{width:390,height:844,deviceScaleFactor:2,mobile:true});await load(root+"index.html",390,844,true);out.entry.mobile=await p.evaluate("(function(){return {errs:(window.__errs||[]).slice(),sw:document.documentElement.scrollWidth,iw:innerWidth}})()");
+await fs.mkdir("F:/项目/设计规范/DNDL2-R5/audit",{recursive:true});await fs.writeFile("F:/项目/设计规范/DNDL2-R5/audit/final-r5.json",JSON.stringify(out,null,2));console.log(JSON.stringify(out,null,2));process.exit(0);
