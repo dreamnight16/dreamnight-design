@@ -1,6 +1,6 @@
 # Changelog
 
-## 3.0.0-candidate — 2026-12-08
+## 3.0.0-rc.1 — 2026-12-08
 
 First production candidate. The goal changed from "explore a visual language"
 to "ship a language an agent can execute consistently".
