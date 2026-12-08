@@ -126,8 +126,6 @@ hr { border: 0; border-top: 1px solid var(--d3-line); margin: 0; }
   outline: 2px solid var(--d3-focus);
   outline-offset: 2px;
 }
-.d3-btn:focus-visible,
-.d3-btn--cut:focus-visible { outline: none; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

@@ -66,6 +66,9 @@ snapshot, not a moving reference.
   and figures reach AA in the terminal theme; the 520 px top bar uses 9 px type.
 - Tabs are 32 px high; rail index, breadcrumb, section action and topbar links
   have at least a 28 px hit area.
+- Buttons no longer suppress the global focus ring: keyboard focus shows the
+  2 px signal outline at 2 px offset in both themes; the cut variant keeps its
+  inset ring.
 - Added `tools/export-qt.mjs` and generated `dist/qt/dndl3_tokens.h`: 133
   tokens with paper/terminal values, 6 density overrides and `kVersion`.
   `examples/qt-tokens.cpp` compiles against the header and asserts the surface.
