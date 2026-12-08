@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="paper">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>内容浏览 · DNDL 3.0</title>
+  <meta name="description" content="DNDL 3.0 参考页面：内容浏览，筛选、网格、列表与原位展开。">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="../dndl.css">
+  <link rel="stylesheet" href="../pages.css">
+</head>
+<body class="d3-app">
+  <a class="d3-skip-link" href="#main">跳到主内容</a>
+  <aside class="d3-rail" aria-label="品牌脊">
+    <span class="d3-rail__mark" aria-hidden="true">D</span>
+    <span class="d3-rail__label">DreamNight Design Language · 3.0</span>
+    <nav class="d3-rail__index" aria-label="页面索引">
+        <a href="../pages/project.html"><span>01</span></a>
+        <a href="../pages/browse.html" aria-current="page"><span>02</span></a>
+        <a href="../pages/desktop.html"><span>03</span></a>
+        <a href="../pages/settings.html"><span>04</span></a>
+        <a href="../pages/lab.html"><span>05</span></a>
+        <a href="../pages/doujin.html"><span>06</span></a>
+        <a href="../pages/components.html"><span>07</span></a>
+    </nav>
+    <span class="d3-rail__status" aria-hidden="true"></span>
+  </aside>
+  <div class="d3-frame">
+    <header class="d3-topbar">
+      <a class="d3-topbar__brand" href="../index.html">DNDL <span>3.0 / PRECISION PAPER</span></a>
+      <nav class="d3-topbar__nav" aria-label="主导航">
+          <a class="d3-topbar__link" href="../pages/project.html">01 档案</a>
+          <a class="d3-topbar__link" href="../pages/browse.html" aria-current="page">02 浏览</a>
+          <a class="d3-topbar__link" href="../pages/desktop.html">03 工具</a>
+          <a class="d3-topbar__link" href="../pages/settings.html">04 设置</a>
+          <a class="d3-topbar__link" href="../pages/lab.html">05 实验</a>
+          <a class="d3-topbar__link" href="../pages/doujin.html">06 企划</a>
+          <a class="d3-topbar__link" href="../pages/components.html">07 组件</a>
+      </nav>
+      <span class="d3-topbar__spacer"></span>
+      <span class="d3-topbar__meta">SAMPLE · 2026.12</span>
+      <button class="d3-btn d3-btn--ghost d3-btn--sm d3-btn--icon" type="button" data-theme-toggle data-theme-label="主题" aria-label="切换主题" data-tooltip="纸面 / 终端">◐</button>
+    </header>
+    <main id="main" class="">
+    <div class="d3-page">
+      <header class="d3-page-head">
+        <p class="d3-kicker">02 / 内容浏览 <span class="d3-badge">6 项示例</span></p>
+        <h1 class="d3-h1 d3-mt-2">索引、筛选与<em class="d3-signal-text">原位展开</em></h1>
+        <p class="d3-lede d3-mt-3">同一个浏览场景，从网格到列表只改变信息密度，不改变字体、颜色与几何。点击“详情”在卡片原位展开，关闭后焦点回到触发按钮。</p>
+      </header>
+
+      <div class="br-controls">
+        <div class="br-search">
+          <svg class="d3-icon" aria-hidden="true"><use href="../assets/icons.svg#i-search"></use></svg>
+          <label class="d3-sr-only" for="q">搜索项目</label>
+          <input class="d3-input" id="q" type="search" placeholder="搜索项目、标签、年份">
+        </div>
+        <div class="d3-cluster d3-grow">
+          <button class="d3-chip is-active" type="button" aria-pressed="true">全部</button>
+          <button class="d3-chip" type="button" aria-pressed="false">设计</button>
+          <button class="d3-chip" type="button" aria-pressed="false">工程</button>
+          <button class="d3-chip" type="button" aria-pressed="false">媒体</button>
+        </div>
+        <label class="d3-field d3-field--inline">
+          <span class="d3-sr-only">排序</span>
+          <span class="d3-select">
+            <select>
+              <option>最近更新</option>
+              <option>按年份</option>
+              <option>按名称</option>
+            </select>
+          </span>
+        </label>
+        <div class="d3-btn-group" role="group" aria-label="视图">
+          <button class="d3-btn d3-btn--sm d3-btn--icon" type="button" aria-pressed="true" aria-label="网格视图"><svg class="d3-icon"><use href="../assets/icons.svg#i-grid"></use></svg></button>
+          <button class="d3-btn d3-btn--sm d3-btn--icon" type="button" aria-pressed="false" aria-label="列表视图"><svg class="d3-icon"><use href="../assets/icons.svg#i-list"></use></svg></button>
+        </div>
+      </div>
+
+      <div class="br-layout">
+        <aside class="br-filter" aria-label="筛选">
+          <div class="br-filter__group">
+            <p class="br-filter__title">类型</p>
+            <div class="br-filter__list">
+              <label class="d3-check"><input type="checkbox" checked><span>设计系统</span><span class="br-filter__count">06</span></label>
+              <label class="d3-check"><input type="checkbox" checked><span>产品界面</span><span class="br-filter__count">09</span></label>
+              <label class="d3-check"><input type="checkbox"><span>研究记录</span><span class="br-filter__count">14</span></label>
+              <label class="d3-check"><input type="checkbox"><span>媒体与企划</span><span class="br-filter__count">05</span></label>
+            </div>
+          </div>
+          <div class="br-filter__group">
+            <p class="br-filter__title">年份</p>
+            <div class="br-filter__list">
+              <label class="d3-check"><input type="radio" name="year" checked><span>2026</span><span class="br-filter__count">11</span></label>
+              <label class="d3-check"><input type="radio" name="year"><span>2025</span><span class="br-filter__count">12</span></label>
+              <label class="d3-check"><input type="radio" name="year"><span>更早</span><span class="br-filter__count">11</span></label>
+            </div>
+          </div>
+          <div class="br-filter__group">
+            <p class="br-filter__title">标签</p>
+            <div class="d3-cluster">
+              <button class="d3-chip d3-chip--sm is-active" type="button" aria-pressed="true">CSS</button>
+              <button class="d3-chip d3-chip--sm" type="button" aria-pressed="false">Qt</button>
+              <button class="d3-chip d3-chip--sm" type="button" aria-pressed="false">字体</button>
+              <button class="d3-chip d3-chip--sm" type="button" aria-pressed="false">空间</button>
+            </div>
+          </div>
+          <div class="br-filter__group">
+            <p class="br-filter__title">状态</p>
+            <label class="d3-switch"><input type="checkbox" checked><span class="d3-small">仅显示已发布</span></label>
+          </div>
+          <button class="d3-btn d3-btn--ghost d3-btn--sm d3-btn--block d3-mt-4" type="button" data-dialog-open="dlg-new">新建条目</button>
+        </aside>
+
+        <div>
+          <div class="d3-between">
+            <p class="d3-caption">显示 6 / 34 项 · 按最近更新排序</p>
+            <div class="d3-cluster">
+              <span class="d3-status d3-status--live">索引在线</span>
+              <button class="d3-btn d3-btn--ghost d3-btn--sm" type="button"><svg class="d3-icon"><use href="../assets/icons.svg#i-download"></use></svg> 导出</button>
+            </div>
+          </div>
+
+          <div class="br-grid">
+            <article class="d3-card d3-card--interactive">
+              <div class="d3-card__media br-card__media"><img src="../assets/media/plate-01.svg" alt="FIELD NOTES 海报"></div>
+              <div class="d3-card__body">
+                <div class="d3-card__top"><span class="br-card__index">01 / 2026</span><span class="d3-badge d3-badge--signal">设计系统</span></div>
+                <h2 class="d3-card__title br-card__title">DNDL 3.0</h2>
+                <p class="d3-card__excerpt">生产级设计语言：Token、组件、参考页面与 Agent 接入规范。</p>
+                <div class="d3-card__foot"><span>CSS / DOCS</span><button class="d3-btn d3-btn--ghost d3-btn--xs" type="button" data-expand-trigger aria-controls="x-01" aria-expanded="false">详情 <svg class="d3-icon d3-expand__chevron"><use href="../assets/icons.svg#i-chevron-down"></use></svg></button></div>
+                <div class="d3-expand" id="x-01">
+                  <div class="d3-expand__inner">
+                    <div class="d3-expand__body">
+                      <p class="d3-small d3-ink-2">零圆角、四像素信号边、衬线标题。组件默认即成品，AI 不需要重新做艺术指导。</p>
+                      <div class="d3-expand__grid d3-mt-3">
+                        <div><span class="d3-label">版本</span><p class="d3-mono d3-small">3.0.0-rc.1</p></div>
+                        <div><span class="d3-label">文件</span><p class="d3-mono d3-small">tokens.css / dndl.css</p></div>
+                        <div><span class="d3-label">状态</span><p class="d3-status d3-status--live">Active</p></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="d3-card d3-card--interactive">
+              <div class="d3-card__media br-card__media"><img src="../assets/media/plate-05.svg" alt="LAB 海报"></div>
+              <div class="d3-card__body">
+                <div class="d3-card__top"><span class="br-card__index">02 / 2026</span><span class="d3-badge">产品界面</span></div>
+                <h2 class="d3-card__title br-card__title">Warehouse Console</h2>
+                <p class="d3-card__excerpt">三栏桌面工具：文件树、数据表、检查器。</p>
+                <div class="d3-card__foot"><span>QT / PYTHON</span><button class="d3-btn d3-btn--ghost d3-btn--xs" type="button" data-expand-trigger aria-controls="x-02" aria-expanded="false">详情 <svg class="d3-icon d3-expand__chevron"><use href="../assets/icons.svg#i-chevron-down"></use></svg></button></div>
+                <div class="d3-expand" id="x-02"><div class="d3-expand__inner"><div class="d3-expand__body"><p class="d3-small d3-ink-2">1280 宽度下保持 13px 表格正文与 36px 行高，信号色只用于当前选择。</p></div></div></div>
+              </div>
+            </article>
+
+            <article class="d3-card d3-card--interactive">
+              <div class="d3-card__media br-card__media"><img src="../assets/media/plate-02.svg" alt="SIGNAL 海报"></div>
+              <div class="d3-card__body">
+                <div class="d3-card__top"><span class="br-card__index">03 / 2025</span><span class="d3-badge">媒体</span></div>
+                <h2 class="d3-card__title br-card__title">SIGNAL</h2>
+                <p class="d3-card__excerpt">播放、歌词与节目单共用一个空间。</p>
+                <div class="d3-card__foot"><span>WEB AUDIO</span><span class="d3-status d3-status--success">Shipped</span></div>
+              </div>
+            </article>
+
+            <article class="d3-card d3-card--interactive">
+              <div class="d3-card__media br-card__media"><img src="../assets/media/plate-03.svg" alt="MATERIAL 海报"></div>
+              <div class="d3-card__body">
+                <div class="d3-card__top"><span class="br-card__index">04 / 2025</span><span class="d3-badge">研究记录</span></div>
+                <h2 class="d3-card__title br-card__title">Material Study</h2>
+                <p class="d3-card__excerpt">纸张、油墨与信号的材质对照。</p>
+                <div class="d3-card__foot"><span>RESEARCH</span><span class="d3-status">Archived</span></div>
+              </div>
+            </article>
+
+            <article class="d3-card d3-card--interactive">
+              <div class="d3-card__media br-card__media"><img src="../assets/media/plate-06.svg" alt="夜航海报"></div>
+              <div class="d3-card__body">
+                <div class="d3-card__top"><span class="br-card__index">05 / 2026</span><span class="d3-badge">企划</span></div>
+                <h2 class="d3-card__title br-card__title">夜航 / Night Passage</h2>
+                <p class="d3-card__excerpt">二次元同人节目与主视觉。</p>
+                <div class="d3-card__foot"><span>DOUJIN</span><span class="d3-status d3-status--live">Planning</span></div>
+              </div>
+            </article>
+
+            <article class="d3-card d3-card--interactive">
+              <div class="d3-card__media br-card__media"><img src="../assets/media/plate-04.svg" alt="ARCHIVE 海报"></div>
+              <div class="d3-card__body">
+                <div class="d3-card__top"><span class="br-card__index">06 / 2024</span><span class="d3-badge">产品界面</span></div>
+                <h2 class="d3-card__title br-card__title">Atelier Tools</h2>
+                <p class="d3-card__excerpt">面向排版与素材的桌面小工具。</p>
+                <div class="d3-card__foot"><span>DESKTOP</span><span class="d3-status">Paused</span></div>
+              </div>
+            </article>
+          </div>
+
+          <div class="br-list">
+            <div class="d3-panel">
+              <div class="d3-panel__head"><span class="d3-panel__title">全部条目</span><span class="d3-panel__meta">6 / 34</span></div>
+              <div class="d3-panel__body">
+                <table class="d3-table">
+                  <caption class="d3-sr-only">项目索引列表</caption>
+                  <thead><tr><th scope="col">编号</th><th scope="col">名称</th><th scope="col">类型</th><th scope="col">年份</th><th scope="col">状态</th></tr></thead>
+                  <tbody>
+                    <tr><td class="d3-td-mono">01</td><td><a href="project.html">DNDL 3.0</a></td><td>设计系统</td><td class="d3-td-num">2026</td><td><span class="d3-status d3-status--live">Active</span></td></tr>
+                    <tr><td class="d3-td-mono">02</td><td>Warehouse Console</td><td>产品界面</td><td class="d3-td-num">2026</td><td><span class="d3-status">Prototype</span></td></tr>
+                    <tr><td class="d3-td-mono">03</td><td>SIGNAL</td><td>媒体</td><td class="d3-td-num">2025</td><td><span class="d3-status d3-status--success">Shipped</span></td></tr>
+                    <tr><td class="d3-td-mono">04</td><td>Material Study</td><td>研究</td><td class="d3-td-num">2025</td><td><span class="d3-status">Archived</span></td></tr>
+                    <tr><td class="d3-td-mono">05</td><td>夜航 / Night Passage</td><td>企划</td><td class="d3-td-num">2026</td><td><span class="d3-status d3-status--live">Planning</span></td></tr>
+                    <tr><td class="d3-td-mono">06</td><td>Atelier Tools</td><td>产品界面</td><td class="d3-td-num">2024</td><td><span class="d3-status">Paused</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <dialog class="d3-dialog" id="dlg-new" aria-labelledby="dlg-new-title">
+      <div class="d3-dialog__head">
+        <div>
+          <p class="d3-kicker d3-dialog__eyebrow">New Entry</p>
+          <h2 class="d3-dialog__title" id="dlg-new-title">新建条目</h2>
+        </div>
+        <button class="d3-dialog__close" type="button" data-dialog-close aria-label="关闭"><svg class="d3-icon"><use href="../assets/icons.svg#i-close"></use></svg></button>
+      </div>
+      <div class="d3-dialog__body">
+        <div class="d3-form__fields">
+          <label class="d3-field"><span class="d3-label">名称</span><input class="d3-input" placeholder="例如：DNDL 3.0 组件库"></label>
+          <label class="d3-field"><span class="d3-label">类型</span><span class="d3-select"><select><option>设计系统</option><option>产品界面</option><option>研究记录</option></select></span></label>
+          <label class="d3-field"><span class="d3-label">摘要</span><textarea class="d3-textarea" rows="3" placeholder="一句话说明这个条目"></textarea></label>
+          <p class="d3-caption">示例对话框。原生 <code class="d3-mono">dialog</code>，支持 Escape、遮罩点击与焦点返回。</p>
+        </div>
+      </div>
+      <div class="d3-dialog__foot">
+        <button class="d3-btn" type="button" data-dialog-close>取消</button>
+        <button class="d3-btn d3-btn--primary" type="button" data-dialog-close>创建</button>
+      </div>
+    </dialog>
+    </main>
+  </div>
+  <script src="../js/dndl.js"></script>
+</body>
+</html>

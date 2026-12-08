@@ -1,0 +1,235 @@
+/* Product layer for the Alice About migration trial.
+   Only layout and one product accent live here; controls, type roles and
+   geometry come from tokens.css + dndl.css. */
+
+.al-app { --al-brand: #8d3f52; --al-brand-soft: #ead9dc; }
+
+.al-page { max-width: 1180px; padding: 56px 40px 72px; }
+
+.al-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 196px;
+  gap: 48px;
+  align-items: end;
+  padding-bottom: 32px;
+  border-bottom: 2px solid var(--d3-ink);
+}
+.al-title {
+  margin: 12px 0 16px;
+  font-family: var(--d3-font-display);
+  font-size: clamp(3.5rem, 8vw, 6.5rem);
+  font-weight: 900;
+  line-height: 0.96;
+  letter-spacing: -0.03em;
+}
+.al-lede {
+  max-width: 46ch;
+  margin: 0;
+  color: var(--d3-ink-2);
+  font-size: var(--d3-fs-lg);
+  line-height: 1.75;
+}
+
+.al-stamp { align-self: end; }
+.al-stamp__block {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  background: var(--al-brand);
+  color: var(--d3-on-ink);
+}
+.al-stamp__block span {
+  writing-mode: vertical-rl;
+  font-family: var(--d3-font-display);
+  font-size: 2rem;
+  font-weight: 900;
+  letter-spacing: 0.18em;
+}
+.al-stamp__meta {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 8px;
+  border-top: 1px solid var(--d3-line);
+  margin-top: 8px;
+  font-family: var(--d3-font-mono);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  color: var(--d3-ink-3);
+}
+
+.al-meta {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-bottom: 1px solid var(--d3-line);
+}
+.al-meta > div {
+  padding: 16px 16px 16px 0;
+  border-right: 1px solid var(--d3-line);
+}
+.al-meta > div + div { padding-left: 16px; }
+.al-meta > div:last-child { border-right: 0; }
+.al-meta__k {
+  display: block;
+  font-family: var(--d3-font-mono);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--d3-ink-3);
+}
+.al-meta__v {
+  display: block;
+  margin-top: 4px;
+  font-size: var(--d3-fs-sm);
+  font-weight: 600;
+}
+.al-meta__v--wait { color: var(--d3-warning); }
+
+.al-content { min-width: 0; }
+
+.al-body {
+  display: grid;
+  grid-template-columns: 208px minmax(0, 1fr);
+  gap: 64px;
+  padding-top: 48px;
+}
+
+.al-index { position: sticky; top: 88px; align-self: start; }
+.al-index__label {
+  margin: 0 0 12px;
+  font-family: var(--d3-font-mono);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  color: var(--d3-ink-3);
+}
+.al-index__item {
+  display: flex;
+  gap: 10px;
+  padding: 9px 0;
+  border-top: 1px solid var(--d3-line-soft);
+  color: var(--d3-ink-2);
+  font-size: var(--d3-fs-sm);
+  text-decoration: none;
+}
+.al-index__item span { font-family: var(--d3-font-mono); font-size: 9px; color: var(--d3-ink-3); padding-top: 2px; }
+.al-index__item:hover { color: var(--d3-ink); border-top-color: var(--d3-ink); }
+.al-index__note {
+  margin-top: 32px;
+  padding-top: 12px;
+  border-top: 1px solid var(--d3-line);
+  color: var(--d3-ink-3);
+  font-size: var(--d3-fs-xs);
+  line-height: 1.65;
+}
+.al-index__note p { margin: 6px 0 0; }
+
+.al-section { padding: 0 0 40px; border-top: 1px solid var(--d3-line-soft); padding-top: 24px; }
+.al-section:first-child { border-top: 0; padding-top: 0; }
+.al-section__head {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+.al-section__no {
+  font-family: var(--d3-font-mono);
+  font-size: 10px;
+  color: var(--d3-ink-3);
+}
+.al-section h2 {
+  margin: 0;
+  font-family: var(--d3-font-display);
+  font-size: var(--d3-fs-2xl);
+  font-weight: 900;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+.al-section__en {
+  margin-left: auto;
+  font-family: var(--d3-font-narrow);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: var(--d3-ink-3);
+}
+.al-section > p {
+  max-width: 62ch;
+  margin: 0;
+  color: var(--d3-ink-2);
+  font-size: var(--d3-fs-base);
+  line-height: 1.9;
+}
+
+.al-note {
+  display: grid;
+  grid-template-columns: 160px minmax(0, 1fr);
+  gap: 16px;
+  margin-top: 20px;
+  padding: 12px 16px;
+  border-left: 3px solid var(--d3-signal);
+  background: var(--d3-surface);
+}
+.al-note p { margin: 0; color: var(--d3-ink-2); font-size: var(--d3-fs-sm); line-height: 1.7; }
+
+.al-facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 20px 0 0;
+  border: 1px solid var(--d3-line);
+}
+.al-facts > div { padding: 12px 16px; border-right: 1px solid var(--d3-line); }
+.al-facts > div:last-child { border-right: 0; }
+.al-facts dt {
+  font-family: var(--d3-font-mono);
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  color: var(--d3-ink-3);
+}
+.al-facts dd { margin: 4px 0 0; font-size: var(--d3-fs-sm); font-weight: 600; }
+
+.al-contact {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 20px;
+  border: 1px solid var(--d3-line);
+  background: var(--d3-surface);
+}
+.al-contact__state { margin: 0; font-family: var(--d3-font-display); font-size: var(--d3-fs-xl); font-weight: 900; }
+
+.al-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 32px;
+  margin-top: 56px;
+  padding-top: 16px;
+  border-top: 1px solid var(--d3-line);
+  color: var(--d3-ink-3);
+  font-size: var(--d3-fs-xs);
+}
+.al-foot p { margin: 6px 0 0; }
+.al-foot__right { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; text-align: right; }
+
+@media (max-width: 960px) {
+  .al-page { padding: 40px 24px 56px; }
+  .al-head { grid-template-columns: minmax(0, 1fr) 148px; gap: 28px; }
+  .al-body { grid-template-columns: 1fr; gap: 32px; }
+  .al-index { position: static; display: none; }
+  .al-meta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .al-meta > div:nth-child(2) { border-right: 0; }
+  .al-meta > div:nth-child(n+3) { border-top: 1px solid var(--d3-line); }
+}
+@media (max-width: 640px) {
+  .al-head { grid-template-columns: 1fr; align-items: start; }
+  .al-stamp { display: none; }
+  .al-title { font-size: clamp(3rem, 14vw, 4rem); }
+  .al-meta { grid-template-columns: 1fr; }
+  .al-meta > div, .al-meta > div + div { padding: 10px 0; border-right: 0; border-top: 1px solid var(--d3-line); }
+  .al-meta > div:first-child { border-top: 0; }
+  .al-facts { grid-template-columns: 1fr; }
+  .al-facts > div { border-right: 0; border-top: 1px solid var(--d3-line); }
+  .al-facts > div:first-child { border-top: 0; }
+  .al-note { grid-template-columns: 1fr; }
+  .al-contact { align-items: flex-start; flex-direction: column; }
+  .al-foot { flex-direction: column; }
+  .al-foot__right { align-items: flex-start; text-align: left; }
+}

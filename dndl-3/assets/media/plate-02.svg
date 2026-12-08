@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" role="img">
+
+<rect width="1200" height="800" fill="#12140F"/>
+<g stroke="#2D3438" stroke-width="1">
+<path d="M0 100h1200M0 200h1200M0 300h1200M0 400h1200M0 500h1200M0 600h1200M0 700h1200"/>
+<path d="M100 0v800M200 0v800M300 0v800M400 0v800M500 0v800M600 0v800M700 0v800M800 0v800M900 0v800M1000 0v800M1100 0v800"/>
+</g>
+<g fill="none" stroke="#35D5D9">
+<circle cx="760" cy="420" r="70" stroke-width="1" opacity=".9"/>
+<circle cx="760" cy="420" r="130" stroke-width="1" opacity=".7"/>
+<circle cx="760" cy="420" r="190" stroke-width="1" opacity=".5"/>
+<circle cx="760" cy="420" r="250" stroke-width="1" opacity=".32"/>
+<circle cx="760" cy="420" r="310" stroke-width="1" opacity=".2"/>
+</g>
+<path d="M760 420 L1060 190" stroke="#35D5D9" stroke-width="2"/>
+<path d="M760 420 L460 560" stroke="#35D5D9" stroke-width="2"/>
+<circle cx="760" cy="420" r="5" fill="#35D5D9"/>
+<text x="64" y="130" fill="#EDEFE9" font-family="Georgia, serif" font-size="76" font-weight="700" letter-spacing="-2">SIGNAL / 02</text>
+<text x="64" y="170" fill="#35D5D9" font-family="monospace" font-size="14" letter-spacing="4">SPATIAL INSTRUMENT · AK-UI SOURCE STUDY</text>
+<g font-family="monospace" font-size="11" fill="#858C85" letter-spacing="1">
+<text x="64" y="260">LAYER 01 / 0.45</text>
+<text x="64" y="282">LAYER 02 / 0.90</text>
+<text x="64" y="304">LAYER 03 / 1.35</text>
+<text x="64" y="326">PERSPECTIVE / 900PX</text>
+</g>
+<g font-family="monospace" font-size="10" fill="#4A5358">
+<text x="920" y="760" text-anchor="end">POINTER PARALLAX · REDUCED-MOTION SAFE · NO WEBGL</text>
+</g>
+<path d="M64 700h420" stroke="#2D3438"/>
+<g fill="#35D5D9">
+<rect x="64" y="712" width="6" height="6"/><rect x="80" y="712" width="6" height="6" opacity=".8"/><rect x="96" y="712" width="6" height="6" opacity=".6"/><rect x="112" y="712" width="6" height="6" opacity=".4"/>
+</g>
+
+</svg>

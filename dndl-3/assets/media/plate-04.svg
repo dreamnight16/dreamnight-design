@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200" width="900" height="1200" role="img">
+
+<rect width="900" height="1200" fill="#ECECE6"/>
+<rect x="0" y="0" width="900" height="1200" fill="none" stroke="#12140F" stroke-width="2"/>
+<path d="M0 300h900" stroke="#12140F" stroke-width="1"/>
+<path d="M0 900h900" stroke="#12140F" stroke-width="1"/>
+<text x="54" y="120" fill="#12140F" font-family="Georgia, serif" font-size="92" font-weight="700" letter-spacing="-4">ARCHIVE</text>
+<text x="54" y="160" fill="#0E7C80" font-family="monospace" font-size="14" letter-spacing="4">PERSONAL INDEX / 2021—2026</text>
+<g stroke="#C2C4BC" stroke-width="1">
+<path d="M54 350h792M54 400h792M54 450h792M54 500h792M54 550h792M54 600h792M54 650h792M54 700h792M54 750h792M54 800h792M54 850h792"/>
+</g>
+<g fill="#12140F" font-family="monospace" font-size="12">
+<text x="54" y="382">2026 / DNDL 3.0 / DESIGN SYSTEM</text>
+<text x="54" y="432">2026 / QIANSI / PRODUCT UI</text>
+<text x="54" y="482">2025 / SIGNAL / MEDIA PLAYER</text>
+<text x="54" y="532">2025 / SHOT / TOOL SUITE</text>
+<text x="54" y="582">2024 / LAB / RESEARCH LOG</text>
+<text x="54" y="632">2023 / DREAM / EXHIBITION</text>
+</g>
+<g fill="#0E7C80" font-family="monospace" font-size="11">
+<text x="820" y="382" text-anchor="end">LIVE</text>
+<text x="820" y="432" text-anchor="end">LIVE</text>
+<text x="820" y="482" text-anchor="end">SHIPPED</text>
+<text x="820" y="532" text-anchor="end">SHIPPED</text>
+<text x="820" y="582" text-anchor="end">ARCHIVE</text>
+<text x="820" y="632" text-anchor="end">ARCHIVE</text>
+</g>
+<text x="54" y="1010" fill="#12140F" font-family="Georgia, serif" font-size="46" font-weight="700">Built at night,</text>
+<text x="54" y="1060" fill="#12140F" font-family="Georgia, serif" font-size="46" font-weight="700">measured by hand.</text>
+<g fill="#12140F">
+<circle cx="60" cy="1120" r="6"/><circle cx="84" cy="1120" r="6"/><circle cx="108" cy="1120" r="6"/><circle cx="132" cy="1120" r="6"/><circle cx="156" cy="1120" r="6" fill="#0E7C80"/><circle cx="180" cy="1120" r="6"/>
+</g>
+<text x="846" y="1126" fill="#6B6E65" font-family="monospace" font-size="10" text-anchor="end">PLATE 04</text>
+
+</svg>

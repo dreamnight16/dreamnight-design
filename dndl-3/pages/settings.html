@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="paper">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>设置 · DNDL 3.0</title>
+  <meta name="description" content="DNDL 3.0 参考页面：设置界面，标准表单、分区导航与配置层示例。">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="../dndl.css">
+  <link rel="stylesheet" href="../pages.css">
+</head>
+<body class="d3-app">
+  <a class="d3-skip-link" href="#main">跳到主内容</a>
+  <aside class="d3-rail" aria-label="品牌脊">
+    <span class="d3-rail__mark" aria-hidden="true">D</span>
+    <span class="d3-rail__label">DreamNight Design Language · 3.0</span>
+    <nav class="d3-rail__index" aria-label="页面索引">
+        <a href="../pages/project.html"><span>01</span></a>
+        <a href="../pages/browse.html"><span>02</span></a>
+        <a href="../pages/desktop.html"><span>03</span></a>
+        <a href="../pages/settings.html" aria-current="page"><span>04</span></a>
+        <a href="../pages/lab.html"><span>05</span></a>
+        <a href="../pages/doujin.html"><span>06</span></a>
+        <a href="../pages/components.html"><span>07</span></a>
+    </nav>
+    <span class="d3-rail__status" aria-hidden="true"></span>
+  </aside>
+  <div class="d3-frame">
+    <header class="d3-topbar">
+      <a class="d3-topbar__brand" href="../index.html">DNDL <span>3.0 / PRECISION PAPER</span></a>
+      <nav class="d3-topbar__nav" aria-label="主导航">
+          <a class="d3-topbar__link" href="../pages/project.html">01 档案</a>
+          <a class="d3-topbar__link" href="../pages/browse.html">02 浏览</a>
+          <a class="d3-topbar__link" href="../pages/desktop.html">03 工具</a>
+          <a class="d3-topbar__link" href="../pages/settings.html" aria-current="page">04 设置</a>
+          <a class="d3-topbar__link" href="../pages/lab.html">05 实验</a>
+          <a class="d3-topbar__link" href="../pages/doujin.html">06 企划</a>
+          <a class="d3-topbar__link" href="../pages/components.html">07 组件</a>
+      </nav>
+      <span class="d3-topbar__spacer"></span>
+      <span class="d3-topbar__meta">SAMPLE · 2026.12</span>
+      <button class="d3-btn d3-btn--ghost d3-btn--sm d3-btn--icon" type="button" data-theme-toggle data-theme-label="主题" aria-label="切换主题" data-tooltip="纸面 / 终端">◐</button>
+    </header>
+    <main id="main" class="">
+    <div class="d3-page">
+      <header class="d3-page-head">
+        <p class="d3-kicker">04 / 设置</p>
+        <h1 class="d3-h1 d3-mt-2">偏好与<em class="d3-signal-text">系统</em></h1>
+        <p class="d3-lede d3-mt-3">标准表单排版：左侧分区标题，右侧字段。所有控件使用固定层样式，项目只决定出现哪些设置项。</p>
+      </header>
+
+      <div class="set">
+        <nav class="set__nav" aria-label="设置分区">
+          <div class="d3-nav">
+            <a class="d3-nav__item" href="#general" aria-current="page">常规 <span class="d3-nav__index">01</span></a>
+            <a class="d3-nav__item" href="#appearance">外观 <span class="d3-nav__index">02</span></a>
+            <a class="d3-nav__item" href="#editor">编辑器 <span class="d3-nav__index">03</span></a>
+            <a class="d3-nav__item" href="#keys">快捷键 <span class="d3-nav__index">04</span></a>
+            <a class="d3-nav__item" href="#account">账户 <span class="d3-nav__index">05</span></a>
+            <a class="d3-nav__item" href="#about">关于 <span class="d3-nav__index">06</span></a>
+          </div>
+          <p class="set__version">DNDL 3.0.0-rc.1<br>BUILD 2026.12.08<br>SCHEMA 3</p>
+        </nav>
+
+        <div class="set__content">
+          <div class="set__banner">
+            <p><strong>主题与密度</strong> 立即生效并保存在本浏览器。示例站点不写入账户。</p>
+            <div class="set__theme" role="group" aria-label="主题">
+              <button class="set__swatch set__swatch--paper" type="button" data-theme-set="paper" aria-pressed="true" aria-label="纸面主题"></button>
+              <button class="set__swatch set__swatch--terminal" type="button" data-theme-set="terminal" aria-pressed="false" aria-label="终端主题"></button>
+            </div>
+          </div>
+
+          <form class="d3-form" novalidate>
+            <section class="d3-form__section" id="general">
+              <div>
+                <h2 class="d3-form__legend">常规</h2>
+                <p class="d3-form__desc">启动、语言与保存行为。</p>
+              </div>
+              <div class="d3-form__fields">
+                <label class="d3-field">
+                  <span class="d3-field__head"><span class="d3-label">界面语言</span></span>
+                  <span class="d3-select"><select><option>简体中文</option><option>English</option><option>日本語</option></select></span>
+                  <span class="d3-field__hint">仅影响界面文案，不改变内容语言。</span>
+                </label>
+                <fieldset class="d3-field">
+                  <legend class="d3-label">启动时</legend>
+                  <div class="d3-stack d3-mt-2">
+                    <label class="d3-check"><input type="radio" name="start" checked><span>恢复上次会话</span></label>
+                    <label class="d3-check"><input type="radio" name="start"><span>打开最近项目</span></label>
+                    <label class="d3-check"><input type="radio" name="start"><span>显示空白工作区</span></label>
+                  </div>
+                </fieldset>
+                <label class="d3-switch"><input type="checkbox" checked><span>自动保存<span class="d3-field__hint">每 30 秒写入一次草稿</span></span></label>
+              </div>
+            </section>
+
+            <section class="d3-form__section" id="appearance">
+              <div>
+                <h2 class="d3-form__legend">外观</h2>
+                <p class="d3-form__desc">只允许在配置层内调整；字体、圆角与几何不可改。</p>
+              </div>
+              <div class="d3-form__fields">
+                <fieldset class="d3-field">
+                  <legend class="d3-label">主题</legend>
+                  <div class="d3-cluster d3-mt-2">
+                    <button class="d3-chip is-active" type="button" data-theme-set="paper" aria-pressed="true">纸面</button>
+                    <button class="d3-chip" type="button" data-theme-set="terminal" aria-pressed="false">终端</button>
+                    <button class="d3-chip" type="button" data-theme-set="auto" aria-pressed="false">跟随系统</button>
+                  </div>
+                </fieldset>
+                <fieldset class="d3-field">
+                  <legend class="d3-label">信息密度</legend>
+                  <div class="d3-cluster d3-mt-2">
+                    <button class="d3-chip" type="button" data-density-set="comfortable" aria-pressed="false">舒适</button>
+                    <button class="d3-chip is-active" type="button" data-density-set="compact" aria-pressed="true">紧凑</button>
+                  </div>
+                </fieldset>
+                <div class="d3-field">
+                  <span class="d3-field__head"><span class="d3-label">强调色</span><span class="d3-field__hint">信号色固定为青，不随项目改变</span></span>
+                  <div class="d3-cluster">
+                    <span class="set__swatch" style="background:#0e7c80" aria-label="信号青"></span>
+                    <span class="set__swatch" style="background:#2d7a75" aria-label="品牌绿"></span>
+                    <span class="set__swatch" style="background:#a32f3c" aria-label="危险红"></span>
+                    <span class="set__swatch" style="background:#8a5e0e" aria-label="警告琥珀"></span>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="d3-form__section" id="editor">
+              <div>
+                <h2 class="d3-form__legend">编辑器</h2>
+                <p class="d3-form__desc">阅读与写入的默认参数。</p>
+              </div>
+              <div class="d3-form__fields">
+                <div class="d3-form__row">
+                  <label class="d3-field"><span class="d3-label">字号</span><span class="d3-select"><select><option>13 px</option><option selected>14 px</option><option>16 px</option></select></span></label>
+                  <label class="d3-field"><span class="d3-label">行高</span><span class="d3-select"><select><option>1.5</option><option selected>1.65</option><option>1.8</option></select></span></label>
+                </div>
+                <div class="d3-range">
+                  <div class="d3-range__head"><span class="d3-label">编辑区宽度</span><output class="d3-range__value" for="editor-w" data-range="editor-w">760</output></div>
+                  <input id="editor-w" type="range" min="480" max="1200" step="20" value="760" data-range-output="editor-w">
+                </div>
+                <label class="d3-switch"><input type="checkbox" checked><span>显示行号</span></label>
+                <label class="d3-switch"><input type="checkbox"><span>自动换行</span></label>
+              </div>
+            </section>
+
+            <section class="d3-form__section" id="keys">
+              <div>
+                <h2 class="d3-form__legend">快捷键</h2>
+                <p class="d3-form__desc">只读示例。键帽使用等宽字体，不额外绘制。</p>
+              </div>
+              <div class="d3-form__fields">
+                <table class="d3-table d3-table--compact">
+                  <caption class="d3-sr-only">快捷键列表</caption>
+                  <thead><tr><th scope="col">命令</th><th scope="col">按键</th><th scope="col">范围</th></tr></thead>
+                  <tbody>
+                    <tr><td>命令面板</td><td><kbd class="d3-kbd">Ctrl</kbd> <kbd class="d3-kbd">K</kbd></td><td>全局</td></tr>
+                    <tr><td>快速打开</td><td><kbd class="d3-kbd">Ctrl</kbd> <kbd class="d3-kbd">P</kbd></td><td>工作区</td></tr>
+                    <tr><td>切换主题</td><td><kbd class="d3-kbd">Ctrl</kbd> <kbd class="d3-kbd">Shift</kbd> <kbd class="d3-kbd">L</kbd></td><td>全局</td></tr>
+                    <tr><td>保存</td><td><kbd class="d3-kbd">Ctrl</kbd> <kbd class="d3-kbd">S</kbd></td><td>编辑器</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <section class="d3-form__section" id="account">
+              <div>
+                <h2 class="d3-form__legend">账户</h2>
+                <p class="d3-form__desc">示例字段，不连接真实服务。</p>
+              </div>
+              <div class="d3-form__fields">
+                <div class="d3-form__row">
+                  <label class="d3-field"><span class="d3-label">显示名称</span><input class="d3-input" value="DreamNight"></label>
+                  <label class="d3-field"><span class="d3-label">邮箱</span><input class="d3-input" type="email" value="design@example.invalid"></label>
+                </div>
+                <div class="d3-field">
+                  <span class="d3-label">计划</span>
+                  <p class="d3-mt-2"><span class="d3-badge d3-badge--ink">STUDIO</span> <span class="d3-small d3-ink-3">本地示例 · 无计费</span></p>
+                </div>
+                <div class="d3-form__actions">
+                  <button class="d3-btn" type="button">取消</button>
+                  <button class="d3-btn d3-btn--primary" type="button">保存更改</button>
+                </div>
+              </div>
+            </section>
+
+            <section class="d3-form__section" id="about">
+              <div>
+                <h2 class="d3-form__legend">关于</h2>
+                <p class="d3-form__desc">版本与许可。</p>
+              </div>
+              <div class="d3-form__fields">
+                <dl class="d3-spec-list">
+                  <div><dt>版本</dt><dd>3.0.0-rc.1</dd></div>
+                  <div><dt>发布</dt><dd>2026.12.08</dd></div>
+                  <div><dt>许可</dt><dd>MIT</dd></div>
+                  <div><dt>字体</dt><dd>Noto Serif SC / Noto Sans SC / Oswald / IBM Plex Mono</dd></div>
+                </dl>
+                <div class="d3-cluster">
+                  <a class="d3-btn d3-btn--outline d3-btn--sm" href="../SPEC.html">设计规范</a>
+                  <a class="d3-btn d3-btn--ghost d3-btn--sm" href="../docs/THIRD-PARTY.md">第三方许可</a>
+                </div>
+              </div>
+            </section>
+          </form>
+        </div>
+      </div>
+    </div>
+    </main>
+  </div>
+  <script src="../js/dndl.js"></script>
+</body>
+</html>

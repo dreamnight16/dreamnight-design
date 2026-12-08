@@ -1,0 +1,681 @@
+{
+  "generatedAt": "2026-12-08T11:42:29.615Z",
+  "url": "http://127.0.0.1:4173/migration/alice-about/",
+  "assertions": [
+    {
+      "name": "theme is paper",
+      "pass": true
+    },
+    {
+      "name": "title",
+      "pass": true,
+      "detail": "关于本站 · 天童双子生日会"
+    },
+    {
+      "name": "h1",
+      "pass": true,
+      "detail": "关于本站"
+    },
+    {
+      "name": "description parity",
+      "pass": true,
+      "detail": "天童双子生日会的企划性质、素材权利和隐私说明。"
+    },
+    {
+      "name": "four sections",
+      "pass": true,
+      "detail": [
+        "非官方同人企划",
+        "素材与署名",
+        "隐私说明",
+        "权利联络"
+      ]
+    },
+    {
+      "name": "content parity: 非官方同人企划",
+      "pass": true
+    },
+    {
+      "name": "content parity: 素材与署名",
+      "pass": true
+    },
+    {
+      "name": "content parity: 隐私说明",
+      "pass": true
+    },
+    {
+      "name": "content parity: 权利联络",
+      "pass": true
+    },
+    {
+      "name": "content parity: 天童双子生日会是围绕爱丽丝与凯伊开展",
+      "pass": true
+    },
+    {
+      "name": "content parity: 展示素材按授权使用，署名随内容展示，",
+      "pass": true
+    },
+    {
+      "name": "content parity: 本站不设账号与站内报名；加载播放器会",
+      "pass": true
+    },
+    {
+      "name": "content parity: 联络方式待主办方公布。",
+      "pass": true
+    },
+    {
+      "name": "content parity: 天童双子生日会的企划性质、素材权利和",
+      "pass": true
+    },
+    {
+      "name": "three privacy facts",
+      "pass": true,
+      "detail": [
+        [
+          "账号",
+          "不设"
+        ],
+        [
+          "站内报名",
+          "不设"
+        ],
+        [
+          "外部播放器",
+          "哔哩哔哩"
+        ]
+      ]
+    },
+    {
+      "name": "topbar navigation",
+      "pass": true,
+      "detail": [
+        "首页",
+        "2026 回顾",
+        "作品",
+        "关于本站"
+      ]
+    },
+    {
+      "name": "contents index",
+      "pass": true,
+      "detail": [
+        "01非官方同人企划",
+        "02素材与署名",
+        "03隐私说明",
+        "04权利联络"
+      ]
+    },
+    {
+      "name": "rail identity",
+      "pass": true,
+      "detail": "Tendou Twins Birthday · 2027"
+    },
+    {
+      "name": "desktop no overflow",
+      "pass": true,
+      "detail": {
+        "vw": 1440,
+        "docWidth": 1440,
+        "bad": []
+      }
+    },
+    {
+      "name": "desktop contrast",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "fonts",
+      "pass": true
+    },
+    {
+      "name": "skip link is first tab stop",
+      "pass": true,
+      "detail": {
+        "cls": "d3-skip-link",
+        "text": "跳到主内容",
+        "top": 8,
+        "visible": true
+      }
+    },
+    {
+      "name": "terminal theme applies",
+      "pass": true
+    },
+    {
+      "name": "terminal contrast",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "mobile no overflow",
+      "pass": true,
+      "detail": {
+        "vw": 390,
+        "docWidth": 390,
+        "bad": []
+      }
+    },
+    {
+      "name": "mobile navigation visible",
+      "pass": true
+    },
+    {
+      "name": "no console errors",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "no network errors",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "no broken local links",
+      "pass": true
+    }
+  ],
+  "screenshots": [
+    "migration/alice-about/after-1440.png",
+    "migration/alice-about/after-1440-full.png",
+    "migration/alice-about/after-terminal.png",
+    "migration/alice-about/after-390.png"
+  ],
+  "pass": true,
+  "contrast": [
+    {
+      "selector": ".al-lede",
+      "sample": "天童双子生日会的企划性质、素材权",
+      "ratio": 7.98,
+      "px": 16,
+      "large": false,
+      "pass": true
+    },
+    {
+      "selector": ".al-section p",
+      "sample": "天童双子生日会是围绕爱丽丝与凯伊",
+      "ratio": 7.98,
+      "px": 14,
+      "large": false,
+      "pass": true
+    },
+    {
+      "selector": ".al-section p",
+      "sample": "展示素材按授权使用，署名随内容展",
+      "ratio": 7.98,
+      "px": 14,
+      "large": false,
+      "pass": true
+    },
+    {
+      "selector": ".al-section p",
+      "sample": "本站不设账号与站内报名；加载播放",
+      "ratio": 7.98,
+      "px": 14,
+      "large": false,
+      "pass": true
+    },
+    {
+      "selector": ".al-section p",
+      "sample": "联络方式待主办方公布。",
+      "ratio": 16.94,
+      "px": 20,
+      "large": true,
+      "pass": true
+    },
+    {
+      "selector": ".al-index__item",
+      "sample": "01非官方同人企划",
+      "ratio": 7.98,
+      "px": 12,
+      "large": false,
+      "pass": true
+    },
+    {
+      "selector": ".al-index__item",
+      "sample": "02素材与署名",
+      "ratio": 7.98,
+      "px": 12,
+      "large": false,
+      "pass": true
+    },
+    {
+      "selector": ".al-index__item",
+      "sample": "03隐私说明",
+      "ratio": 7.98,
+      "px": 12,
+      "large": false,
+      "pass": true
+    },
+    {
+      "selector": ".al-index__item",
+      "sample": "04权利联络",
+      "ratio": 7.98,
+      "px": 12,
+      "large": false,
+      "pass": true
+    },
+    {
+      "selector": ".al-meta__k",
+      "sample": "企划",
+      "ratio": 5.24,
+      "px": 9,
+      "large": false,
+      "pass": true
+    },
+    {
+      "selector": ".al-meta__k",
+      "sample": "性质",
+      "ratio": 5.24,
+      "px": 9,
+      "large": false,
+      "pass": true
+    },
+    {
+      "selector": ".al-meta__k",
+      "sample": "章节",
+      "ratio": 5.24,
+      "px": 9,
+      "large": false,
+      "pass": true
+    },
+    {
+      "selector": ".al-meta__k",
+      "sample": "联络",
+      "ratio": 5.24,
+      "px": 9,
+      "large": false,
+      "pass": true
+    },
+    {
+      "selector": ".al-meta__v",
+      "sample": "爱丽丝 × 凯伊",
+      "ratio": 15.63,
+      "px": 12,
+      "large": false,
+      "pass": true
+    },
+    {
+      "selector": ".al-meta__v",
+      "sample": "非官方同人活动",
+      "ratio": 15.63,
+      "px": 12,
+      "large": false,
+      "pass": true
+    },
+    {
+      "selector": ".al-meta__v",
+      "sample": "04 / 本页",
+      "ratio": 15.63,
+      "px": 12,
+      "large": false,
+      "pass": true
+    },
+    {
+      "selector": ".al-meta__v",
+      "sample": "待公布",
+      "ratio": 4.8,
+      "px": 12,
+      "large": false,
+      "pass": true
+    },
+    {
+      "selector": ".al-contact__state",
+      "sample": "联络方式待主办方公布。",
+      "ratio": 16.94,
+      "px": 20,
+      "large": true,
+      "pass": true
+    },
+    {
+      "selector": ".al-foot p",
+      "sample": "非官方同人企划。素材权利归相应权",
+      "ratio": 5.24,
+      "px": 11,
+      "large": false,
+      "pass": true
+    },
+    {
+      "selector": ".d3-kicker",
+      "sample": "ABOUT / 关于本站 非官方",
+      "ratio": 5.24,
+      "px": 10,
+      "large": false,
+      "pass": true
+    },
+    {
+      "selector": ".d3-topbar__link",
+      "sample": "首页",
+      "ratio": 5.24,
+      "px": 10,
+      "large": false,
+      "pass": true
+    },
+    {
+      "selector": ".d3-topbar__link",
+      "sample": "2026 回顾",
+      "ratio": 5.24,
+      "px": 10,
+      "large": false,
+      "pass": true
+    },
+    {
+      "selector": ".d3-topbar__link",
+      "sample": "作品",
+      "ratio": 5.24,
+      "px": 10,
+      "large": false,
+      "pass": true
+    },
+    {
+      "selector": ".d3-topbar__link",
+      "sample": "关于本站",
+      "ratio": 15.63,
+      "px": 10,
+      "large": false,
+      "pass": true
+    },
+    {
+      "selector": ".d3-topbar__meta",
+      "sample": "2027.03.25",
+      "ratio": 5.24,
+      "px": 10,
+      "large": false,
+      "pass": true
+    },
+    {
+      "selector": ".al-section__en",
+      "sample": "NATURE",
+      "ratio": 5.24,
+      "px": 11,
+      "large": false,
+      "pass": true
+    },
+    {
+      "selector": ".al-section__en",
+      "sample": "CREDITS",
+      "ratio": 5.24,
+      "px": 11,
+      "large": false,
+      "pass": true
+    },
+    {
+      "selector": ".al-section__en",
+      "sample": "PRIVACY",
+      "ratio": 5.24,
+      "px": 11,
+      "large": false,
+      "pass": true
+    },
+    {
+      "selector": ".al-section__en",
+      "sample": "CONTACT",
+      "ratio": 5.24,
+      "px": 11,
+      "large": false,
+      "pass": true
+    },
+    {
+      "selector": ".al-index__note p",
+      "sample": "本页为 DNDL 3.0 迁移验",
+      "ratio": 5.24,
+      "px": 11,
+      "large": false,
+      "pass": true
+    }
+  ],
+  "contrastTerminal": [
+    {
+      "selector": ".al-lede",
+      "sample": "天童双子生日会的企划性质、素材权",
+      "ratio": 9.85,
+      "px": 16,
+      "large": false,
+      "pass": true
+    },
+    {
+      "selector": ".al-section p",
+      "sample": "天童双子生日会是围绕爱丽丝与凯伊",
+      "ratio": 9.85,
+      "px": 14,
+      "large": false,
+      "pass": true
+    },
+    {
+      "selector": ".al-section p",
+      "sample": "展示素材按授权使用，署名随内容展",
+      "ratio": 9.85,
+      "px": 14,
+      "large": false,
+      "pass": true
+    },
+    {
+      "selector": ".al-section p",
+      "sample": "本站不设账号与站内报名；加载播放",
+      "ratio": 9.85,
+      "px": 14,
+      "large": false,
+      "pass": true
+    },
+    {
+      "selector": ".al-section p",
+      "sample": "联络方式待主办方公布。",
+      "ratio": 15.96,
+      "px": 20,
+      "large": true,
+      "pass": true
+    },
+    {
+      "selector": ".al-index__item",
+      "sample": "01非官方同人企划",
+      "ratio": 9.85,
+      "px": 12,
+      "large": false,
+      "pass": true
+    },
+    {
+      "selector": ".al-index__item",
+      "sample": "02素材与署名",
+      "ratio": 9.85,
+      "px": 12,
+      "large": false,
+      "pass": true
+    },
+    {
+      "selector": ".al-index__item",
+      "sample": "03隐私说明",
+      "ratio": 9.85,
+      "px": 12,
+      "large": false,
+      "pass": true
+    },
+    {
+      "selector": ".al-index__item",
+      "sample": "04权利联络",
+      "ratio": 9.85,
+      "px": 12,
+      "large": false,
+      "pass": true
+    },
+    {
+      "selector": ".al-meta__k",
+      "sample": "企划",
+      "ratio": 5.65,
+      "px": 9,
+      "large": false,
+      "pass": true
+    },
+    {
+      "selector": ".al-meta__k",
+      "sample": "性质",
+      "ratio": 5.65,
+      "px": 9,
+      "large": false,
+      "pass": true
+    },
+    {
+      "selector": ".al-meta__k",
+      "sample": "章节",
+      "ratio": 5.65,
+      "px": 9,
+      "large": false,
+      "pass": true
+    },
+    {
+      "selector": ".al-meta__k",
+      "sample": "联络",
+      "ratio": 5.65,
+      "px": 9,
+      "large": false,
+      "pass": true
+    },
+    {
+      "selector": ".al-meta__v",
+      "sample": "爱丽丝 × 凯伊",
+      "ratio": 16.81,
+      "px": 12,
+      "large": false,
+      "pass": true
+    },
+    {
+      "selector": ".al-meta__v",
+      "sample": "非官方同人活动",
+      "ratio": 16.81,
+      "px": 12,
+      "large": false,
+      "pass": true
+    },
+    {
+      "selector": ".al-meta__v",
+      "sample": "04 / 本页",
+      "ratio": 16.81,
+      "px": 12,
+      "large": false,
+      "pass": true
+    },
+    {
+      "selector": ".al-meta__v",
+      "sample": "待公布",
+      "ratio": 9.99,
+      "px": 12,
+      "large": false,
+      "pass": true
+    },
+    {
+      "selector": ".al-contact__state",
+      "sample": "联络方式待主办方公布。",
+      "ratio": 15.96,
+      "px": 20,
+      "large": true,
+      "pass": true
+    },
+    {
+      "selector": ".al-foot p",
+      "sample": "非官方同人企划。素材权利归相应权",
+      "ratio": 5.65,
+      "px": 11,
+      "large": false,
+      "pass": true
+    },
+    {
+      "selector": ".d3-kicker",
+      "sample": "ABOUT / 关于本站 非官方",
+      "ratio": 5.65,
+      "px": 10,
+      "large": false,
+      "pass": true
+    },
+    {
+      "selector": ".d3-topbar__link",
+      "sample": "首页",
+      "ratio": 5.65,
+      "px": 10,
+      "large": false,
+      "pass": true
+    },
+    {
+      "selector": ".d3-topbar__link",
+      "sample": "2026 回顾",
+      "ratio": 5.65,
+      "px": 10,
+      "large": false,
+      "pass": true
+    },
+    {
+      "selector": ".d3-topbar__link",
+      "sample": "作品",
+      "ratio": 5.65,
+      "px": 10,
+      "large": false,
+      "pass": true
+    },
+    {
+      "selector": ".d3-topbar__link",
+      "sample": "关于本站",
+      "ratio": 16.81,
+      "px": 10,
+      "large": false,
+      "pass": true
+    },
+    {
+      "selector": ".d3-topbar__meta",
+      "sample": "2027.03.25",
+      "ratio": 5.65,
+      "px": 10,
+      "large": false,
+      "pass": true
+    },
+    {
+      "selector": ".al-section__en",
+      "sample": "NATURE",
+      "ratio": 5.65,
+      "px": 11,
+      "large": false,
+      "pass": true
+    },
+    {
+      "selector": ".al-section__en",
+      "sample": "CREDITS",
+      "ratio": 5.65,
+      "px": 11,
+      "large": false,
+      "pass": true
+    },
+    {
+      "selector": ".al-section__en",
+      "sample": "PRIVACY",
+      "ratio": 5.65,
+      "px": 11,
+      "large": false,
+      "pass": true
+    },
+    {
+      "selector": ".al-section__en",
+      "sample": "CONTACT",
+      "ratio": 5.65,
+      "px": 11,
+      "large": false,
+      "pass": true
+    },
+    {
+      "selector": ".al-index__note p",
+      "sample": "本页为 DNDL 3.0 迁移验",
+      "ratio": 5.65,
+      "px": 11,
+      "large": false,
+      "pass": true
+    }
+  ],
+  "overflow": {
+    "desktop": {
+      "vw": 1440,
+      "docWidth": 1440,
+      "bad": []
+    },
+    "mobile": {
+      "vw": 390,
+      "docWidth": 390,
+      "bad": []
+    }
+  }
+}

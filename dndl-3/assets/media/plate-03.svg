@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" role="img">
+
+<rect width="1200" height="800" fill="#E8E4D8"/>
+<rect x="0" y="0" width="700" height="800" fill="#D78E74"/>
+<path d="M700 0h500v800H700z" fill="#12140F"/>
+<path d="M700 0L400 800" stroke="#E8E4D8" stroke-width="3"/>
+<text x="56" y="110" fill="#12140F" font-family="Georgia, serif" font-size="64" font-weight="700" letter-spacing="-2">MATERIAL</text>
+<text x="56" y="148" fill="#12140F" font-family="monospace" font-size="13" letter-spacing="3">PLATE 03 / SOLID COLOUR FIELD</text>
+<text x="56" y="600" fill="#12140F" font-family="Georgia, serif" font-size="120" font-weight="700" letter-spacing="-6">03</text>
+<text x="740" y="120" fill="#FBFBF6" font-family="monospace" font-size="12" letter-spacing="3">SELECTIVE ACRYLIC</text>
+<text x="740" y="160" fill="#D78E74" font-family="Georgia, serif" font-size="34" font-weight="700">Meaningful</text>
+<text x="740" y="198" fill="#D78E74" font-family="Georgia, serif" font-size="34" font-weight="700">Elevation</text>
+<g font-family="monospace" font-size="11" fill="#858C85">
+<text x="740" y="260">01 / HAIRLINE 1PX</text>
+<text x="740" y="282">02 / STRONG 2PX</text>
+<text x="740" y="304">03 / SIGNAL 4PX</text>
+<text x="740" y="326">04 / SHADOW ONLY FOR LAYER</text>
+</g>
+<rect x="740" y="380" width="380" height="1" fill="#4A5358"/>
+<rect x="740" y="400" width="380" height="120" fill="#171B1E" stroke="#4A5358"/>
+<text x="760" y="440" fill="#EDEFE9" font-family="monospace" font-size="12">ACRYLIC PANEL / 86%</text>
+<text x="760" y="464" fill="#858C85" font-family="monospace" font-size="10">BACKDROP 14PX · OPAQUE FALLBACK</text>
+<circle cx="760" cy="495" r="6" fill="#35D5D9"/>
+<rect x="56" y="700" width="560" height="2" fill="#12140F"/>
+<text x="56" y="740" fill="#12140F" font-family="monospace" font-size="11" letter-spacing="2">LARGE FIELDS CARRY BRAND · SMALL TYPE CARRIES MEANING</text>
+
+</svg>

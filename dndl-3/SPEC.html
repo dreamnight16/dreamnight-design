@@ -1,0 +1,572 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="paper">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>规范 · DNDL 3.0</title>
+  <meta name="description" content="DNDL 3.0 正式候选规范：来源、三层权限、字体、色彩、几何、组件、布局、动效、空间、无障碍、验收与迁移。">
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./tokens.css">
+  <link rel="stylesheet" href="./dndl.css">
+  <link rel="stylesheet" href="./pages.css">
+</head>
+<body class="d3-app">
+  <a class="d3-skip-link" href="#main">跳到主内容</a>
+  <aside class="d3-rail" aria-label="品牌脊">
+    <span class="d3-rail__mark" aria-hidden="true">D</span>
+    <span class="d3-rail__label">DreamNight Design Language · 3.0</span>
+    <nav class="d3-rail__index" aria-label="页面索引">
+      <a href="./pages/project.html"><span>01</span></a>
+      <a href="./pages/browse.html"><span>02</span></a>
+      <a href="./pages/desktop.html"><span>03</span></a>
+      <a href="./pages/settings.html"><span>04</span></a>
+      <a href="./pages/lab.html"><span>05</span></a>
+      <a href="./pages/doujin.html"><span>06</span></a>
+      <a href="./pages/components.html"><span>07</span></a>
+    </nav>
+    <span class="d3-rail__status" aria-hidden="true"></span>
+  </aside>
+  <div class="d3-frame">
+    <header class="d3-topbar">
+      <a class="d3-topbar__brand" href="./index.html">DNDL <span>3.0 / PRECISION PAPER</span></a>
+      <nav class="d3-topbar__nav" aria-label="主导航">
+        <a class="d3-topbar__link" href="./pages/project.html">01 档案</a>
+        <a class="d3-topbar__link" href="./pages/browse.html">02 浏览</a>
+        <a class="d3-topbar__link" href="./pages/desktop.html">03 工具</a>
+        <a class="d3-topbar__link" href="./pages/settings.html">04 设置</a>
+        <a class="d3-topbar__link" href="./pages/lab.html">05 实验</a>
+        <a class="d3-topbar__link" href="./pages/doujin.html">06 企划</a>
+        <a class="d3-topbar__link" href="./pages/components.html">07 组件</a>
+      </nav>
+      <span class="d3-topbar__spacer"></span>
+      <span class="d3-topbar__meta">SPEC · 3.0.0-rc.1</span>
+      <button class="d3-btn d3-btn--ghost d3-btn--sm d3-btn--icon" type="button" data-theme-toggle data-theme-label="主题" aria-label="切换主题" data-tooltip="纸面 / 终端">◐</button>
+    </header>
+    <main id="main">
+    <div class="d3-page">
+      <header class="sp-hero">
+        <div class="sp-hero__grid">
+          <div>
+            <p class="d3-kicker">DNDL 3.0 / NORMATIVE SPECIFICATION <span class="d3-badge d3-badge--signal">候选冻结</span></p>
+            <h1>Design<br><em>Spec.</em></h1>
+            <p class="sp-hero__lede">本文件是 DNDL 3.0 的正式候选规范，给人与 Agent 共用同一套执行口径。每个条款都有编号、强度与验收方式。没有写进本文件的视觉决定，不属于固定层。</p>
+          </div>
+          <div class="sp-status" aria-label="文件状态">
+            <div class="sp-status__row"><span>Version</span><span>3.0.0-rc.1</span></div>
+            <div class="sp-status__row"><span>Status</span><span class="sp-status__flag">Candidate freeze</span></div>
+            <div class="sp-status__row"><span>Updated</span><span>2026-12-08</span></div>
+            <div class="sp-status__row"><span>Applies</span><span>HTML / CSS · Qt rules</span></div>
+            <div class="sp-status__row"><span>Sources</span><span>1.0 / ark / QIANSI</span></div>
+            <div class="sp-status__row"><span>Verify</span><span>tools/verify.mjs</span></div>
+          </div>
+        </div>
+      </header>
+
+      <div class="sp-layout">
+        <aside class="sp-side" aria-label="规范目录">
+          <div class="sp-side__block">
+            <p class="sp-side__title">Contents / 16</p>
+            <ol class="sp-toc">
+              <li><a href="#scope"><span>00 适用范围</span><span>Scope</span></a></li>
+              <li><a href="#provenance"><span>01 来源与边界</span><span>Ref</span></a></li>
+              <li><a href="#layers"><span>02 三层权限</span><span>Layer</span></a></li>
+              <li><a href="#principles"><span>03 设计原则</span><span>Prin</span></a></li>
+              <li><a href="#type"><span>04 字体</span><span>Type</span></a></li>
+              <li><a href="#colour"><span>05 色彩</span><span>Col</span></a></li>
+              <li><a href="#geometry"><span>06 几何</span><span>Geo</span></a></li>
+              <li><a href="#material"><span>07 材质</span><span>Mat</span></a></li>
+              <li><a href="#controls"><span>08 控件</span><span>Ctrl</span></a></li>
+              <li><a href="#components"><span>09 组件</span><span>Cmp</span></a></li>
+              <li><a href="#layout"><span>10 布局</span><span>Lay</span></a></li>
+              <li><a href="#motion"><span>11 动效</span><span>Mot</span></a></li>
+              <li><a href="#spatial"><span>12 空间</span><span>Spa</span></a></li>
+              <li><a href="#content"><span>13 内容</span><span>Cont</span></a></li>
+              <li><a href="#a11y"><span>14 无障碍</span><span>A11y</span></a></li>
+              <li><a href="#qa"><span>15 验收与迁移</span><span>QA</span></a></li>
+            </ol>
+          </div>
+          <div class="sp-side__block">
+            <p class="sp-side__title">Execution order</p>
+            <p class="sp-side__note">1 · 本文件<br>2 · docs/AI-GUIDE.md<br>3 · pages/components.html<br>4 · tokens.css<br><br>不要从阅读设计史开始。先复制已验证的默认实现，再证明需要改动。</p>
+          </div>
+          <div class="sp-side__block">
+            <p class="sp-side__title">Resources</p>
+            <p class="sp-side__note"><a href="./pages/components.html">组件基准</a><br><a href="./index.html">参考首页</a><br><a href="./docs/AI-GUIDE.md">AI 接入指南</a><br><a href="./tokens.json">tokens.json</a><br><a href="./docs/ARCHIVE.md">2.0 归档说明</a></p>
+          </div>
+        </aside>
+
+        <div class="sp-main">
+
+        <section class="sp-section" id="scope">
+          <div class="sp-section__head">
+            <span class="sp-section__num">00</span>
+            <h2 class="sp-h2">适用范围 <small>Scope &amp; conformance</small></h2>
+            <p class="sp-section__intro">本文件定义 DNDL 3.0 的固定层、配置层与产品层权限。它写给执行者，不写给评论者：每一条都能被检查，不能被执行的说法不进入规范。</p>
+          </div>
+          <p class="sp-p">合规的最小单位是<strong>一个可运行的页面</strong>，不是一份声明。页面必须同时满足：引用正式 Token 与基础样式、复用正式组件、通过第 15 章的视觉回归。只写“遵循 DNDL”不算合规。</p>
+          <div class="sp-rule"><span class="sp-rule__id">SCOPE-01</span><div class="sp-rule__body"><strong>MUST</strong> 以本文件、<em>tokens.css</em>、<em>dndl.css</em> 为唯一执行来源。旧版文档只作为研究资料，不得作为页面决策依据。</div></div>
+          <div class="sp-rule"><span class="sp-rule__id">SCOPE-02</span><div class="sp-rule__body"><strong>MUST</strong> 写第一行页面 CSS 之前完成：引入 <em>tokens.css</em> 与 <em>dndl.css</em>；选定 paper 或 terminal；从 <em>pages/components.html</em> 复制控件结构与类名。</div></div>
+          <div class="sp-rule"><span class="sp-rule__id">SCOPE-03</span><div class="sp-rule__body"><strong>MUST</strong> 任何偏离固定层的决定，在项目内 <em>docs/DNDL-DECISIONS.md</em> 记录：条款 ID、原因、影响范围、回归截图。没有记录视为不合规。</div></div>
+          <div class="sp-rule"><span class="sp-rule__id">SCOPE-04</span><div class="sp-rule__body"><strong>SHOULD</strong> Qt 与其他原生平台以第 03–08、10–12 章为可迁移规则；控件可以重写，数值、语义与状态不可改。</div></div>
+          <div class="sp-rule"><span class="sp-rule__id">SCOPE-05</span><div class="sp-rule__body"><strong>MUST NOT</strong> 把 DNDL 2.0 的 motif、场景系统、文学化命名或每页独立艺术指导带回默认实现。</div></div>
+          <div class="sp-callout"><p><strong>规范不是灵感库。</strong> 它是一组已经做过取舍的默认值。Agent 的职责是正确使用它们；只有真实产品约束能推翻默认值，且必须留下证据。</p></div>
+        </section>
+
+        <section class="sp-section" id="provenance">
+          <div class="sp-section__head">
+            <span class="sp-section__num">01</span>
+            <h2 class="sp-h2">来源与边界 <small>Provenance &amp; limits</small></h2>
+            <p class="sp-section__intro">DNDL 3.0 只承认三个核心来源。它们各自解决不同问题，不互相替代，也不继续扩张。</p>
+          </div>
+          <div class="sp-table-wrap"><table class="sp-table">
+            <thead><tr><th>来源</th><th>取什么</th><th>不取什么</th></tr></thead>
+            <tbody>
+              <tr><td>DNDL 1.0</td><td>Content First、Content Not Chrome、Bold Geometry、Typography as Interface、Meaningful Elevation、Selective Acrylic、Spatial Continuity、品牌统一产品独立、框架无关、低素材依赖；八角品牌色。</td><td>具体页面布局、JEVOS 复刻、强制 Metro 磁贴网格。</td></tr>
+              <tr><td>明日方舟 UI / ak-ui</td><td>多层视差控制器、CSS 3D 透视、指令卡片、工业控件、信息面板、实体色块、精密几何、材质与投影、状态反馈、动画编排、页面信息层级。</td><td>游戏世界观、角色、标识、商业美术素材、固定游戏菜单布局。允许保留设计痕迹，不复制资产。</td></tr>
+              <tr><td>千仓 QIANSI</td><td>中文标题宋体、字重与字形关系、窄体数字、等宽技术信息、编辑式排版、线条与边界、信息密度、功能控件细节、青色信号。</td><td>纸墨、山水、印章、装帧作为强制风格；不要求复刻其业务界面。</td></tr>
+              <tr><td>DNDL 2.0（归档）</td><td>经回归验证的独立能力与失败教训；作为研究资料。</td><td>不作为默认视觉来源；其 motif、场景与抽象语法不进入 3.0 固定层。</td></tr>
+            </tbody>
+          </table></div>
+          <div class="sp-rule"><span class="sp-rule__id">REF-01</span><div class="sp-rule__body"><strong>MUST</strong> 用 DNDL 1.0 的原则判断“该不该做”，用方舟与千仓判断“做成什么样”。原则冲突时，内容与可读性优先。</div></div>
+          <div class="sp-rule"><span class="sp-rule__id">REF-02</span><div class="sp-rule__body"><strong>MUST</strong> 不复制游戏 logo、角色、专有图形或商业美术；所有示例媒体使用原创抽象 SVG 或已授权素材。</div></div>
+          <div class="sp-rule"><span class="sp-rule__id">REF-03</span><div class="sp-rule__body"><strong>MUST</strong> 1.0 的八个品牌色只做内容与图表分类色，不得替换 <em>signal</em>、<em>ink</em> 或语义状态色。</div></div>
+          <div class="sp-rule"><span class="sp-rule__id">REF-04</span><div class="sp-rule__body"><strong>SHOULD</strong> 优先移植 ak-ui 已验证的深度控制器与 QIANSI 的字体角色，而不是重新发明近似实现。</div></div>
+          <div class="sp-rule"><span class="sp-rule__id">REF-05</span><div class="sp-rule__body"><strong>MUST NOT</strong> 扩大参考库。新参考只能进归档作为技术资料，不能参与主体艺术指导。</div></div>
+        </section>
+
+        <section class="sp-section" id="layers">
+          <div class="sp-section__head">
+            <span class="sp-section__num">02</span>
+            <h2 class="sp-h2">三层权限 <small>Fixed · configurable · product</small></h2>
+            <p class="sp-section__intro">控制 AI 自由度的核心不是更多描述，而是权限边界。默认只用固定层；配置层通过 Token 改；产品层只决定结构与内容。</p>
+          </div>
+          <div class="sp-table-wrap"><table class="sp-table">
+            <thead><tr><th>层</th><th>允许</th><th>禁止</th><th>变更方式</th></tr></thead>
+            <tbody>
+              <tr><td>固定层</td><td>组件基础样式、字体角色、颜色语义、几何语言、信息元素、交互反馈、基础材质、框架。</td><td>改写字体家族、圆角、语义色、控件高度、焦点样式、缓动曲线。</td><td>只能由 DNDL 版本升级改变。</td></tr>
+              <tr><td>配置层</td><td>主题色、明暗模式、信息密度、组件尺寸、空间效果强度、材质开关。</td><td>新增第二套按钮、第二套圆角或第二套字阶。</td><td>覆盖 Token 或使用 <em>data-theme</em> / <em>data-density</em>。</td></tr>
+              <tr><td>产品层</td><td>页面结构、导航形式、信息组织、领域组件、媒体内容、产品特有艺术表达。</td><td>fork 基础组件、重写控件外观、用页面 CSS 修补系统缺陷。</td><td>组合正式组件；领域样式使用产品前缀。</td></tr>
+            </tbody>
+          </table></div>
+          <div class="sp-rule"><span class="sp-rule__id">LAYER-01</span><div class="sp-rule__body"><strong>MUST</strong> 默认实现直接使用固定层。没有明确产品需求时，不得重新设计整套视觉语言。</div></div>
+          <div class="sp-rule"><span class="sp-rule__id">LAYER-02</span><div class="sp-rule__body"><strong>MAY</strong> 配置层只改 Token 与官方属性，不新增组件 CSS。改完必须同时检查 paper 与 terminal。</div></div>
+          <div class="sp-rule"><span class="sp-rule__id">LAYER-03</span><div class="sp-rule__body"><strong>MAY</strong> 产品层决定页面布局与信息密度，但控件仍用正式组件。</div></div>
+          <div class="sp-rule"><span class="sp-rule__id">LAYER-04</span><div class="sp-rule__body"><strong>MUST NOT</strong> 产品层修改字体家族、圆角、语义色、控件高度、焦点可见性与动效曲线。</div></div>
+          <div class="sp-rule"><span class="sp-rule__id">LAYER-05</span><div class="sp-rule__body"><strong>SHOULD</strong> 新组件先证明 21 个核心组件不够用。领域组件必须由 <em>d3-</em> 组件组合，不得覆盖基础类。</div></div>
+          <div class="sp-callout sp-callout--warn"><p><strong>配置层不是第二套设计系统。</strong> 当页面需要“再改一点才好看”时，先检查是否用错了组件或层级，而不是新增 Token。</p></div>
+        </section>
+
+        <section class="sp-section" id="principles">
+          <div class="sp-section__head">
+            <span class="sp-section__num">03</span>
+            <h2 class="sp-h2">设计原则 <small>Ten executable principles</small></h2>
+            <p class="sp-section__intro">原则必须能指导取舍。以下十条按优先级排列：前面的原则可以否决后面的实现。</p>
+          </div>
+          <div class="sp-rule"><span class="sp-rule__id">PRI-01</span><div class="sp-rule__body"><strong>Content First.</strong> 先有真实内容与任务，再决定容器。没有内容的卡片、图表和装饰不得进入页面。</div></div>
+          <div class="sp-rule"><span class="sp-rule__id">PRI-02</span><div class="sp-rule__body"><strong>Content, not chrome.</strong> 边框、阴影、材质只解释层级与状态，不承担“看起来丰富”的职责。</div></div>
+          <div class="sp-rule"><span class="sp-rule__id">PRI-03</span><div class="sp-rule__body"><strong>Bold geometry.</strong> 直角、粗线、实体色块、切角是身份。禁止无理由圆角、胶囊、玻璃拟态堆叠。</div></div>
+          <div class="sp-rule"><span class="sp-rule__id">PRI-04</span><div class="sp-rule__body"><strong>Typography as interface.</strong> 字号、字重、字距承担层级；能用排版解决的，不加容器。</div></div>
+          <div class="sp-rule"><span class="sp-rule__id">PRI-05</span><div class="sp-rule__body"><strong>Meaningful elevation.</strong> 阴影只表达浮层与焦点。静态内容默认在同一平面。</div></div>
+          <div class="sp-rule"><span class="sp-rule__id">PRI-06</span><div class="sp-rule__body"><strong>Selective acrylic.</strong> 亚克力只用于覆盖层，必须有 opaque 回退，不替换实色表面。</div></div>
+          <div class="sp-rule"><span class="sp-rule__id">PRI-07</span><div class="sp-rule__body"><strong>Spatial continuity.</strong> 从触发对象展开，关闭回到原处；保留底层上下文、滚动与焦点。</div></div>
+          <div class="sp-rule"><span class="sp-rule__id">PRI-08</span><div class="sp-rule__body"><strong>Brand unified, product independent.</strong> 固定层保证家族相似性；页面结构与信息架构由产品决定。</div></div>
+          <div class="sp-rule"><span class="sp-rule__id">PRI-09</span><div class="sp-rule__body"><strong>Framework agnostic.</strong> Token 与 CSS 是事实来源；JS 只增强，不成为渲染前提。</div></div>
+          <div class="sp-rule"><span class="sp-rule__id">PRI-10</span><div class="sp-rule__body"><strong>Low asset dependency.</strong> 不依赖大图、插画与持续动画成立；没有媒体时仍然是完整界面。</div></div>
+        </section>
+
+        <section class="sp-section" id="type">
+          <div class="sp-section__head">
+            <span class="sp-section__num">04</span>
+            <h2 class="sp-h2">字体 <small>Four roles, one scale</small></h2>
+            <p class="sp-section__intro">字体分工来自千仓：宋体负责标题，无衬线负责正文与控件，窄体负责数字，等宽负责技术信息。四种角色不得互相兼职。</p>
+          </div>
+          <div class="sp-table-wrap"><table class="sp-table">
+            <thead><tr><th>Token</th><th>角色</th><th>栈</th><th>用途</th></tr></thead>
+            <tbody>
+              <tr><td>--d3-font-display</td><td>标题宋体</td><td>Noto Serif SC → Source Han Serif SC → Songti SC → STSong → SimSun → serif</td><td>Hero、页面标题、章节标题、引文。字号 ≥20px。</td></tr>
+              <tr><td>--d3-font-sans</td><td>正文无衬线</td><td>Noto Sans SC → Segoe UI → Microsoft YaHei → PingFang SC → system-ui</td><td>正文、说明、按钮、表单、导航。默认字体。</td></tr>
+              <tr><td>--d3-font-narrow</td><td>窄体数字</td><td>Oswald → Arial Narrow → Roboto Condensed → Noto Sans SC</td><td>KPI、金额、编号、时间、坐标。必须配合 tabular-nums。</td></tr>
+              <tr><td>--d3-font-mono</td><td>等宽技术</td><td>IBM Plex Mono → Consolas → SFMono-Regular → Courier New</td><td>Kicker、表头、代码、路径、版本号、状态码。</td></tr>
+            </tbody>
+          </table></div>
+          <p class="sp-p">字阶只有十二级，不新增中间值。需要更强层级时，先用字重、颜色和留白，而不是再造一个字号。</p>
+          <div class="sp-table-wrap"><table class="sp-table">
+            <thead><tr><th>Token</th><th>px</th><th>典型角色</th><th>建议行高</th><th>字重</th></tr></thead>
+            <tbody>
+              <tr><td>--d3-fs-2xs</td><td>10</td><td>Kicker、表头、版本标签</td><td>1.3</td><td>500 / 600</td></tr>
+              <tr><td>--d3-fs-xs</td><td>11</td><td>元信息、时间戳、mono 注脚</td><td>1.4</td><td>400</td></tr>
+              <tr><td>--d3-fs-sm</td><td>12</td><td>表格、caption、密集 UI</td><td>1.5</td><td>400</td></tr>
+              <tr><td>--d3-fs-md</td><td>13</td><td>字段标签、次级正文</td><td>1.55</td><td>400 / 500</td></tr>
+              <tr><td>--d3-fs-base</td><td>14</td><td>正文、按钮、输入</td><td>1.65</td><td>400 / 500</td></tr>
+              <tr><td>--d3-fs-lg</td><td>16</td><td>导语、小标题</td><td>1.6</td><td>400 / 600</td></tr>
+              <tr><td>--d3-fs-xl</td><td>20</td><td>卡片标题、强调数字</td><td>1.4</td><td>600</td></tr>
+              <tr><td>--d3-fs-2xl</td><td>26</td><td>章节标题</td><td>1.25</td><td>700</td></tr>
+              <tr><td>--d3-fs-3xl</td><td>34</td><td>页面区块标题</td><td>1.16</td><td>700</td></tr>
+              <tr><td>--d3-fs-4xl</td><td>46</td><td>次级 Display</td><td>1.1</td><td>900</td></tr>
+              <tr><td>--d3-fs-5xl</td><td>64</td><td>Display</td><td>1.02</td><td>900</td></tr>
+              <tr><td>--d3-fs-6xl</td><td>88</td><td>Hero Display</td><td>0.95</td><td>900</td></tr>
+            </tbody>
+          </table></div>
+          <div class="sp-rule"><span class="sp-rule__id">TYPE-01</span><div class="sp-rule__body"><strong>MUST</strong> 中文标题只用宋体角色；按钮、标签、表单、导航等 UI 文本不得使用宋体。</div></div>
+          <div class="sp-rule"><span class="sp-rule__id">TYPE-02</span><div class="sp-rule__body"><strong>MUST</strong> 数字优先窄体，技术标识优先等宽；不得把中文正文改成等宽字体。</div></div>
+          <div class="sp-rule"><span class="sp-rule__id">TYPE-03</span><div class="sp-rule__body"><strong>MUST</strong> 正文 14–16px，行高 1.65–1.75，阅读宽度不超过 72 个字符。</div></div>
+          <div class="sp-rule"><span class="sp-rule__id">TYPE-04</span><div class="sp-rule__body"><strong>MUST</strong> 字重只用 400 / 500 / 600 / 700 / 900；正文不用 300，不用伪粗体。</div></div>
+          <div class="sp-rule"><span class="sp-rule__id">TYPE-05</span><div class="sp-rule__body"><strong>MUST</strong> 字距：Display −0.025em，标签 +0.14em，正文 0。不要给中文正文加字距。</div></div>
+          <div class="sp-rule"><span class="sp-rule__id">TYPE-06</span><div class="sp-rule__body"><strong>MUST NOT</strong> 新增字阶。需要更细层级时，用颜色、字重、间距或分割线解决。</div></div>
+          <div class="sp-rule"><span class="sp-rule__id">TYPE-07</span><div class="sp-rule__body"><strong>MUST</strong> 字体使用 <em>font-display: swap</em> 与完整本地回退；字体加载失败时布局不得塌陷或出现不可读文本。</div></div>
+          <div class="sp-rule"><span class="sp-rule__id">TYPE-08</span><div class="sp-rule__body"><strong>SHOULD</strong> 一屏不超过四个字号层级；页面主标题不超过两行，Hero 不超过三行。</div></div>
+          <div class="sp-rule"><span class="sp-rule__id">TYPE-09</span><div class="sp-rule__body"><strong>MUST NOT</strong> 使用全大写中文、描边字、渐变字、文字阴影或逐字动画代替层级。</div></div>
+          <div class="sp-rule"><span class="sp-rule__id">TYPE-10</span><div class="sp-rule__body"><strong>MUST</strong> 中文使用全角标点；中英混排时英文与数字两侧保留自然间距，不手插空格制造节奏。</div></div>
+        </section>
+
+        <section class="sp-section" id="colour">
+          <div class="sp-section__head">
+            <span class="sp-section__num">05</span>
+            <h2 class="sp-h2">色彩 <small>Roles before values</small></h2>
+            <p class="sp-section__intro">颜色按角色消费，不按色名猜值。纸面是默认；终端是完整映射，不是反色滤镜。青色只做信号，不做装饰。</p>
+          </div>
+          <div class="sp-swatches" aria-label="纸面主题关键色">
+            <div class="sp-swatch"><div class="sp-swatch__chip" style="background:#ecece6"></div><div class="sp-swatch__name">canvas</div><div class="sp-swatch__hex">#ecece6</div></div>
+            <div class="sp-swatch"><div class="sp-swatch__chip" style="background:#f5f5ef"></div><div class="sp-swatch__name">surface</div><div class="sp-swatch__hex">#f5f5ef</div></div>
+            <div class="sp-swatch"><div class="sp-swatch__chip" style="background:#12140f"></div><div class="sp-swatch__name">ink</div><div class="sp-swatch__hex">#12140f</div></div>
+            <div class="sp-swatch"><div class="sp-swatch__chip" style="background:#44473f"></div><div class="sp-swatch__name">ink-2</div><div class="sp-swatch__hex">#44473f</div></div>
+            <div class="sp-swatch"><div class="sp-swatch__chip" style="background:#5f6259"></div><div class="sp-swatch__name">ink-3</div><div class="sp-swatch__hex">#5f6259</div></div>
+            <div class="sp-swatch"><div class="sp-swatch__chip" style="background:#c2c4bc"></div><div class="sp-swatch__name">line</div><div class="sp-swatch__hex">#c2c4bc</div></div>
+            <div class="sp-swatch"><div class="sp-swatch__chip" style="background:#0e7c80"></div><div class="sp-swatch__name">signal</div><div class="sp-swatch__hex">#0e7c80</div></div>
+            <div class="sp-swatch"><div class="sp-swatch__chip" style="background:#a32f3c"></div><div class="sp-swatch__name">danger</div><div class="sp-swatch__hex">#a32f3c</div></div>
+          </div>
+          <div class="sp-table-wrap"><table class="sp-table">
+            <thead><tr><th>角色</th><th>Paper</th><th>Terminal</th><th>必须用于</th></tr></thead>
+            <tbody>
+              <tr><td>canvas</td><td>#ecece6</td><td>#0b0d0e</td><td>页面底色。不要用纯白或纯黑替代。</td></tr>
+              <tr><td>surface</td><td>#f5f5ef</td><td>#111416</td><td>面板、卡片、输入框、表格底。</td></tr>
+              <tr><td>ink</td><td>#12140f</td><td>#edefe9</td><td>主文字、主操作底、实体色块。</td></tr>
+              <tr><td>ink-2</td><td>#44473f</td><td>#b4bab3</td><td>正文、次级说明。</td></tr>
+              <tr><td>ink-3</td><td>#5f6259</td><td>#858c85</td><td>元信息、kicker、表头；不得用于 12px 以下正文。</td></tr>
+              <tr><td>line / line-strong</td><td>#c2c4bc / #8a8d84</td><td>#2d3438 / #4a5256</td><td>分割线 / 控件边界、强调线。</td></tr>
+              <tr><td>signal</td><td>#0e7c80</td><td>#35d5d9</td><td>当前状态、可操作重点、关键数据、焦点替代线。</td></tr>
+              <tr><td>success / warning / danger</td><td>#2e6f4a / #8a5e0e / #a32f3c</td><td>#5fbd8b / #d8a23c / #f07a85</td><td>只表达语义状态，不做装饰。</td></tr>
+              <tr><td>on-ink / on-signal</td><td>#fbfbf6</td><td>#0b0d0e</td><td>深色块上的文字。不要临时用白色。</td></tr>
+            </tbody>
+          </table></div>
+          <p class="sp-p">DNDL 1.0 的八角品牌色全部保留，但只做内容色。需要可读文字时，使用同组的深色 accent。</p>
+          <div class="sp-table-wrap"><table class="sp-table">
+            <thead><tr><th>品牌色</th><th>原始值（色块 / 图表）</th><th>可读文字（accent）</th><th>典型语义</th></tr></thead>
+            <tbody>
+              <tr><td>teal</td><td>#59aaa5</td><td>#2d7a75</td><td>品牌主色、当前内容</td></tr>
+              <tr><td>cyan</td><td>#70b2d1</td><td>#2c6c86</td><td>信息、链接</td></tr>
+              <tr><td>emerald</td><td>#72ad8c</td><td>#3d7a55</td><td>完成、增长</td></tr>
+              <tr><td>violet</td><td>#a18bc8</td><td>#6b559b</td><td>研究、实验</td></tr>
+              <tr><td>amber</td><td>#d4ac65</td><td>#8a6516</td><td>注意、待处理</td></tr>
+              <tr><td>orange</td><td>#d78e74</td><td>#9c5535</td><td>进行中、变更</td></tr>
+              <tr><td>steel</td><td>#829ba9</td><td>#4c6675</td><td>系统、基础设施</td></tr>
+              <tr><td>crimson</td><td>#c98292</td><td>#984458</td><td>归档、历史、风险</td></tr>
+            </tbody>
+          </table></div>
+          <p class="sp-p">回归实测最低值：纸面 Kicker 5.24:1、表格正文 4.87:1、终端 Caption 5.36:1；均高于 4.5:1。颜色值本身不是验收，实际背景上的测量值才是。</p>
+          <div class="sp-rule"><span class="sp-rule__id">COL-01</span><div class="sp-rule__body"><strong>MUST</strong> 只消费语义 Token；页面 CSS 不写十六进制颜色，品牌色块与图表除外。</div></div>
+          <div class="sp-rule"><span class="sp-rule__id">COL-02</span><div class="sp-rule__body"><strong>MUST</strong> signal 只用于可操作重点、当前状态与关键数据，单屏覆盖面积低于 10%。</div></div>
+          <div class="sp-rule"><span class="sp-rule__id">COL-03</span><div class="sp-rule__body"><strong>MUST</strong> 大面积色块用 ink field 或 surface；不得用 signal 铺满整块背景。</div></div>
+          <div class="sp-rule"><span class="sp-rule__id">COL-04</span><div class="sp-rule__body"><strong>MUST</strong> 正文对比度 ≥4.5:1，大字 ≥3:1，控件边界与焦点 ≥3:1；在 paper 与 terminal 各测一次。</div></div>
+          <div class="sp-rule"><span class="sp-rule__id">COL-05</span><div class="sp-rule__body"><strong>MUST</strong> 状态不能只靠颜色：同时提供文本、图标或形状编码。</div></div>
+          <div class="sp-rule"><span class="sp-rule__id">COL-06</span><div class="sp-rule__body"><strong>MUST NOT</strong> 把 1.0 的八个品牌色用于按钮状态、错误提示或任何 UI 状态。</div></div>
+          <div class="sp-rule"><span class="sp-rule__id">COL-07</span><div class="sp-rule__body"><strong>MUST</strong> terminal 是完整语义映射：所有 surface、line、ink、signal 成对定义，禁止 filter 反色。</div></div>
+          <div class="sp-rule"><span class="sp-rule__id">COL-08</span><div class="sp-rule__body"><strong>SHOULD</strong> 每页一个强调色加语义色；禁止彩虹式分类，分类超过 6 组时改用形状与标签。</div></div>
+          <div class="sp-rule"><span class="sp-rule__id">COL-09</span><div class="sp-rule__body"><strong>MUST NOT</strong> danger 用于装饰，warning 替代 danger，success 用于“可点击”。</div></div>
+        </section>
+
+        <section class="sp-section" id="geometry">
+          <div class="sp-section__head">
+            <span class="sp-section__num">06</span>
+            <h2 class="sp-h2">几何 <small>Zero radius, hard edges</small></h2>
+            <p class="sp-section__intro">几何是 DNDL 最容易辨认的部分：圆角为零，边界清晰，切角受控，间距取四的倍数。任何“柔和一点”的改动都不属于固定层。</p>
+          </div>
+          <div class="sp-meta-grid">
+            <div class="sp-meta"><b>Radius</b><span>0px</span></div>
+            <div class="sp-meta"><b>Border</b><span>1 / 2 / 4px</span></div>
+            <div class="sp-meta"><b>Cut</b><span>6 / 10 / 16 / 24px</span></div>
+            <div class="sp-meta"><b>Control</b><span>28 / 32 / 40 / 48px</span></div>
+            <div class="sp-meta"><b>Target</b><span>44px</span></div>
+            <div class="sp-meta"><b>Container</b><span>1440px</span></div>
+            <div class="sp-meta"><b>Rail</b><span>56px</span></div>
+            <div class="sp-meta"><b>Topbar</b><span>56px</span></div>
+            <div class="sp-meta"><b>Grid</b><span>12 columns</span></div>
+          </div>
+          <div class="sp-table-wrap"><table class="sp-table">
+            <thead><tr><th>Token</th><th>值</th><th>用途</th></tr></thead>
+            <tbody>
+              <tr><td>--d3-space-1 … 10</td><td>4 · 8 · 12 · 16 · 24 · 32 · 48 · 64 · 96 · 128</td><td>唯一间距尺度。不得出现 5 / 10 / 18 / 30 等野生值。</td></tr>
+              <tr><td>--d3-gutter / lg</td><td>24 / 40</td><td>页面左右留白；移动端降为 16。</td></tr>
+              <tr><td>--d3-grid-gap / lg</td><td>24 / 32</td><td>十二列网格与卡片间距。</td></tr>
+              <tr><td>--d3-cut-sm … xl</td><td>6 / 10 / 16 / 24</td><td>切角按钮与标签。切角必须由 clip-path 实现，不能用 border-radius 伪造。</td></tr>
+              <tr><td>--d3-icon-sm / md / lg</td><td>16 / 20 / 24</td><td>图标尺寸；线宽 1.6px，端点 square。</td></tr>
+            </tbody>
+          </table></div>
+          <p class="sp-p">断点：<strong>960</strong> 收起品牌脊，<strong>860</strong> 顶栏换行并出现横向导航，<strong>520</strong> 收紧留白。页面可以在 1200 / 1080 / 720 调整自身网格，但不得改变控件尺寸与字体层级。</p>
+          <div class="sp-rule"><span class="sp-rule__id">GEO-01</span><div class="sp-rule__body"><strong>MUST</strong> 所有容器圆角为 0。圆形只用于头像、状态点、图标底，不用于按钮。</div></div>
+          <div class="sp-rule"><span class="sp-rule__id">GEO-02</span><div class="sp-rule__body"><strong>MUST</strong> 间距只用 4 的倍数 Token；光学微调不超过 2px，并写明原因。</div></div>
+          <div class="sp-rule"><span class="sp-rule__id">GEO-03</span><div class="sp-rule__body"><strong>MUST</strong> 边框三档：1px 常规、2px 强调、4px 信号边。不得使用虚线表达层级，空状态除外。</div></div>
+          <div class="sp-rule"><span class="sp-rule__id">GEO-04</span><div class="sp-rule__body"><strong>MUST</strong> 切角只用官方 cut 值，且同一组件只切一个方向。禁止四角全切或斜切整块布局。</div></div>
+          <div class="sp-rule"><span class="sp-rule__id">GEO-05</span><div class="sp-rule__body"><strong>MUST</strong> 控件高度只取 28 / 32 / 40 / 48；图标按钮的点击区域不小于 44×44。</div></div>
+          <div class="sp-rule"><span class="sp-rule__id">GEO-06</span><div class="sp-rule__body"><strong>MUST</strong> 页面内容宽度不超过 1440；正文阅读列不超过 72ch；表格允许横向滚动，不允许压缩到不可读。</div></div>
+          <div class="sp-rule"><span class="sp-rule__id">GEO-07</span><div class="sp-rule__body"><strong>MUST</strong> 图标使用 <em>assets/icons.svg</em> 的 24×24 线性符号；不得混用填充图标、emoji 或不同线宽。</div></div>
+          <div class="sp-rule"><span class="sp-rule__id">GEO-08</span><div class="sp-rule__body"><strong>SHOULD</strong> 同一屏最多两级边界（外框 + 内分割线）；三级以上嵌套边框视为结构不清。</div></div>
+        </section>
+
+        <section class="sp-section" id="material">
+          <div class="sp-section__head">
+            <span class="sp-section__num">07</span>
+            <h2 class="sp-h2">材质 <small>Paper, ink, acrylic, depth</small></h2>
+            <p class="sp-section__intro">材质只解释层级与触感。纸面是默认，墨块是强调，亚克力只给覆盖层，阴影只给浮层。四种材质不能同时堆在一个组件里。</p>
+          </div>
+          <div class="sp-table-wrap"><table class="sp-table">
+            <thead><tr><th>材质</th><th>配方</th><th>允许用于</th><th>禁止用于</th></tr></thead>
+            <tbody>
+              <tr><td>Paper</td><td>canvas / surface + 0.045 颗粒 + 1px line</td><td>页面底、面板、卡片、表格</td><td>浮层、按钮内部、图片上</td></tr>
+              <tr><td>Ink field</td><td>ink 实色 + on-ink 文字 + 可选 4px signal 边</td><td>主操作区、Hero 侧栏、数据强调块</td><td>大段正文、长表格</td></tr>
+              <tr><td>Acrylic</td><td>rgba(surface, .86) + blur 14px + 1px line</td><td>顶栏、菜单、Dialog、浮层</td><td>静态卡片、页面底、输入框</td></tr>
+              <tr><td>Depth</td><td>shadow-1/2/3 + 可选 3D 透视</td><td>浮层、悬停卡片、空间展开</td><td>静态内容、表格行、按钮默认态</td></tr>
+            </tbody>
+          </table></div>
+          <div class="sp-rule"><span class="sp-rule__id">MAT-01</span><div class="sp-rule__body"><strong>MUST</strong> 默认表面是 paper。没有层级理由时，不加阴影、不加模糊、不加渐变。</div></div>
+          <div class="sp-rule"><span class="sp-rule__id">MAT-02</span><div class="sp-rule__body"><strong>MUST</strong> Acrylic 只用于覆盖层，并在 <em>prefers-reduced-transparency</em> 或 <em>@supports</em> 失败时回退为不透明 surface。</div></div>
+          <div class="sp-rule"><span class="sp-rule__id">MAT-03</span><div class="sp-rule__body"><strong>MUST</strong> 阴影只使用 shadow-1/2/3；同一屏不超过两种阴影层级。</div></div>
+          <div class="sp-rule"><span class="sp-rule__id">MAT-04</span><div class="sp-rule__body"><strong>MUST</strong> 颗粒与扫描线是低对比纹理（≤0.05），不得影响文字可读性；打印或强制颜色模式下可关闭。</div></div>
+          <div class="sp-rule"><span class="sp-rule__id">MAT-05</span><div class="sp-rule__body"><strong>MUST NOT</strong> 使用玻璃拟态卡片、彩色渐变边框、霓虹发光、噪点大图作为默认材质。</div></div>
+          <div class="sp-rule"><span class="sp-rule__id">MAT-06</span><div class="sp-rule__body"><strong>SHOULD</strong> 一个组件最多同时使用两种材质（例如 paper + 1px line）；第三种材质必须有状态含义。</div></div>
+        </section>
+
+        <section class="sp-section" id="controls">
+          <div class="sp-section__head">
+            <span class="sp-section__num">08</span>
+            <h2 class="sp-h2">控件 <small>Sizes, states, behavior</small></h2>
+            <p class="sp-section__intro">控件是产品与系统之间的合同。默认外观必须已经可交付；项目只选择尺寸、变体与状态，不重新画控件。</p>
+          </div>
+          <div class="sp-table-wrap"><table class="sp-table">
+            <thead><tr><th>控件</th><th>类根</th><th>尺寸</th><th>变体</th><th>状态</th></tr></thead>
+            <tbody>
+              <tr><td>Button</td><td>.d3-btn</td><td>xs / sm / md / lg</td><td>primary / signal / outline / ghost / danger / cut</td><td>hover · active · focus · disabled · loading</td></tr>
+              <tr><td>Input</td><td>.d3-input</td><td>sm / md / lg</td><td>default / mono / error</td><td>hover · focus · filled · disabled · invalid</td></tr>
+              <tr><td>Select</td><td>.d3-select</td><td>sm / md / lg</td><td>default</td><td>hover · focus · open · disabled</td></tr>
+              <tr><td>Checkbox / Radio</td><td>.d3-check</td><td>16 / 20</td><td>box / circle</td><td>hover · focus · checked · indeterminate · disabled</td></tr>
+              <tr><td>Switch</td><td>.d3-switch</td><td>sm / md</td><td>default</td><td>hover · focus · on · off · disabled</td></tr>
+              <tr><td>Slider</td><td>.d3-range</td><td>md</td><td>default / with output</td><td>hover · focus · dragging · disabled</td></tr>
+              <tr><td>Progress</td><td>.d3-progress</td><td>2 / 4 / 8px</td><td>line / meter</td><td>determinate · indeterminate · complete · error</td></tr>
+              <tr><td>Tabs</td><td>.d3-tabs</td><td>sm / md</td><td>underline / segmented</td><td>hover · focus · selected · disabled</td></tr>
+            </tbody>
+          </table></div>
+          <div class="sp-rule"><span class="sp-rule__id">CTRL-01</span><div class="sp-rule__body"><strong>MUST</strong> 控件高度取 28 / 32 / 40 / 48；同一行控件必须同高，不得用 padding 把 32 撑成 36。</div></div>
+          <div class="sp-rule"><span class="sp-rule__id">CTRL-02</span><div class="sp-rule__body"><strong>MUST</strong> 键盘焦点可见：2px outline 或 inset 2px，偏移 2px；任何 <em>outline: none</em> 都视为缺陷。</div></div>
+          <div class="sp-rule"><span class="sp-rule__id">CTRL-03</span><div class="sp-rule__body"><strong>MUST</strong> 图标按钮有可读的 <em>aria-label</em> 或可见文字；仅有图标不算可访问名称。</div></div>
+          <div class="sp-rule"><span class="sp-rule__id">CTRL-04</span><div class="sp-rule__body"><strong>MUST</strong> 危险操作使用 danger 变体，且不得作为默认聚焦项。删除必须二次确认或可撤销。</div></div>
+          <div class="sp-rule"><span class="sp-rule__id">CTRL-05</span><div class="sp-rule__body"><strong>MUST</strong> 禁用态同时降低对比并保留可读性；不得用 <em>pointer-events:none</em> 让键盘用户失去解释。</div></div>
+          <div class="sp-rule"><span class="sp-rule__id">CTRL-06</span><div class="sp-rule__body"><strong>MUST</strong> 加载态保留控件宽度，防止布局跳动；超过 300ms 才显示加载反馈。</div></div>
+          <div class="sp-rule"><span class="sp-rule__id">CTRL-07</span><div class="sp-rule__body"><strong>MUST</strong> 表单错误写在该字段附近，使用文本 + danger 色；不得只用红框。</div></div>
+          <div class="sp-rule"><span class="sp-rule__id">CTRL-08</span><div class="sp-rule__body"><strong>MUST</strong> 按钮组只表达互斥或相邻动作；超过 5 个动作改用菜单或工具栏。</div></div>
+        </section>
+
+        <section class="sp-section" id="components">
+          <div class="sp-section__head">
+            <span class="sp-section__num">09</span>
+            <h2 class="sp-h2">组件 <small>The twenty-one defaults</small></h2>
+            <p class="sp-section__intro">组件默认实现已经达到交付品质。Agent 的第一动作是复制，不是重画；改动前必须证明默认实现不能表达当前内容。</p>
+          </div>
+          <div class="sp-table-wrap"><table class="sp-table">
+            <thead><tr><th>#</th><th>组件</th><th>类根</th><th>可访问性要点</th></tr></thead>
+            <tbody>
+              <tr><td>01</td><td>Button</td><td>.d3-btn</td><td>原生 button；aria-busy 表示加载；图标按钮必须有名称。</td></tr>
+              <tr><td>02</td><td>Input</td><td>.d3-input</td><td>label 显式关联；错误用 aria-describedby；不靠 placeholder 当标签。</td></tr>
+              <tr><td>03</td><td>Select</td><td>.d3-select</td><td>优先原生 select；自定义菜单需 role=listbox 与键盘导航。</td></tr>
+              <tr><td>04</td><td>Checkbox</td><td>.d3-check</td><td>保留原生 input；indeterminate 只用于部分选中。</td></tr>
+              <tr><td>05</td><td>Radio</td><td>.d3-check--radio</td><td>同组共享 name；方向键切换，Tab 只进组一次。</td></tr>
+              <tr><td>06</td><td>Switch</td><td>.d3-switch</td><td>role=switch + aria-checked；即时生效，不需要保存按钮。</td></tr>
+              <tr><td>07</td><td>Slider</td><td>.d3-range</td><td>原生 range；输出值用 aria-valuetext 或可见数字。</td></tr>
+              <tr><td>08</td><td>Tabs</td><td>.d3-tabs</td><td>role=tablist/tab/tabpanel；方向键切换，选中态 aria-selected。</td></tr>
+              <tr><td>09</td><td>Navigation</td><td>.d3-nav</td><td>aria-current=page；移动端横向滚动不隐藏项。</td></tr>
+              <tr><td>10</td><td>Menu</td><td>.d3-menu</td><td>触发器 aria-expanded；Esc 关闭并归还焦点；方向键移动。</td></tr>
+              <tr><td>11</td><td>List</td><td>.d3-list</td><td>语义 ul/ol；可点击行整行可点，不嵌套交互控件。</td></tr>
+              <tr><td>12</td><td>Table</td><td>.d3-table</td><td>caption 或 aria-label；表头 th scope；横向滚动容器可聚焦。</td></tr>
+              <tr><td>13</td><td>Panel</td><td>.d3-panel</td><td>标题使用 heading 层级；工具按钮不抢标题焦点。</td></tr>
+              <tr><td>14</td><td>Card</td><td>.d3-card</td><td>整卡链接只能有一个目标；不要在卡内再放按钮。</td></tr>
+              <tr><td>15</td><td>Dialog</td><td>.d3-dialog</td><td>原生 dialog；焦点圈定；Esc 关闭；关闭后焦点回到触发器。</td></tr>
+              <tr><td>16</td><td>Tooltip</td><td>[data-tooltip]</td><td>仅补充说明，不承载必要信息；键盘 focus 也显示。</td></tr>
+              <tr><td>17</td><td>Toolbar</td><td>.d3-toolbar</td><td>role=toolbar；方向键移动，roving tabindex。</td></tr>
+              <tr><td>18</td><td>Status / Badge</td><td>.d3-status / .d3-badge</td><td>文本必须能独立说明状态；颜色不是唯一编码。</td></tr>
+              <tr><td>19</td><td>Media</td><td>.d3-media</td><td>alt 描述内容；装饰图 alt=""；固定宽高比防跳动。</td></tr>
+              <tr><td>20</td><td>Form</td><td>.d3-form</td><td>字段分组用 fieldset/legend；错误汇总可聚焦。</td></tr>
+              <tr><td>21</td><td>Progress / Meter</td><td>.d3-progress</td><td>确定进度用 aria-valuenow；不确定态不伪造百分比。</td></tr>
+            </tbody>
+          </table></div>
+          <div class="sp-rule"><span class="sp-rule__id">CMP-01</span><div class="sp-rule__body"><strong>MUST</strong> 优先从 <em>pages/components.html</em> 复制结构、类名与状态；不得凭记忆重写组件。</div></div>
+          <div class="sp-rule"><span class="sp-rule__id">CMP-02</span><div class="sp-rule__body"><strong>MUST</strong> 新增变体先证明现有变体不足；变体进入组件 CSS，用 <em>--modifier</em> 命名，不写页面级补丁。</div></div>
+          <div class="sp-rule"><span class="sp-rule__id">CMP-03</span><div class="sp-rule__body"><strong>MUST NOT</strong> 为单个页面复制一份组件 CSS 后改颜色、圆角或高度；这会产生第二套设计系统。</div></div>
+        </section>
+
+        <section class="sp-section" id="layout">
+          <div class="sp-section__head">
+            <span class="sp-section__num">10</span>
+            <h2 class="sp-h2">布局 <small>Shell, grid, page patterns</small></h2>
+            <p class="sp-section__intro">外壳统一，页面独立。品牌脊与顶栏提供家族相似性；页面结构由信息架构决定，不强制同一种布局。</p>
+          </div>
+          <div class="sp-table-wrap"><table class="sp-table">
+            <thead><tr><th>区域</th><th>规格</th><th>行为</th></tr></thead>
+            <tbody>
+              <tr><td>Brand rail</td><td>56px，ink 底，竖排品牌字，01–07 索引</td><td>≤960px 隐藏；索引链接保持可访问名称。</td></tr>
+              <tr><td>Topbar</td><td>56px，sticky，canvas/acrylic，左右各 24–40px 留白</td><td>≤860px 换行，导航移到第二行横向滚动，不藏入口。</td></tr>
+              <tr><td>Page</td><td>max 1440，padding 32 / 40 / 96</td><td>≤860 收缩为 24 / 16；内容不得横向溢出。</td></tr>
+              <tr><td>Page head</td><td>kicker + 标题 + 导语 + 4–5 项元数据</td><td>标题最多 20ch；元数据使用 mono 标签 + narrow 数值。</td></tr>
+              <tr><td>Grid</td><td>12 列，gap 24 / 32</td><td>页面自行决定列跨度；移动端单列，不用负 margin 伪造。</td></tr>
+            </tbody>
+          </table></div>
+          <p class="sp-p">七个参考页面证明同一套系统可以服务不同信息架构。它们不是模板，是“家族相似性”的基准。</p>
+          <div class="sp-table-wrap"><table class="sp-table">
+            <thead><tr><th>页面</th><th>信息架构</th><th>布局锚点</th></tr></thead>
+            <tbody>
+              <tr><td>01 档案</td><td>个人项目档案与年度记录</td><td>大标题 + 右侧 ink 档案卡 + 指标行 + 时间线</td></tr>
+              <tr><td>02 浏览</td><td>筛选、索引、原位展开</td><td>左侧 facet 栏 + 顶部搜索 + 三列媒体卡</td></tr>
+              <tr><td>03 工具</td><td>桌面工具与实时数据</td><td>窄侧栏 + 主表格 + 右侧检查器</td></tr>
+              <tr><td>04 设置</td><td>偏好与系统配置</td><td>左侧分区导航 + 右侧单列表单 + sticky 提示</td></tr>
+              <tr><td>05 实验</td><td>高密度科研记录</td><td>KPI 行 + 主图 + 参数表 + 运行日志</td></tr>
+              <tr><td>06 企划</td><td>二次元企划与编辑式内容</td><td>大幅媒体 + 宋体标题 + 活动列表 + 票务卡</td></tr>
+              <tr><td>07 组件</td><td>组件基准与视觉回归</td><td>索引 + 每个组件的变体/尺寸/状态演示</td></tr>
+            </tbody>
+          </table></div>
+          <div class="sp-rule"><span class="sp-rule__id">LAY-01</span><div class="sp-rule__body"><strong>MUST</strong> 产品页面复用 rail + topbar + page 三段外壳；不得为单个页面另造顶栏或侧栏皮肤。</div></div>
+          <div class="sp-rule"><span class="sp-rule__id">LAY-02</span><div class="sp-rule__body"><strong>MUST</strong> 移动端保留全部导航入口；可以横向滚动，不得直接 <em>display:none</em> 隐藏主路径。</div></div>
+          <div class="sp-rule"><span class="sp-rule__id">LAY-03</span><div class="sp-rule__body"><strong>MUST</strong> 页面只使用一个 <em>h1</em>；标题层级按 DOM 顺序，不用字号跳过层级。</div></div>
+          <div class="sp-rule"><span class="sp-rule__id">LAY-04</span><div class="sp-rule__body"><strong>MUST</strong> 桌面 1280、平板 768、手机 390 三个宽度无横向溢出；表格与代码块在自身容器内滚动。</div></div>
+          <div class="sp-rule"><span class="sp-rule__id">LAY-05</span><div class="sp-rule__body"><strong>SHOULD</strong> 首屏至少出现一个真实内容锚点（标题、关键数据或主操作），不要用整屏装饰开场。</div></div>
+          <div class="sp-rule"><span class="sp-rule__id">LAY-06</span><div class="sp-rule__body"><strong>SHOULD</strong> 同族页面保持相同页头节奏：kicker → 标题 → 导语 → 元数据；差异放在主体区，而不是页头。</div></div>
+        </section>
+
+        <section class="sp-section" id="motion">
+          <div class="sp-section__head">
+            <span class="sp-section__num">11</span>
+            <h2 class="sp-h2">动效 <small>Explain state, then stop</small></h2>
+            <p class="sp-section__intro">动效只解释状态变化：从哪来、到哪去、什么被选中。没有状态含义的持续运动会分散注意力，并让 Agent 的页面显得廉价。</p>
+          </div>
+          <div class="sp-table-wrap"><table class="sp-table">
+            <thead><tr><th>Token</th><th>值</th><th>用途</th></tr></thead>
+            <tbody>
+              <tr><td>--d3-dur-1</td><td>90ms</td><td>按压、颜色微调、焦点出现</td></tr>
+              <tr><td>--d3-dur-2</td><td>140ms</td><td>悬停、菜单出现、Tooltip</td></tr>
+              <tr><td>--d3-dur-3</td><td>200ms</td><td>按钮、卡片、标签切换</td></tr>
+              <tr><td>--d3-dur-4</td><td>280ms</td><td>原位展开、面板进入</td></tr>
+              <tr><td>--d3-dur-5</td><td>420ms</td><td>页面级转场、共享元素</td></tr>
+              <tr><td>--d3-ease-standard</td><td>cubic-bezier(.2, 0, 0, 1)</td><td>默认：快速启动，平稳结束</td></tr>
+              <tr><td>--d3-ease-emphasis</td><td>cubic-bezier(.2, .8, .2, 1)</td><td>展开、返回、空间运动</td></tr>
+              <tr><td>--d3-ease-exit</td><td>cubic-bezier(.4, 0, 1, 1)</td><td>退出、关闭、消失</td></tr>
+              <tr><td>--d3-stagger</td><td>36ms</td><td>列表依次进入；最多 8 项，之后同时出现</td></tr>
+            </tbody>
+          </table></div>
+          <div class="sp-rule"><span class="sp-rule__id">MOT-01</span><div class="sp-rule__body"><strong>MUST</strong> 动效只使用以上时长与曲线；不得出现 300ms / 500ms 等野生值。</div></div>
+          <div class="sp-rule"><span class="sp-rule__id">MOT-02</span><div class="sp-rule__body"><strong>MUST</strong> 悬停只改变颜色、边框或 2px 位移；按压位移 1px；不得缩放整块布局。</div></div>
+          <div class="sp-rule"><span class="sp-rule__id">MOT-03</span><div class="sp-rule__body"><strong>MUST</strong> 尊重 <em>prefers-reduced-motion</em>：位移归零、视差关闭、展开立即完成，功能不依赖动画回调。</div></div>
+          <div class="sp-rule"><span class="sp-rule__id">MOT-04</span><div class="sp-rule__body"><strong>MUST NOT</strong> 使用无限循环动画、持续漂浮、呼吸光效、滚动劫持或无意义的整页入场。</div></div>
+          <div class="sp-rule"><span class="sp-rule__id">MOT-05</span><div class="sp-rule__body"><strong>MUST</strong> 展开与关闭使用同一路径、同一曲线；关闭时长可以更短，但方向必须可理解。</div></div>
+          <div class="sp-rule"><span class="sp-rule__id">MOT-06</span><div class="sp-rule__body"><strong>SHOULD</strong> 首屏内容不做逐项入场；只在用户操作后播放反馈。</div></div>
+          <div class="sp-rule"><span class="sp-rule__id">MOT-07</span><div class="sp-rule__body"><strong>MUST</strong> 动画期间不阻塞输入、不改变布局尺寸、不导致 CLS；加载骨架只在超过 300ms 时出现。</div></div>
+        </section>
+
+        <section class="sp-section" id="spatial">
+          <div class="sp-section__head">
+            <span class="sp-section__num">12</span>
+            <h2 class="sp-h2">空间 <small>Optional, not mandatory</small></h2>
+            <p class="sp-section__intro">空间交互是增强层。设置页、表格和工具软件不需要三维运动；内容浏览、媒体档案与企划页可以使用。能力可关闭，信息不可依赖它存在。</p>
+          </div>
+          <div class="sp-table-wrap"><table class="sp-table">
+            <thead><tr><th>能力</th><th>实现入口</th><th>使用条件</th></tr></thead>
+            <tbody>
+              <tr><td>多层视差</td><td><em>data-depth-root</em> / <em>data-depth</em> / <em>data-depth-max</em></td><td>细指针设备、未开启减少动态；层数 2–4，位移 ≤14px。</td></tr>
+              <tr><td>CSS 3D 透视</td><td>页面级 perspective + rotateY</td><td>仅用于封面、档案卡、媒体叠层；文字面保持可读角度。</td></tr>
+              <tr><td>局部悬停 / 按压</td><td>.d3-tilt、按钮 active</td><td>只作用于卡片局部；不改变文档流。</td></tr>
+              <tr><td>原位展开</td><td><em>data-expand-trigger</em> + .d3-expand</td><td>详情从触发对象展开，关闭回到原处；焦点与滚动保留。</td></tr>
+              <tr><td>空间材质</td><td>ink field + shadow + 1px line</td><td>用材质表达层级，不靠模糊与发光。</td></tr>
+              <tr><td>相邻对象退让</td><td>grid 重排 / 展开行</td><td>展开时相邻内容让位，不覆盖、不遮挡、不跳动。</td></tr>
+            </tbody>
+          </table></div>
+          <div class="sp-rule"><span class="sp-rule__id">SPA-01</span><div class="sp-rule__body"><strong>MUST</strong> 空间效果是可选增强：关闭 JS、减少动态或透明不可用时，内容与操作仍然完整。</div></div>
+          <div class="sp-rule"><span class="sp-rule__id">SPA-02</span><div class="sp-rule__body"><strong>MUST</strong> 点击哪个对象，详情从该对象展开；关闭时回到同一位置，焦点回到触发器。</div></div>
+          <div class="sp-rule"><span class="sp-rule__id">SPA-03</span><div class="sp-rule__body"><strong>MUST</strong> 视差位移不超过 14px，层数不超过 4；不得让文字层参与大幅位移。</div></div>
+          <div class="sp-rule"><span class="sp-rule__id">SPA-04</span><div class="sp-rule__body"><strong>MUST NOT</strong> 在设置页、数据表格、表单、长文阅读中强制 3D 运动或滚动缩放。</div></div>
+          <div class="sp-rule"><span class="sp-rule__id">SPA-05</span><div class="sp-rule__body"><strong>MUST</strong> 空间展开不得改变页面宽度或触发横向滚动；退出后滚动位置恢复。</div></div>
+          <div class="sp-rule"><span class="sp-rule__id">SPA-06</span><div class="sp-rule__body"><strong>SHOULD</strong> 每个页面最多一个空间焦点区域；全页视差会让界面失去稳定性。</div></div>
+          <div class="sp-callout"><p><strong>当前实现边界：</strong> 视差、倾斜、原位展开与焦点返回已内置；跨页共享元素转场未内置为通用引擎，需要时用 View Transitions API 渐进增强，并保留无动画回退。</p></div>
+        </section>
+
+        <section class="sp-section" id="content">
+          <div class="sp-section__head">
+            <span class="sp-section__num">13</span>
+            <h2 class="sp-h2">内容 <small>Real information or honest fallback</small></h2>
+            <p class="sp-section__intro">界面必须展示真实、有用的信息。拿不到动态数据时给明确的静态回退，不编造更新时间、用户数、进度或实时状态。</p>
+          </div>
+          <div class="sp-rule"><span class="sp-rule__id">CONT-01</span><div class="sp-rule__body"><strong>MUST</strong> 示例与占位数据必须标注 <em>SAMPLE</em> 或“静态回退”；不得伪装成实时数据。</div></div>
+          <div class="sp-rule"><span class="sp-rule__id">CONT-02</span><div class="sp-rule__body"><strong>MUST</strong> 数字使用窄体 + tabular-nums；带单位、精度与口径；同一列小数位一致。</div></div>
+          <div class="sp-rule"><span class="sp-rule__id">CONT-03</span><div class="sp-rule__body"><strong>MUST</strong> 日期使用 <em>YYYY.MM</em> 或 <em>YYYY-MM-DD</em>，时间标明时区；相对时间（3 分钟前）必须能回溯到绝对时间。</div></div>
+          <div class="sp-rule"><span class="sp-rule__id">CONT-04</span><div class="sp-rule__body"><strong>MUST</strong> 每个数据区域定义空、加载、错误、无权限四种状态；不能只画成功态。</div></div>
+          <div class="sp-rule"><span class="sp-rule__id">CONT-05</span><div class="sp-rule__body"><strong>MUST NOT</strong> 编造用户评价、客户 logo、实时在线人数、增长曲线或“AI 正在分析”的假进度。</div></div>
+          <div class="sp-rule"><span class="sp-rule__id">CONT-06</span><div class="sp-rule__body"><strong>MUST</strong> 中文文案直接、具体、可执行；不用“赋能、闭环、生态、颠覆”等空词填充界面。</div></div>
+          <div class="sp-rule"><span class="sp-rule__id">CONT-07</span><div class="sp-rule__body"><strong>MUST</strong> 媒体有固定宽高比与 alt；装饰图 alt 为空；不使用未经授权的商业素材。</div></div>
+        </section>
+
+        <section class="sp-section" id="a11y">
+          <div class="sp-section__head">
+            <span class="sp-section__num">14</span>
+            <h2 class="sp-h2">无障碍 <small>Keyboard, focus, contrast, semantics</small></h2>
+            <p class="sp-section__intro">无障碍不是附加项，是组件默认实现的一部分。以下七条是发布门槛，不是建议。</p>
+          </div>
+          <div class="sp-rule"><span class="sp-rule__id">A11Y-01</span><div class="sp-rule__body"><strong>MUST</strong> 全部交互可键盘完成；Tab 顺序与视觉顺序一致；不设正的 tabindex。</div></div>
+          <div class="sp-rule"><span class="sp-rule__id">A11Y-02</span><div class="sp-rule__body"><strong>MUST</strong> 焦点始终可见；浮层打开时焦点进入，Esc 关闭，关闭后回到触发器。</div></div>
+          <div class="sp-rule"><span class="sp-rule__id">A11Y-03</span><div class="sp-rule__body"><strong>MUST</strong> 正文 4.5:1、大字 3:1、控件与焦点 3:1；在两种主题、实际背景上测量。</div></div>
+          <div class="sp-rule"><span class="sp-rule__id">A11Y-04</span><div class="sp-rule__body"><strong>MUST</strong> 语义元素优先：button、a、dialog、table、label；ARIA 只补原生语义不足。</div></div>
+          <div class="sp-rule"><span class="sp-rule__id">A11Y-05</span><div class="sp-rule__body"><strong>MUST</strong> 状态不只靠颜色；错误文本与字段关联；图标按钮有可读名称。</div></div>
+          <div class="sp-rule"><span class="sp-rule__id">A11Y-06</span><div class="sp-rule__body"><strong>MUST</strong> 200% 缩放与 320px 宽度下内容不丢失、不重叠；横向滚动只发生在表格/代码容器内。</div></div>
+          <div class="sp-rule"><span class="sp-rule__id">A11Y-07</span><div class="sp-rule__body"><strong>MUST</strong> 强制颜色模式、减少动态、减少透明度三种系统偏好下功能与可读性不退化。</div></div>
+        </section>
+
+        <section class="sp-section" id="qa">
+          <div class="sp-section__head">
+            <span class="sp-section__num">15</span>
+            <h2 class="sp-h2">验收与迁移 <small>Evidence before completion</small></h2>
+            <p class="sp-section__intro">“改好了”不是交付。验收必须跑脚本、看截图、记录剩余风险。迁移必须保护功能、数据、测试与 Git 历史。</p>
+          </div>
+          <h3 class="sp-h3">视觉回归</h3>
+          <div class="sp-code">node tools/serve.mjs 4173
+node tools/verify.mjs
+# 输出 screenshots/report.json；pass.all 必须为 true
+# 检查 8 页纸面、3 页终端、2 页移动、交互、对比度、链接、资源</div>
+          <div class="sp-table-wrap"><table class="sp-table">
+            <thead><tr><th>检查项</th><th>通过标准</th><th>失败处理</th></tr></thead>
+            <tbody>
+              <tr><td>页面错误</td><td>console error / pageerror 为 0</td><td>修复后重跑，不得静默忽略。</td></tr>
+              <tr><td>网络资源</td><td>无 404 / 失败请求</td><td>补资源或改链接；外部不可控项记录。</td></tr>
+              <tr><td>横向溢出</td><td>1440 与 390 下 docWidth = viewport</td><td>定位最小内容宽度，修容器而不是隐藏溢出。</td></tr>
+              <tr><td>字体</td><td>四种角色均加载；回退不塌</td><td>检查 @font-face 路径与 font-display。</td></tr>
+              <tr><td>对比度</td><td>全部样本 ≥4.5 / 3</td><td>改语义 Token，不在页面局部加深颜色。</td></tr>
+              <tr><td>交互</td><td>主题、标签、菜单、Dialog、展开、视差均通过断言</td><td>测试脚本必须抛错，不允许只记录。</td></tr>
+              <tr><td>结构一致性</td><td>8 页 rail/topbar/main 几何一致</td><td>修外壳，不在单页补偿。</td></tr>
+              <tr><td>链接</td><td>站内链接全部 200</td><td>补文档或改相对路径。</td></tr>
+            </tbody>
+          </table></div>
+          <h3 class="sp-h3">迁移流程</h3>
+          <div class="sp-rule"><span class="sp-rule__id">MIG-01</span><div class="sp-rule__body"><strong>MUST</strong> 先只迁移一个真实页面，保持业务逻辑、数据与测试不变；通过视觉回归后再制定其余页面计划。</div></div>
+          <div class="sp-rule"><span class="sp-rule__id">MIG-02</span><div class="sp-rule__body"><strong>MUST</strong> 迁移前后各留一张真实截图与一条交互记录；差异写入 <em>docs/MIGRATION.md</em>。</div></div>
+          <div class="sp-rule"><span class="sp-rule__id">MIG-03</span><div class="sp-rule__body"><strong>MUST</strong> 不因统一视觉改动业务逻辑、数据结构、权限、测试断言或 Git 历史；不强制推送。</div></div>
+          <div class="sp-rule"><span class="sp-rule__id">MIG-04</span><div class="sp-rule__body"><strong>MUST</strong> 项目特有媒体、二次元表达与领域组件可以保留，但基础 UI 必须回到固定层。</div></div>
+          <div class="sp-callout"><p><strong>验收问题只有一个：</strong> 换一个能力更弱的 Agent，只读本文件与组件页，能否在一小时内做出同一家族的页面？不能，就说明规范还不够可执行。</p></div>
+        </section>
+
+        <footer class="sp-footer">
+          <span>DNDL 3.0 · Specification · 2026.12</span>
+          <span>16 sections · 106 rules · candidate freeze</span>
+          <a href="./pages/components.html">组件基准 →</a>
+        </footer>
+        </div>
+      </div>
+    </div>
+    </main>
+  </div>
+  <script src="./js/dndl.js"></script>
+</body>
+</html>

@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="paper">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>数据与科研 · DNDL 3.0</title>
+  <meta name="description" content="DNDL 3.0 参考页面：实验记录，KPI、图表、运行表与复现说明。">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="../dndl.css">
+  <link rel="stylesheet" href="../pages.css">
+</head>
+<body class="d3-app">
+  <a class="d3-skip-link" href="#main">跳到主内容</a>
+  <aside class="d3-rail" aria-label="品牌脊">
+    <span class="d3-rail__mark" aria-hidden="true">D</span>
+    <span class="d3-rail__label">DreamNight Design Language · 3.0</span>
+    <nav class="d3-rail__index" aria-label="页面索引">
+        <a href="../pages/project.html"><span>01</span></a>
+        <a href="../pages/browse.html"><span>02</span></a>
+        <a href="../pages/desktop.html"><span>03</span></a>
+        <a href="../pages/settings.html"><span>04</span></a>
+        <a href="../pages/lab.html" aria-current="page"><span>05</span></a>
+        <a href="../pages/doujin.html"><span>06</span></a>
+        <a href="../pages/components.html"><span>07</span></a>
+    </nav>
+    <span class="d3-rail__status" aria-hidden="true"></span>
+  </aside>
+  <div class="d3-frame">
+    <header class="d3-topbar">
+      <a class="d3-topbar__brand" href="../index.html">DNDL <span>3.0 / PRECISION PAPER</span></a>
+      <nav class="d3-topbar__nav" aria-label="主导航">
+          <a class="d3-topbar__link" href="../pages/project.html">01 档案</a>
+          <a class="d3-topbar__link" href="../pages/browse.html">02 浏览</a>
+          <a class="d3-topbar__link" href="../pages/desktop.html">03 工具</a>
+          <a class="d3-topbar__link" href="../pages/settings.html">04 设置</a>
+          <a class="d3-topbar__link" href="../pages/lab.html" aria-current="page">05 实验</a>
+          <a class="d3-topbar__link" href="../pages/doujin.html">06 企划</a>
+          <a class="d3-topbar__link" href="../pages/components.html">07 组件</a>
+      </nav>
+      <span class="d3-topbar__spacer"></span>
+      <span class="d3-topbar__meta">SAMPLE · 2026.12</span>
+      <button class="d3-btn d3-btn--ghost d3-btn--sm d3-btn--icon" type="button" data-theme-toggle data-theme-label="主题" aria-label="切换主题" data-tooltip="纸面 / 终端">◐</button>
+    </header>
+    <main id="main" class="">
+    <div class="d3-page">
+      <header class="d3-page-head">
+        <div class="d3-between">
+          <div>
+            <p class="d3-kicker">05 / 数据与科研 <span class="d3-status d3-status--live">运行中</span></p>
+            <h1 class="d3-h1 d3-mt-2">实验记录 <span class="d3-mono d3-ink-3" style="font-size:.32em;letter-spacing:.06em">RUN-0248</span></h1>
+            <p class="d3-lede d3-mt-3">高密度信息的稳定表达：窄体数字、等宽标签、克制的图表颜色。示例数据，不连接真实实验。</p>
+          </div>
+          <div class="d3-cluster">
+            <button class="d3-btn d3-btn--sm" type="button"><svg class="d3-icon"><use href="../assets/icons.svg#i-share"></use></svg> 分享</button>
+            <button class="d3-btn d3-btn--primary" type="button" data-dialog-open="dlg-run"><svg class="d3-icon"><use href="../assets/icons.svg#i-play"></use></svg> 新建运行</button>
+          </div>
+        </div>
+      </header>
+
+      <div class="lab-kpis">
+        <div class="d3-kpi"><span class="d3-kpi__label">吞吐 / THROUGHPUT</span><span class="d3-kpi__value">1,284<small>/s</small></span><span class="d3-kpi__delta d3-kpi__delta--up">+12.4% vs. 上周</span></div>
+        <div class="d3-kpi"><span class="d3-kpi__label">P95 延迟</span><span class="d3-kpi__value">38<small>ms</small></span><span class="d3-kpi__delta d3-kpi__delta--up">−6 ms</span></div>
+        <div class="d3-kpi"><span class="d3-kpi__label">错误率</span><span class="d3-kpi__value">0.42<small>%</small></span><span class="d3-kpi__delta d3-kpi__delta--up">−0.11 pp</span></div>
+        <div class="d3-kpi d3-kpi--signal"><span class="d3-kpi__label">当前基线</span><span class="d3-kpi__value">B-07</span><span class="d3-kpi__delta">锁定于 2026.12.05</span></div>
+      </div>
+
+      <div class="lab-grid">
+        <section class="d3-panel lab-chart" aria-labelledby="chart-title">
+          <div class="d3-panel__head">
+            <h2 class="d3-panel__title" id="chart-title">吞吐与延迟 / 12 周</h2>
+            <span class="d3-panel__meta">UNIT · req/s · ms</span>
+          </div>
+          <div class="lab-chart__body">
+            <svg viewBox="0 0 760 300" role="img" aria-labelledby="chart-desc">
+              <title id="chart-desc">12 周吞吐与 P95 延迟趋势，示例数据</title>
+              <g stroke="currentColor" stroke-opacity=".14" stroke-width="1">
+                <line x1="44" y1="24" x2="740" y2="24"></line>
+                <line x1="44" y1="88" x2="740" y2="88"></line>
+                <line x1="44" y1="152" x2="740" y2="152"></line>
+                <line x1="44" y1="216" x2="740" y2="216"></line>
+                <line x1="44" y1="280" x2="740" y2="280"></line>
+              </g>
+              <g font-family="IBM Plex Mono, monospace" font-size="9" fill="currentColor" fill-opacity=".55" letter-spacing=".08em">
+                <text x="4" y="28">1.6k</text><text x="4" y="92">1.2k</text><text x="4" y="156">800</text><text x="4" y="220">400</text><text x="4" y="284">0</text>
+                <text x="44" y="296">W01</text><text x="330" y="296">W06</text><text x="700" y="296">W12</text>
+              </g>
+              <polyline fill="none" stroke="currentColor" stroke-width="1.4" stroke-opacity=".55"
+                points="44,232 107,220 170,224 233,198 296,186 359,190 422,164 485,150 548,142 611,128 674,118 737,104"></polyline>
+              <polyline fill="none" stroke="#0e7c80" stroke-width="2"
+                points="44,196 107,184 170,190 233,160 296,150 359,158 422,132 485,120 548,112 611,100 674,92 737,78"></polyline>
+              <g fill="#0e7c80">
+                <circle cx="737" cy="78" r="3.5"></circle>
+              </g>
+              <g fill="none" stroke="currentColor" stroke-opacity=".5">
+                <rect x="655" y="52" width="86" height="38"></rect>
+              </g>
+              <g font-family="IBM Plex Mono, monospace" font-size="9" fill="currentColor" letter-spacing=".06em">
+                <text x="663" y="67">W12</text>
+                <text x="663" y="81">1,284 / 38ms</text>
+              </g>
+            </svg>
+          </div>
+          <div class="lab-chart__legend">
+            <span><i></i>THROUGHPUT</span>
+            <span><i class="is-signal"></i>BASELINE B-07</span>
+            <span class="d3-grow"></span>
+            <span>示例数据 / SAMPLE</span>
+          </div>
+        </section>
+
+        <section class="d3-panel" aria-labelledby="runs-title">
+          <div class="d3-panel__head"><h2 class="d3-panel__title" id="runs-title">最近运行</h2><a class="d3-panel__meta" href="#">全部</a></div>
+          <div class="lab-runs">
+            <div class="lab-run"><span class="lab-run__id">248</span><span class="lab-run__name">baseline-b07</span><span class="lab-run__val">1,284</span></div>
+            <div class="lab-run"><span class="lab-run__id">247</span><span class="lab-run__name">cache-warm</span><span class="lab-run__val">1,196</span></div>
+            <div class="lab-run"><span class="lab-run__id">246</span><span class="lab-run__name">no-gc</span><span class="lab-run__val">1,042</span></div>
+            <div class="lab-run"><span class="lab-run__id">245</span><span class="lab-run__name">batch-64</span><span class="lab-run__val">998</span></div>
+            <div class="lab-run"><span class="lab-run__id">244</span><span class="lab-run__name">baseline-b06</span><span class="lab-run__val">972</span></div>
+            <div class="lab-run"><span class="lab-run__id">243</span><span class="lab-run__name">cold-start</span><span class="lab-run__val">604</span></div>
+          </div>
+          <div class="d3-panel__foot"><span class="d3-caption">6 / 248 次运行</span></div>
+        </section>
+      </div>
+
+      <section class="d3-panel lab-table" aria-labelledby="exp-title">
+        <div class="d3-panel__head">
+          <h2 class="d3-panel__title" id="exp-title">实验矩阵</h2>
+          <div class="d3-cluster"><span class="d3-badge">n = 5</span><button class="d3-btn d3-btn--ghost d3-btn--sm" type="button"><svg class="d3-icon"><use href="../assets/icons.svg#i-download"></use></svg> CSV</button></div>
+        </div>
+        <div class="d3-panel__body d3-panel--flush">
+          <table class="d3-table">
+            <caption class="d3-sr-only">实验矩阵示例</caption>
+            <thead><tr><th scope="col">ID</th><th scope="col">变量</th><th scope="col" class="d3-td-num">吞吐</th><th scope="col" class="d3-td-num">P95</th><th scope="col">置信度</th><th scope="col">状态</th></tr></thead>
+            <tbody>
+              <tr><td class="d3-td-mono">E-0248</td><td>baseline b07</td><td class="d3-td-num">1,284</td><td class="d3-td-num">38</td><td><div class="d3-progress d3-progress--thin" style="--d3-progress-value:96%"><span class="d3-progress__bar"></span></div></td><td><span class="d3-status d3-status--live">采样中</span></td></tr>
+              <tr><td class="d3-td-mono">E-0247</td><td>cache warm</td><td class="d3-td-num">1,196</td><td class="d3-td-num">41</td><td><div class="d3-progress d3-progress--thin" style="--d3-progress-value:88%"><span class="d3-progress__bar"></span></div></td><td><span class="d3-status d3-status--success">显著</span></td></tr>
+              <tr><td class="d3-td-mono">E-0246</td><td>no gc</td><td class="d3-td-num">1,042</td><td class="d3-td-num">52</td><td><div class="d3-progress d3-progress--thin" style="--d3-progress-value:64%"><span class="d3-progress__bar"></span></div></td><td><span class="d3-status">不显著</span></td></tr>
+              <tr><td class="d3-td-mono">E-0245</td><td>batch 64</td><td class="d3-td-num">998</td><td class="d3-td-num">47</td><td><div class="d3-progress d3-progress--thin" style="--d3-progress-value:42%"><span class="d3-progress__bar"></span></div></td><td><span class="d3-status d3-status--warning">回退</span></td></tr>
+            </tbody>
+          </table>
+          <div class="d3-panel__foot d3-between"><span class="d3-caption">静态示例，不代表真实实验结论</span><span class="d3-caption">最后更新 14:32</span></div>
+        </div>
+      </section>
+
+      <div class="d3-grid d3-mt-6">
+        <div class="d3-col-7">
+          <h2 class="d3-h3">复现命令</h2>
+          <pre class="d3-code d3-mt-3"><code>dndl-lab run --baseline b07 --n 5 \
+  --metric throughput,p95 --seed 42</code></pre>
+        </div>
+        <div class="d3-col-5">
+          <div class="d3-aside-note">
+            <p class="d3-kicker">Method</p>
+            <p class="d3-small d3-mt-2">每项运行 5 次，报告均值与 P95。只有置信度 ≥ 88% 才标记为“显著”。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <dialog class="d3-dialog" id="dlg-run" aria-labelledby="dlg-run-title">
+      <div class="d3-dialog__head">
+        <div><p class="d3-kicker d3-dialog__eyebrow">New Run</p><h2 class="d3-dialog__title" id="dlg-run-title">新建运行</h2></div>
+        <button class="d3-dialog__close" type="button" data-dialog-close aria-label="关闭"><svg class="d3-icon"><use href="../assets/icons.svg#i-close"></use></svg></button>
+      </div>
+      <div class="d3-dialog__body">
+        <div class="d3-form__fields">
+          <label class="d3-field"><span class="d3-label">运行名称</span><input class="d3-input" placeholder="cache-warm-02"></label>
+          <div class="d3-form__row">
+            <label class="d3-field"><span class="d3-label">基线</span><span class="d3-select"><select><option>B-07</option><option>B-06</option></select></span></label>
+            <label class="d3-field"><span class="d3-label">重复</span><span class="d3-select"><select><option>5</option><option>10</option></select></span></label>
+          </div>
+          <label class="d3-switch"><input type="checkbox" checked><span>记录完整追踪</span></label>
+        </div>
+      </div>
+      <div class="d3-dialog__foot"><button class="d3-btn" type="button" data-dialog-close>取消</button><button class="d3-btn d3-btn--primary" type="button" data-dialog-close>开始</button></div>
+    </dialog>
+    </main>
+  </div>
+  <script src="../js/dndl.js"></script>
+</body>
+</html>

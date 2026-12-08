@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="paper">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>组件 · DNDL 3.0</title>
+  <meta name="description" content="DNDL 3.0 组件基准：21 个核心组件的默认外观、变体、尺寸、状态与交互。">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="../dndl.css">
+  <link rel="stylesheet" href="../pages.css">
+</head>
+<body class="d3-app">
+  <a class="d3-skip-link" href="#main">跳到主内容</a>
+  <aside class="d3-rail" aria-label="品牌脊">
+    <span class="d3-rail__mark" aria-hidden="true">D</span>
+    <span class="d3-rail__label">DreamNight Design Language · 3.0</span>
+    <nav class="d3-rail__index" aria-label="页面索引">
+        <a href="../pages/project.html"><span>01</span></a>
+        <a href="../pages/browse.html"><span>02</span></a>
+        <a href="../pages/desktop.html"><span>03</span></a>
+        <a href="../pages/settings.html"><span>04</span></a>
+        <a href="../pages/lab.html"><span>05</span></a>
+        <a href="../pages/doujin.html"><span>06</span></a>
+        <a href="../pages/components.html" aria-current="page"><span>07</span></a>
+    </nav>
+    <span class="d3-rail__status" aria-hidden="true"></span>
+  </aside>
+  <div class="d3-frame">
+    <header class="d3-topbar">
+      <a class="d3-topbar__brand" href="../index.html">DNDL <span>3.0 / PRECISION PAPER</span></a>
+      <nav class="d3-topbar__nav" aria-label="主导航">
+          <a class="d3-topbar__link" href="../pages/project.html">01 档案</a>
+          <a class="d3-topbar__link" href="../pages/browse.html">02 浏览</a>
+          <a class="d3-topbar__link" href="../pages/desktop.html">03 工具</a>
+          <a class="d3-topbar__link" href="../pages/settings.html">04 设置</a>
+          <a class="d3-topbar__link" href="../pages/lab.html">05 实验</a>
+          <a class="d3-topbar__link" href="../pages/doujin.html">06 企划</a>
+          <a class="d3-topbar__link" href="../pages/components.html" aria-current="page">07 组件</a>
+      </nav>
+      <span class="d3-topbar__spacer"></span>
+      <span class="d3-topbar__meta">SAMPLE · 2026.12</span>
+      <button class="d3-btn d3-btn--ghost d3-btn--sm d3-btn--icon" type="button" data-theme-toggle data-theme-label="主题" aria-label="切换主题" data-tooltip="纸面 / 终端">◐</button>
+    </header>
+    <main id="main">
+    <div class="d3-page">
+      <header class="d3-page-head">
+        <p class="d3-kicker">07 / 参考页面 · 组件 <span class="d3-badge d3-badge--signal">固定层</span></p>
+        <h1 class="d3-page-title">Components</h1>
+        <p class="d3-lede">这一页是 Agent 的第一手视觉基准。默认实现已经达到交付品质；改动之前，先证明默认实现不够用。</p>
+        <dl class="d3-page-meta">
+          <div><dt>组件</dt><dd>21</dd></div>
+          <div><dt>版本</dt><dd>3.0.0-rc.1</dd></div>
+          <div><dt>主题</dt><dd>Paper / Terminal</dd></div>
+          <div><dt>依赖</dt><dd>无</dd></div>
+          <div><dt>更新</dt><dd>2026.12</dd></div>
+        </dl>
+        <nav class="cg-nav" aria-label="组件索引">
+          <a href="#buttons">按钮</a><a href="#fields">输入</a><a href="#selection">选择</a><a href="#range">滑块 / 进度</a><a href="#tabs">标签页</a><a href="#nav">导航</a><a href="#menu">菜单</a><a href="#list">列表</a><a href="#table">表格</a><a href="#panel">面板 / 卡片</a><a href="#dialog">对话框</a><a href="#tooltip">提示</a><a href="#toolbar">工具栏</a><a href="#status">状态</a><a href="#media">媒体</a><a href="#form">表单</a><a href="#data">数据</a><a href="#type">字体</a><a href="#color">颜色</a><a href="#spatial">空间</a><a href="#a11y">验收</a>
+        </nav>
+      </header>
+
+      <section class="cg-section" id="buttons">
+        <div class="d3-section-head"><h2 class="d3-section-title"><span class="d3-section-index">01</span> Button</h2><span class="d3-section-action">5 variants · 4 sizes</span></div>
+        <div class="cg-grid">
+          <div class="cg-demo">
+            <p class="cg-demo__label"><span>Variants</span><code>.d3-btn--*</code></p>
+            <div class="cg-demo__row">
+              <button class="d3-btn d3-btn--primary" type="button">主要操作</button>
+              <button class="d3-btn d3-btn--signal" type="button">信号操作</button>
+              <button class="d3-btn d3-btn--outline" type="button">描边</button>
+              <button class="d3-btn d3-btn--ghost" type="button">幽灵</button>
+              <button class="d3-btn d3-btn--danger" type="button">危险</button>
+              <button class="d3-btn" type="button" disabled>禁用</button>
+            </div>
+          </div>
+          <div class="cg-demo">
+            <p class="cg-demo__label"><span>Sizes &amp; shapes</span><code>--xs · --sm · --lg · --cut</code></p>
+            <div class="cg-demo__row">
+              <button class="d3-btn d3-btn--xs" type="button">XS</button>
+              <button class="d3-btn d3-btn--sm" type="button">Small</button>
+              <button class="d3-btn" type="button">Medium</button>
+              <button class="d3-btn d3-btn--lg d3-btn--primary" type="button">Large</button>
+              <button class="d3-btn d3-btn--icon" type="button" aria-label="更多"><svg class="d3-icon"><use href="../assets/icons.svg#i-more"></use></svg></button>
+              <button class="d3-btn d3-btn--cut d3-btn--outline" type="button">切角</button>
+            </div>
+          </div>
+        </div>
+        <div class="cg-grid cg-grid--3">
+          <div class="cg-demo"><p class="cg-demo__label"><span>Group</span><code>.d3-btn-group</code></p>
+            <div class="d3-btn-group" role="group" aria-label="视图">
+              <button class="d3-btn d3-btn--sm" type="button" aria-pressed="true">网格</button>
+              <button class="d3-btn d3-btn--sm" type="button" aria-pressed="false">列表</button>
+            </div>
+          </div>
+          <div class="cg-demo"><p class="cg-demo__label"><span>Block</span><code>--block</code></p>
+            <button class="d3-btn d3-btn--primary d3-btn--block" type="button">全宽操作</button>
+          </div>
+          <div class="cg-demo"><p class="cg-demo__label"><span>With icon</span><code>[data-tooltip]</code></p>
+            <div class="cg-demo__row">
+              <button class="d3-btn d3-btn--outline" type="button"><svg class="d3-icon"><use href="../assets/icons.svg#i-download"></use></svg> 导出</button>
+              <button class="d3-btn d3-btn--ghost d3-btn--icon" type="button" aria-label="分享" data-tooltip="分享链接"><svg class="d3-icon"><use href="../assets/icons.svg#i-share"></use></svg></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="cg-section" id="fields">
+        <div class="d3-section-head"><h2 class="d3-section-title"><span class="d3-section-index">02</span> Input / Select</h2><span class="d3-section-action">44px target · 1px border</span></div>
+        <div class="cg-grid">
+          <div class="cg-demo">
+            <p class="cg-demo__label"><span>Text field</span><code>.d3-field</code></p>
+            <div class="cg-demo__stack">
+              <label class="d3-field"><span class="d3-label">项目名称</span><input class="d3-input" placeholder="例如：夜航"><span class="d3-field__hint">显示在档案与导航中。</span></label>
+              <label class="d3-field"><span class="d3-label">标识 <span class="d3-label__optional">可选</span></span><input class="d3-input d3-input--mono" value="night-passage-03"></label>
+              <label class="d3-field is-invalid"><span class="d3-label">邮箱</span><input class="d3-input" value="not-an-email" aria-invalid="true"><span class="d3-field__error">请输入有效地址。</span></label>
+            </div>
+          </div>
+          <div class="cg-demo">
+            <p class="cg-demo__label"><span>Select / Textarea / Search</span><code>.d3-select · .d3-input-group</code></p>
+            <div class="cg-demo__stack">
+              <label class="d3-field"><span class="d3-label">主题</span><span class="d3-select"><select><option>纸面 Paper</option><option>终端 Terminal</option></select></span></label>
+              <label class="d3-field"><span class="d3-label">说明</span><textarea class="d3-textarea" rows="3">一句话描述这个项目。</textarea></label>
+              <div class="d3-field"><span class="d3-label">搜索</span><div class="d3-input-group"><input class="d3-input" type="search" placeholder="搜索组件、页面、Token"><button class="d3-btn d3-btn--outline" type="button" aria-label="搜索"><svg class="d3-icon"><use href="../assets/icons.svg#i-search"></use></svg></button></div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="cg-section" id="selection">
+        <div class="d3-section-head"><h2 class="d3-section-title"><span class="d3-section-index">03</span> Checkbox / Radio / Switch</h2><span class="d3-section-action">纹理由 CSS 绘制</span></div>
+        <div class="cg-grid cg-grid--3">
+          <div class="cg-demo"><p class="cg-demo__label"><span>Checkbox</span><code>.d3-check</code></p>
+            <div class="cg-demo__stack">
+              <label class="d3-check"><input type="checkbox" checked><span><strong>包含归档</strong><small>搜索时包含已归档项目</small></span></label>
+              <label class="d3-check"><input type="checkbox"><span>仅显示已发布</span></label>
+              <label class="d3-check"><input type="checkbox" disabled><span>禁用状态</span></label>
+            </div>
+          </div>
+          <div class="cg-demo"><p class="cg-demo__label"><span>Radio</span><code>type="radio"</code></p>
+            <fieldset style="border:0;padding:0;margin:0"><legend class="d3-sr-only">密度</legend>
+              <div class="cg-demo__stack">
+                <label class="d3-check"><input type="radio" name="density" checked><span>舒适 Comfortable</span></label>
+                <label class="d3-check"><input type="radio" name="density"><span>紧凑 Compact</span></label>
+              </div>
+            </fieldset>
+          </div>
+          <div class="cg-demo"><p class="cg-demo__label"><span>Switch</span><code>.d3-switch</code></p>
+            <div class="cg-demo__stack">
+              <label class="d3-switch"><input type="checkbox" checked><span class="d3-switch__text">减少动效<small>REDUCED MOTION</small></span></label>
+              <label class="d3-switch"><input type="checkbox"><span class="d3-switch__text">显示网格<small>12 COLUMN</small></span></label>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="cg-section" id="range">
+        <div class="d3-section-head"><h2 class="d3-section-title"><span class="d3-section-index">04</span> Slider / Progress</h2><span class="d3-section-action">数值始终可见</span></div>
+        <div class="cg-grid">
+          <div class="cg-demo"><p class="cg-demo__label"><span>Range</span><code>[data-range]</code></p>
+            <label class="d3-range"><span class="d3-range__head"><span class="d3-label">页面宽度</span><output class="d3-range__value" for="cg-range" id="cg-range-out">1080 px</output></span><input type="range" id="cg-range" min="720" max="1440" step="40" value="1080" data-range="cg-range-out" data-range-unit=" px"></label>
+            <p class="d3-caption d3-mt-3">滑块本身不承担精确输入；精确值放在输出与输入框里。</p>
+          </div>
+          <div class="cg-demo"><p class="cg-demo__label"><span>Progress</span><code>--d3-progress-value</code></p>
+            <div class="cg-demo__stack">
+              <div><div class="d3-between d3-caption"><span>构建</span><span>72%</span></div><div class="d3-progress d3-mt-2" style="--d3-progress-value:72%"><span class="d3-progress__bar"></span></div></div>
+              <div><div class="d3-between d3-caption"><span>信号</span><span>38%</span></div><div class="d3-progress d3-progress--signal d3-mt-2" style="--d3-progress-value:38%"><span class="d3-progress__bar"></span></div></div>
+              <div><div class="d3-between d3-caption"><span>分段</span><span>4 / 6</span></div><div class="d3-progress d3-progress--segmented d3-mt-2" style="--d3-progress-value:66%"><span class="d3-progress__bar"></span></div></div>
+              <div class="d3-meter d3-mt-2" style="--d3-meter-value:62%"><span class="d3-meter__track"><span class="d3-meter__fill"></span></span><span class="d3-meter__value">62%</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="cg-section" id="tabs">
+        <div class="d3-section-head"><h2 class="d3-section-title"><span class="d3-section-index">05</span> Tabs</h2><span class="d3-section-action">方向键可切换</span></div>
+        <div class="cg-demo">
+          <div class="d3-tabs" data-tabs>
+            <button class="d3-tab" type="button" role="tab" id="tab-1" aria-controls="panel-1" aria-selected="true">概览 <span class="d3-tab__count">12</span></button>
+            <button class="d3-tab" type="button" role="tab" id="tab-2" aria-controls="panel-2" aria-selected="false">活动 <span class="d3-tab__count">3</span></button>
+            <button class="d3-tab" type="button" role="tab" id="tab-3" aria-controls="panel-3" aria-selected="false">设置</button>
+          </div>
+          <div class="d3-tabpanel" role="tabpanel" id="panel-1" aria-labelledby="tab-1">
+            <div class="d3-grid"><div class="d3-col-7"><p class="d3-body">标签页只切换同一对象的不同视图。不要用它承载导航；导航属于页面结构，不属于局部状态。</p></div><div class="d3-col-5"><dl class="d3-spec-list"><div><dt>键盘</dt><dd>← → Home End</dd></div><div><dt>焦点</dt><dd>停留在当前 tab</dd></div></dl></div></div>
+          </div>
+          <div class="d3-tabpanel" role="tabpanel" id="panel-2" aria-labelledby="tab-2" hidden>
+            <ul class="d3-list"><li class="d3-list__item"><span class="d3-list__index">01</span><span class="d3-list__main"><span class="d3-list__title">发布 3.0.0 候选</span><span class="d3-list__meta">2026.12.08</span></span><span class="d3-list__end">完成</span></li><li class="d3-list__item"><span class="d3-list__index">02</span><span class="d3-list__main"><span class="d3-list__title">截图与交互回归</span><span class="d3-list__meta">2026.12.08</span></span><span class="d3-list__end">进行中</span></li></ul>
+          </div>
+          <div class="d3-tabpanel" role="tabpanel" id="panel-3" aria-labelledby="tab-3" hidden>
+            <p class="d3-body">设置面板保持单列，宽度不超过 720px。不要用它做仪表盘。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="cg-section" id="nav">
+        <div class="d3-section-head"><h2 class="d3-section-title"><span class="d3-section-index">06</span> Navigation</h2><span class="d3-section-action">当前项由 aria-current 标记</span></div>
+        <div class="cg-grid">
+          <div class="cg-demo"><p class="cg-demo__label"><span>Side nav</span><code>.d3-nav</code></p>
+            <nav class="d3-nav" aria-label="设置分区">
+              <a class="d3-nav__item" href="#nav" aria-current="page"><span>通用</span><span class="d3-nav__index">01</span></a>
+              <a class="d3-nav__item" href="#nav"><span>外观</span><span class="d3-nav__index">02</span></a>
+              <a class="d3-nav__item" href="#nav"><span>编辑器</span><span class="d3-nav__index">03</span></a>
+              <a class="d3-nav__item" href="#nav"><span>账号</span><span class="d3-nav__index">04</span></a>
+            </nav>
+          </div>
+          <div class="cg-demo"><p class="cg-demo__label"><span>Breadcrumb / Pagination</span><code>.d3-breadcrumb · .d3-pagination</code></p>
+            <nav class="d3-breadcrumb" aria-label="面包屑"><a href="#nav">档案</a><span class="d3-breadcrumb__sep">/</span><a href="#nav">2026</a><span class="d3-breadcrumb__sep">/</span><span aria-current="page">夜航</span></nav>
+            <nav class="d3-pagination d3-mt-4" aria-label="分页"><a class="d3-pagination__item" href="#nav" aria-label="上一页">←</a><a class="d3-pagination__item" href="#nav" aria-current="page">1</a><a class="d3-pagination__item" href="#nav">2</a><a class="d3-pagination__item" href="#nav">3</a><a class="d3-pagination__item" href="#nav" aria-label="下一页">→</a></nav>
+          </div>
+        </div>
+      </section>
+
+      <section class="cg-section" id="menu">
+        <div class="d3-section-head"><h2 class="d3-section-title"><span class="d3-section-index">07</span> Menu</h2><span class="d3-section-action">Escape 关闭 · 焦点返回</span></div>
+        <div class="cg-grid">
+          <div class="cg-demo"><p class="cg-demo__label"><span>Dropdown</span><code>[data-menu-trigger]</code></p>
+            <div class="cg-demo__row">
+              <div class="d3-menu-wrap">
+                <button class="d3-btn d3-btn--outline" type="button" data-menu-trigger="menu-demo" aria-haspopup="true" aria-expanded="false">项目操作 <svg class="d3-icon"><use href="../assets/icons.svg#i-chevron-down"></use></svg></button>
+                <div class="d3-menu" id="menu-demo" hidden>
+                  <p class="d3-menu__label">项目</p>
+                  <button class="d3-menu__item" type="button">打开</button>
+                  <button class="d3-menu__item" type="button">复制链接 <kbd>⌘C</kbd></button>
+                  <button class="d3-menu__item" type="button">导出</button>
+                  <div class="d3-menu__sep"></div>
+                  <button class="d3-menu__item d3-menu__item--danger" type="button">归档</button>
+                </div>
+              </div>
+              <span class="d3-caption">点击外部关闭</span>
+            </div>
+          </div>
+          <div class="cg-demo"><p class="cg-demo__label"><span>Inline actions</span><code>.d3-btn-group</code></p>
+            <div class="d3-toolbar"><span class="d3-toolbar__label">Selection</span><button class="d3-btn d3-btn--sm" type="button">编辑</button><button class="d3-btn d3-btn--sm" type="button">复制</button><span class="d3-toolbar__sep"></span><button class="d3-btn d3-btn--sm" type="button">删除</button></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="cg-section" id="list">
+        <div class="d3-section-head"><h2 class="d3-section-title"><span class="d3-section-index">08</span> List</h2><span class="d3-section-action">标题 / 元信息 / 尾部三段</span></div>
+        <div class="cg-demo">
+          <ul class="d3-list">
+            <li class="d3-list__item"><span class="d3-list__index">01</span><span class="d3-list__main"><span class="d3-list__title">Precision Paper</span><span class="d3-list__meta">DESIGN LANGUAGE / 2026</span></span><span class="d3-list__end">已发布</span></li>
+            <li class="d3-list__item" aria-selected="true"><span class="d3-list__index">02</span><span class="d3-list__main"><span class="d3-list__title">夜航 Night Passage</span><span class="d3-list__meta">DOUJIN / VOL. 03</span></span><span class="d3-list__end">草稿</span></li>
+            <li class="d3-list__item"><span class="d3-list__index">03</span><span class="d3-list__main"><span class="d3-list__title">Archive 2.0</span><span class="d3-list__meta">ARCHIVE / FROZEN</span></span><span class="d3-list__end">只读</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="cg-section" id="table">
+        <div class="d3-section-head"><h2 class="d3-section-title"><span class="d3-section-index">09</span> Table</h2><span class="d3-section-action">数字窄体 · 文本无衬线</span></div>
+        <div class="d3-table-wrap">
+          <table class="d3-table">
+            <caption class="d3-table__caption">组件状态与验收基线</caption>
+            <thead><tr><th scope="col">组件</th><th scope="col">变体</th><th scope="col">默认尺寸</th><th scope="col" class="d3-td-num">状态</th><th scope="col">备注</th></tr></thead>
+            <tbody>
+              <tr><td class="d3-td-strong">Button</td><td>5</td><td class="d3-td-mono">40px</td><td class="d3-td-num">4</td><td>含禁用、焦点、按压</td></tr>
+              <tr aria-selected="true"><td class="d3-td-strong">Input</td><td>3</td><td class="d3-td-mono">40px</td><td class="d3-td-num">5</td><td>含只读与错误</td></tr>
+              <tr><td class="d3-td-strong">Table</td><td>2</td><td class="d3-td-mono">36px</td><td class="d3-td-num">3</td><td>含紧凑与选中行</td></tr>
+              <tr><td class="d3-td-strong">Dialog</td><td>2</td><td class="d3-td-mono">—</td><td class="d3-td-num">2</td><td>原生 dialog</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="cg-section" id="panel">
+        <div class="d3-section-head"><h2 class="d3-section-title"><span class="d3-section-index">10</span> Panel / Card</h2><span class="d3-section-action">结构先于装饰</span></div>
+        <div class="cg-grid cg-grid--3">
+          <div class="d3-panel">
+            <div class="d3-panel__head"><span class="d3-panel__title">默认面板</span><span class="d3-panel__meta">PANEL</span></div>
+            <div class="d3-panel__body"><p class="d3-small">面板负责分组与边界，不负责制造层级。阴影只在浮层与提升状态出现。</p></div>
+            <div class="d3-panel__foot"><span class="d3-caption">固定层</span><button class="d3-btn d3-btn--xs" type="button">操作</button></div>
+          </div>
+          <div class="d3-panel d3-panel--signal">
+            <div class="d3-panel__head"><span class="d3-panel__title">信号面板</span><span class="d3-panel__meta">SIGNAL</span></div>
+            <div class="d3-panel__body"><p class="d3-small">顶部 3px 信号线用于当前任务、实时状态或需要立即注意的区域。一屏最多一个。</p></div>
+          </div>
+          <div class="d3-panel d3-panel--ink">
+            <div class="d3-panel__head"><span class="d3-panel__title">墨色面板</span><span class="d3-panel__meta">INK</span></div>
+            <div class="d3-panel__body"><p class="d3-small">用于强调陈述、结论文本或深色区块。不要整页使用。</p></div>
+          </div>
+        </div>
+        <div class="cg-grid d3-mt-4">
+          <a class="d3-card d3-card--interactive" href="#panel">
+            <div class="d3-card__media"><img src="../assets/media/plate-01.svg" alt="FIELD NOTES 编辑式构图"></div>
+            <div class="d3-card__body"><div class="d3-card__top"><span class="d3-kicker">Card / 01</span><span class="d3-badge">NOTE</span></div><h3 class="d3-card__title">FIELD NOTES</h3><p class="d3-card__excerpt">卡片用于可独立理解的内容单元。标题、摘要与元信息必须真实存在。</p><div class="d3-card__foot"><span>2026.12</span><span>4:3</span></div></div>
+          </a>
+          <div class="d3-card d3-card--index">
+            <div class="d3-card__body"><div class="d3-card__top"><span class="d3-kicker">Index card</span><span class="d3-mono">03</span></div><h3 class="d3-card__title">索引式卡片</h3><p class="d3-card__excerpt">没有媒体时，用边界与排版建立节奏，而不是补一张装饰图。</p><div class="d3-card__foot"><span>无媒体</span><span>OPEN</span></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="cg-section" id="dialog">
+        <div class="d3-section-head"><h2 class="d3-section-title"><span class="d3-section-index">11</span> Dialog</h2><span class="d3-section-action">原生 dialog · 焦点返回</span></div>
+        <div class="cg-demo"><p class="cg-demo__label"><span>Modal</span><code>&lt;dialog class="d3-dialog"&gt;</code></p>
+          <button class="d3-btn d3-btn--primary" type="button" data-dialog-open="dlg-demo">打开对话框</button>
+          <p class="d3-caption d3-mt-3">Escape、点击遮罩、关闭按钮都能退出；焦点回到触发元素。</p>
+        </div>
+      </section>
+
+      <section class="cg-section" id="tooltip">
+        <div class="d3-section-head"><h2 class="d3-section-title"><span class="d3-section-index">12</span> Tooltip</h2><span class="d3-section-action">仅补充，不承载必要信息</span></div>
+        <div class="cg-demo"><div class="cg-demo__row">
+          <button class="d3-btn d3-btn--outline" type="button" data-tooltip="复制到剪贴板">悬停查看</button>
+          <button class="d3-btn d3-btn--outline" type="button" data-tooltip="下方提示" data-tooltip-pos="bottom">下方提示</button>
+          <button class="d3-btn d3-btn--ghost d3-btn--icon" type="button" aria-label="设置" data-tooltip="设置"><svg class="d3-icon"><use href="../assets/icons.svg#i-settings"></use></svg></button>
+        </div></div>
+      </section>
+
+      <section class="cg-section" id="toolbar">
+        <div class="d3-section-head"><h2 class="d3-section-title"><span class="d3-section-index">13</span> Toolbar</h2><span class="d3-section-action">单行 · 分隔 · 弹性留白</span></div>
+        <div class="cg-demo"><div class="d3-toolbar">
+          <span class="d3-toolbar__label">选择 3 项</span>
+          <button class="d3-btn d3-btn--sm" type="button"><svg class="d3-icon"><use href="../assets/icons.svg#i-download"></use></svg> 导出</button>
+          <button class="d3-btn d3-btn--sm" type="button">移动</button>
+          <span class="d3-toolbar__sep"></span>
+          <button class="d3-btn d3-btn--sm" type="button">标签</button>
+          <span class="d3-toolbar__spacer"></span>
+          <button class="d3-btn d3-btn--sm d3-btn--ghost" type="button">取消</button>
+        </div></div>
+      </section>
+
+      <section class="cg-section" id="status">
+        <div class="d3-section-head"><h2 class="d3-section-title"><span class="d3-section-index">14</span> Status / Badge</h2><span class="d3-section-action">状态不只靠颜色</span></div>
+        <div class="cg-grid">
+          <div class="cg-demo"><p class="cg-demo__label"><span>Status</span><code>.d3-status--*</code></p>
+            <div class="cg-demo__row"><span class="d3-status d3-status--live">运行中</span><span class="d3-status d3-status--success">完成</span><span class="d3-status d3-status--warning">待审</span><span class="d3-status d3-status--danger">失败</span><span class="d3-status d3-status--idle">空闲</span></div>
+          </div>
+          <div class="cg-demo"><p class="cg-demo__label"><span>Badge</span><code>.d3-badge</code></p>
+            <div class="cg-demo__row"><span class="d3-badge">默认</span><span class="d3-badge d3-badge--signal">信号</span><span class="d3-badge d3-badge--ink">墨色</span><span class="d3-badge d3-badge--danger">危险</span><span class="d3-badge d3-badge--square">3</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="cg-section" id="media">
+        <div class="d3-section-head"><h2 class="d3-section-title"><span class="d3-section-index">15</span> Media</h2><span class="d3-section-action">固定比例 · 不裁切文字</span></div>
+        <div class="cg-grid cg-grid--3">
+          <figure class="d3-media d3-media--4x3"><img src="../assets/media/plate-03.svg" alt="材质研究：橙色与墨色"><figcaption class="d3-media__caption">4:3 · 材质研究</figcaption></figure>
+          <figure class="d3-media d3-media--1x1"><img src="../assets/media/plate-05.svg" alt="实验：深色柱状数据"><figcaption class="d3-media__caption">1:1 · 实验数据</figcaption></figure>
+          <figure class="d3-media d3-media--4x5"><img src="../assets/media/plate-04.svg" alt="档案：竖排索引肖像"><figcaption class="d3-media__caption">4:5 · 档案肖像</figcaption></figure>
+        </div>
+      </section>
+
+      <section class="cg-section" id="form">
+        <div class="d3-section-head"><h2 class="d3-section-title"><span class="d3-section-index">16</span> Form</h2><span class="d3-section-action">标签在上 · 错误在字段内</span></div>
+        <form class="d3-form d3-demo" action="#" method="get" onsubmit="return false">
+          <div class="d3-form__section">
+            <div><p class="d3-form__legend">新建项目</p><p class="d3-form__desc">表单只用真实字段。不要为了展示而添加无意义的输入。</p></div>
+            <div class="d3-form__fields">
+              <div class="d3-form__row">
+                <label class="d3-field"><span class="d3-label">名称</span><input class="d3-input" placeholder="项目名称"></label>
+                <label class="d3-field"><span class="d3-label">类型</span><span class="d3-select"><select><option>设计语言</option><option>产品</option><option>企划</option></select></span></label>
+              </div>
+              <label class="d3-field"><span class="d3-label">描述 <span class="d3-label__optional">可选</span></span><textarea class="d3-textarea" rows="2" placeholder="一句话说明"></textarea></label>
+              <label class="d3-check"><input type="checkbox" checked><span>同时创建归档记录</span></label>
+            </div>
+          </div>
+          <div class="d3-form__actions"><button class="d3-btn" type="button">取消</button><button class="d3-btn d3-btn--primary" type="submit">创建</button></div>
+        </form>
+      </section>
+
+      <section class="cg-section" id="data">
+        <div class="d3-section-head"><h2 class="d3-section-title"><span class="d3-section-index">17</span> Data</h2><span class="d3-section-action">KPI · 代码 · 空状态</span></div>
+        <div class="d3-grid">
+          <div class="d3-col-3"><div class="d3-kpi"><span class="d3-kpi__label">Components</span><span class="d3-kpi__value">21</span><span class="d3-kpi__delta">固定层</span></div></div>
+          <div class="d3-col-3"><div class="d3-kpi d3-kpi--signal"><span class="d3-kpi__label">Pages</span><span class="d3-kpi__value">07</span><span class="d3-kpi__delta d3-kpi__delta--up">全部可运行</span></div></div>
+          <div class="d3-col-3"><div class="d3-kpi"><span class="d3-kpi__label">Runtime</span><span class="d3-kpi__value">0<small> KB</small></span><span class="d3-kpi__delta">无依赖</span></div></div>
+          <div class="d3-col-3"><div class="d3-kpi"><span class="d3-kpi__label">Target</span><span class="d3-kpi__value">44<small> px</small></span><span class="d3-kpi__delta">最小点击区</span></div></div>
+        </div>
+        <div class="cg-grid d3-mt-4">
+          <div class="cg-demo"><p class="cg-demo__label"><span>Code</span><code>.d3-code</code></p>
+            <pre class="d3-code"><code>&lt;button class="d3-btn <span class="k">d3-btn--primary</span>"&gt;<span class="c">主要操作</span>&lt;/button&gt;</code></pre>
+          </div>
+          <div class="cg-demo"><p class="cg-demo__label"><span>Empty</span><code>.d3-empty</code></p>
+            <div class="d3-empty"><span class="d3-empty__mark" aria-hidden="true"></span><p class="d3-body">没有匹配的组件。</p><button class="d3-btn d3-btn--sm" type="button">清除筛选</button></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="cg-section" id="type">
+        <div class="d3-section-head"><h2 class="d3-section-title"><span class="d3-section-index">18</span> Typography</h2><span class="d3-section-action">角色固定 · 字号可配置</span></div>
+        <div class="cg-demo">
+          <div class="cg-type-row"><code>display / 64</code><p class="d3-display" style="font-size:64px">Precision Paper</p></div>
+          <div class="cg-type-row"><code>display / 34</code><p class="d3-h1" style="font-size:34px">信息即界面</p></div>
+          <div class="cg-type-row"><code>h2 / 26</code><p class="d3-h2">组件不是装饰</p></div>
+          <div class="cg-type-row"><code>h3 / 20</code><p class="d3-h3">默认实现即交付品质</p></div>
+          <div class="cg-type-row"><code>body / 14</code><p class="d3-body">正文使用无衬线，行高 1.65。中文与西文混排时，保持基线节奏，不随意拉伸字距。</p></div>
+          <div class="cg-type-row"><code>kicker / 10</code><p class="d3-kicker">固定层 · Fixed Layer</p></div>
+          <div class="cg-type-row"><code>num / Oswald</code><p class="d3-num" style="font-size:40px">0123456789</p></div>
+          <div class="cg-type-row"><code>mono / Plex</code><p class="d3-mono">DNDL-3.0.0-rc.1 · TOKENS 141 · CONTRAST AA</p></div>
+        </div>
+      </section>
+
+      <section class="cg-section" id="color">
+        <div class="d3-section-head"><h2 class="d3-section-title"><span class="d3-section-index">19</span> Color</h2><span class="d3-section-action">语义优先 · 原始色仅限品牌表达</span></div>
+        <div class="cg-swatches">
+          <div class="cg-swatch"><span class="cg-swatch__chip" style="background:var(--d3-canvas)"></span><span class="d3-caption">Canvas</span><code>--d3-canvas</code></div>
+          <div class="cg-swatch"><span class="cg-swatch__chip" style="background:var(--d3-surface)"></span><span class="d3-caption">Surface</span><code>--d3-surface</code></div>
+          <div class="cg-swatch"><span class="cg-swatch__chip" style="background:var(--d3-ink)"></span><span class="d3-caption">Ink</span><code>--d3-ink</code></div>
+          <div class="cg-swatch"><span class="cg-swatch__chip" style="background:var(--d3-signal)"></span><span class="d3-caption">Signal</span><code>--d3-signal</code></div>
+          <div class="cg-swatch"><span class="cg-swatch__chip" style="background:var(--d3-brand)"></span><span class="d3-caption">Brand · Teal</span><code>--d3-brand</code></div>
+          <div class="cg-swatch"><span class="cg-swatch__chip" style="background:var(--d3-success)"></span><span class="d3-caption">Success</span><code>--d3-success</code></div>
+          <div class="cg-swatch"><span class="cg-swatch__chip" style="background:var(--d3-warning)"></span><span class="d3-caption">Warning</span><code>--d3-warning</code></div>
+          <div class="cg-swatch"><span class="cg-swatch__chip" style="background:var(--d3-danger)"></span><span class="d3-caption">Danger</span><code>--d3-danger</code></div>
+        </div>
+        <div class="d3-row d3-mt-4"><span class="d3-badge">纸面由亮到暗</span><span class="d3-caption">切换右上角主题，所有语义角色整体翻转；不要为深色模式单独设计第二套组件。</span></div>
+      </section>
+
+      <section class="cg-section" id="spatial">
+        <div class="d3-section-head"><h2 class="d3-section-title"><span class="d3-section-index">20</span> Spatial</h2><span class="d3-section-action">可选层 · 尊重减少动效</span></div>
+        <div class="cg-grid">
+          <div class="cg-demo cg-demo--plain">
+            <p class="cg-demo__label"><span>Depth · 多层视差</span><code>[data-depth-root]</code></p>
+            <div class="d3-depth" data-depth-root data-depth-max="14" style="position:relative;min-height:260px;display:grid;place-items:center">
+              <div data-depth="1" style="position:absolute;inset:0;background:repeating-linear-gradient(90deg,var(--d3-line-soft) 0 1px,transparent 1px 40px)"></div>
+              <div data-depth="2" style="position:absolute;width:180px;height:180px;border:2px solid var(--d3-ink)"></div>
+              <div data-depth="4" style="position:absolute;width:96px;height:96px;background:var(--d3-signal);mix-blend-mode:multiply"></div>
+              <p class="d3-kicker" data-depth="6" style="position:relative;background:var(--d3-surface);padding:4px 8px">DEPTH 01—06</p>
+            </div>
+            <p class="d3-caption d3-mt-3">指针在容器内移动，各层按 depth 值产生位移；离开即归位。触屏与减少动效下自动关闭。</p>
+          </div>
+          <div class="cg-demo cg-demo--plain">
+            <p class="cg-demo__label"><span>Tilt · 局部透视</span><code>[data-tilt]</code></p>
+            <div style="display:grid;place-items:center;min-height:260px;perspective:900px">
+              <div class="d3-card" data-tilt data-tilt-max="6" style="width:220px">
+                <div class="d3-card__media d3-card__media--tall"><img src="../assets/media/plate-02.svg" alt="信号：深色同心圆"></div>
+                <div class="d3-card__body"><p class="d3-kicker">TILT / SURFACE</p><h3 class="d3-card__title">局部悬停</h3></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="cg-demo d3-mt-4">
+          <p class="cg-demo__label"><span>In-place expand · 原位展开</span><code>[data-expand-trigger]</code></p>
+          <div class="d3-list">
+            <div style="border-bottom:1px solid var(--d3-line-soft);padding:12px 10px">
+              <div class="d3-between"><span class="d3-list__title">QIANSI 字体策略</span><button class="d3-btn d3-btn--xs d3-btn--outline" type="button" data-expand-trigger aria-controls="cg-x1" aria-expanded="false">展开</button></div>
+              <div class="d3-expand" id="cg-x1"><div class="d3-expand__inner"><div class="d3-expand__body"><p class="d3-small d3-mt-3">中文标题用衬线、界面用无衬线、数字用窄体、技术信息用等宽。四种角色各司其职，不互相替代。展开区域与触发按钮保持在同一阅读列内。</p></div></div></div>
+            </div>
+            <div style="padding:12px 10px">
+              <div class="d3-between"><span class="d3-list__title">关闭时回到原位</span><button class="d3-btn d3-btn--xs d3-btn--outline" type="button" data-expand-trigger aria-controls="cg-x2" aria-expanded="false">展开</button></div>
+              <div class="d3-expand" id="cg-x2"><div class="d3-expand__inner"><div class="d3-expand__body"><p class="d3-small d3-mt-3">展开不是弹窗。它保留上下文、滚动位置和相邻对象的位置关系；关闭后阅读焦点不丢失。</p></div></div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="cg-section" id="a11y">
+        <div class="d3-section-head"><h2 class="d3-section-title"><span class="d3-section-index">21</span> Accessibility</h2><span class="d3-section-action">验收不是可选</span></div>
+        <div class="cg-grid">
+          <div class="cg-demo"><p class="cg-demo__label"><span>Contract</span><code>fixed layer</code></p>
+            <dl class="d3-spec-list">
+              <div><dt>对比度</dt><dd>正文 4.5:1，大字 3:1，焦点 3:1</dd></div>
+              <div><dt>焦点</dt><dd>2px outline，偏移 2px，永不移除</dd></div>
+              <div><dt>目标</dt><dd>最小 44×44px 点击区域</dd></div>
+              <div><dt>键盘</dt><dd>Tab 顺序与 DOM 一致；Esc 关闭浮层</dd></div>
+              <div><dt>动效</dt><dd>prefers-reduced-motion 下位移归零</dd></div>
+              <div><dt>状态</dt><dd>颜色 + 文本 / 图形双重编码</dd></div>
+            </dl>
+          </div>
+          <div class="cg-demo"><p class="cg-demo__label"><span>Do / Don't</span><code>AI rules</code></p>
+            <div class="cg-demo__stack">
+              <p class="d3-small"><span class="d3-status d3-status--success">Do</span> 复用正式组件与 Token，只调整配置层的主题、密度与尺寸。</p>
+              <p class="d3-small"><span class="d3-status d3-status--danger">Don't</span> 为单个页面重写按钮、字体、圆角或阴影体系。</p>
+              <p class="d3-small"><span class="d3-status d3-status--success">Do</span> 先读 SPEC.html 与 docs/AI-GUIDE.md，再开始页面。</p>
+              <p class="d3-small"><span class="d3-status d3-status--danger">Don't</span> 用装饰性圆角、渐变球体或无意义动画弥补结构。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="ix-footer">
+        <span>DNDL 3.0 · Components</span>
+        <span>21 components / fixed layer</span>
+        <a href="../SPEC.html">SPEC</a>
+      </footer>
+    </div>
+
+    <dialog class="d3-dialog" id="dlg-demo" aria-labelledby="dlg-demo-title">
+      <div class="d3-dialog__head"><div><p class="d3-kicker d3-dialog__eyebrow">Dialog</p><h2 class="d3-dialog__title" id="dlg-demo-title">确认归档</h2></div><button class="d3-dialog__close" type="button" data-dialog-close aria-label="关闭"><svg class="d3-icon"><use href="../assets/icons.svg#i-close"></use></svg></button></div>
+      <div class="d3-dialog__body"><p class="d3-body">归档后项目只读，但不会被删除。历史与截图保留，迁移记录写入 docs/MIGRATION.md。</p></div>
+      <div class="d3-dialog__foot"><button class="d3-btn" type="button" data-dialog-close>取消</button><button class="d3-btn d3-btn--primary" type="button" data-dialog-close>归档</button></div>
+    </dialog>
+    </main>
+  </div>
+  <script src="../js/dndl.js"></script>
+</body>
+</html>

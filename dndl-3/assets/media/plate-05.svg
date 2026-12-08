@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" role="img">
+
+<rect width="1200" height="800" fill="#0E1011"/>
+<g stroke="#1E2427" stroke-width="1">
+<path d="M80 120h1040M80 240h1040M80 360h1040M80 480h1040M80 600h1040"/>
+</g>
+<g fill="#35D5D9">
+<rect x="100" y="540" width="42" height="60"/>
+<rect x="160" y="480" width="42" height="120"/>
+<rect x="220" y="430" width="42" height="170"/>
+<rect x="280" y="390" width="42" height="210"/>
+<rect x="340" y="450" width="42" height="150"/>
+<rect x="400" y="350" width="42" height="250"/>
+<rect x="460" y="300" width="42" height="300"/>
+<rect x="520" y="330" width="42" height="270"/>
+<rect x="580" y="250" width="42" height="350"/>
+<rect x="640" y="290" width="42" height="310"/>
+<rect x="700" y="210" width="42" height="390"/>
+<rect x="760" y="270" width="42" height="330"/>
+<rect x="820" y="190" width="42" height="410"/>
+<rect x="880" y="240" width="42" height="360"/>
+<rect x="940" y="170" width="42" height="430"/>
+<rect x="1000" y="220" width="42" height="380"/>
+</g>
+<path d="M100 420 L1120 180" stroke="#EDEFE9" stroke-width="2"/>
+<text x="80" y="90" fill="#EDEFE9" font-family="Georgia, serif" font-size="68" font-weight="700" letter-spacing="-2">LAB / 05</text>
+<text x="1120" y="90" fill="#858C85" font-family="monospace" font-size="12" text-anchor="end">SEED 7024 · 18 RUNS · STATIC SNAPSHOT</text>
+<text x="80" y="740" fill="#858C85" font-family="monospace" font-size="11">X / ITERATION 01—16</text>
+<text x="1120" y="740" fill="#35D5D9" font-family="monospace" font-size="11" text-anchor="end">Y / LOSS 0.081</text>
+
+</svg>

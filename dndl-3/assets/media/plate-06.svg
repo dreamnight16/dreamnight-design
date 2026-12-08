@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" role="img">
+
+<rect width="1200" height="800" fill="#E9E3D2"/>
+<rect x="0" y="0" width="1200" height="800" fill="none" stroke="#12140F" stroke-width="2"/>
+<circle cx="920" cy="300" r="210" fill="#72AD8C"/>
+<circle cx="920" cy="300" r="140" fill="#E9E3D2"/>
+<circle cx="920" cy="300" r="70" fill="#12140F"/>
+<path d="M0 620h1200" stroke="#12140F" stroke-width="1"/>
+<text x="56" y="180" fill="#12140F" font-family="Georgia, serif" font-size="150" font-weight="700" letter-spacing="-8">夜航</text>
+<text x="60" y="230" fill="#0E7C80" font-family="monospace" font-size="14" letter-spacing="5">NIGHT PASSAGE / DOUJIN PROGRAM 2026</text>
+<text x="60" y="300" fill="#44473F" font-family="Georgia, serif" font-size="28">A small exhibition of light,</text>
+<text x="60" y="338" fill="#44473F" font-family="Georgia, serif" font-size="28">paper and sound.</text>
+<g font-family="monospace" font-size="12" fill="#44473F">
+<text x="60" y="420">DATE / 2026.12.20—12.22</text>
+<text x="60" y="444">VENUE / HANGAR 07, EAST WING</text>
+<text x="60" y="468">ENTRY / FREE · REGISTRATION REQUIRED</text>
+</g>
+<rect x="60" y="520" width="260" height="52" fill="#12140F"/>
+<text x="80" y="553" fill="#FBFBF6" font-family="monospace" font-size="13" letter-spacing="3">RESERVE A SLOT</text>
+<g fill="#12140F" font-family="monospace" font-size="10">
+<text x="60" y="700">PLATE 06 / 企划视觉</text>
+<text x="1140" y="700" text-anchor="end">DNDL 3.0 · MEDIA LAYER</text>
+</g>
+
+</svg>

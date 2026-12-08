@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="paper">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Precision Paper · DNDL 3.0</title>
+  <meta name="description" content="DNDL 3.0 — 生产级设计语言：明日方舟 UI 的精密工业感，千仓 QIANSI 的排版品质，DNDL 1.0 的清晰现代主义。">
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./tokens.css">
+  <link rel="stylesheet" href="./dndl.css">
+  <link rel="stylesheet" href="./pages.css">
+</head>
+<body class="d3-app">
+  <a class="d3-skip-link" href="#main">跳到主内容</a>
+  <aside class="d3-rail" aria-label="品牌脊">
+    <span class="d3-rail__mark" aria-hidden="true">D</span>
+    <span class="d3-rail__label">DreamNight Design Language · 3.0</span>
+    <nav class="d3-rail__index" aria-label="页面索引">
+        <a href="./pages/project.html"><span>01</span></a>
+        <a href="./pages/browse.html"><span>02</span></a>
+        <a href="./pages/desktop.html"><span>03</span></a>
+        <a href="./pages/settings.html"><span>04</span></a>
+        <a href="./pages/lab.html"><span>05</span></a>
+        <a href="./pages/doujin.html"><span>06</span></a>
+        <a href="./pages/components.html"><span>07</span></a>
+    </nav>
+    <span class="d3-rail__status" aria-hidden="true"></span>
+  </aside>
+  <div class="d3-frame">
+    <header class="d3-topbar">
+      <a class="d3-topbar__brand" href="./index.html">DNDL <span>3.0 / PRECISION PAPER</span></a>
+      <nav class="d3-topbar__nav" aria-label="主导航">
+          <a class="d3-topbar__link" href="./pages/project.html">01 档案</a>
+          <a class="d3-topbar__link" href="./pages/browse.html">02 浏览</a>
+          <a class="d3-topbar__link" href="./pages/desktop.html">03 工具</a>
+          <a class="d3-topbar__link" href="./pages/settings.html">04 设置</a>
+          <a class="d3-topbar__link" href="./pages/lab.html">05 实验</a>
+          <a class="d3-topbar__link" href="./pages/doujin.html">06 企划</a>
+          <a class="d3-topbar__link" href="./pages/components.html">07 组件</a>
+      </nav>
+      <span class="d3-topbar__spacer"></span>
+      <span class="d3-topbar__meta">SAMPLE · 2026.12</span>
+      <button class="d3-btn d3-btn--ghost d3-btn--sm d3-btn--icon" type="button" data-theme-toggle data-theme-label="主题" aria-label="切换主题" data-tooltip="纸面 / 终端">◐</button>
+    </header>
+    <main id="main" class="">
+    <div class="d3-page">
+      <section class="ix-hero">
+        <div>
+          <p class="d3-kicker">DreamNight Design Language / 3.0</p>
+          <h1 class="ix-title">Precision<br><em>Paper.</em></h1>
+          <p class="d3-lede">一套为生产而收敛的设计语言。明日方舟 UI 的精密工业感，千仓 QIANSI 的字体与信息品质，DNDL 1.0 的清晰现代主义。默认实现已经足够好，Agent 不需要重新做艺术指导。</p>
+          <div class="d3-cluster d3-mt-5">
+            <a class="d3-btn d3-btn--primary" href="SPEC.html">阅读规范</a>
+            <a class="d3-btn" href="./pages/components.html">组件库</a>
+            <a class="d3-btn d3-btn--ghost" href="pages/project.html">参考页面 <svg class="d3-icon"><use href="assets/icons.svg#i-arrow-right"></use></svg></a>
+          </div>
+        </div>
+        <figure class="ix-hero__figure">
+          <img src="assets/media/plate-04.svg" alt="档案海报：垂直排版的个人项目索引">
+          <figcaption class="d3-media__caption"><span>PLATE 04 / ARCHIVE</span><span>SVG · 900 × 1200</span></figcaption>
+        </figure>
+      </section>
+
+      <div class="d3-strip">
+        <span class="d3-strip__signal" aria-hidden="true"></span>
+        <span>FIXED LAYER / COMPONENTS · TYPE · COLOUR · GEOMETRY</span>
+        <span class="d3-grow"></span>
+        <span>CONFIG LAYER / THEME · DENSITY · DEPTH</span>
+        <span>PRODUCT LAYER / STRUCTURE · DOMAIN</span>
+      </div>
+
+      <section class="d3-section">
+        <div class="d3-section-head">
+          <h2 class="d3-section-title"><span class="d3-section-index">01</span> 三条固定原则</h2>
+          <a class="d3-section-action" href="SPEC.html#principles">规范全文</a>
+        </div>
+        <div class="d3-grid d3-mt-5">
+          <article class="d3-col-4">
+            <p class="d3-kicker">Content First</p>
+            <h3 class="d3-h3 d3-mt-2">内容决定结构</h3>
+            <p class="d3-small d3-mt-2">先读真实信息，再选布局。列表、表格、菜单和窗口是好工具，不需要为了理论创新绕开它们。</p>
+          </article>
+          <article class="d3-col-4">
+            <p class="d3-kicker">Bold Geometry</p>
+            <h3 class="d3-h3 d3-mt-2">直角与实色</h3>
+            <p class="d3-small d3-mt-2">零圆角、一像素线、四像素信号边。大面积实色承载品牌，阴影只解释层级，不做装饰。</p>
+          </article>
+          <article class="d3-col-4">
+            <p class="d3-kicker">Typographic Interface</p>
+            <h3 class="d3-h3 d3-mt-2">字体就是界面</h3>
+            <p class="d3-small d3-mt-2">衬线标题、无衬线正文、窄体数字、等宽技术信息。四个角色，一套尺度，不允许项目自创第五套。</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="d3-section">
+        <div class="d3-section-head">
+          <h2 class="d3-section-title"><span class="d3-section-index">02</span> 六个参考场景</h2>
+          <a class="d3-section-action" href="docs/VISUAL-QA.md">视觉回归</a>
+        </div>
+        <div class="ix-pages">
+          <a class="ix-page" href="pages/project.html">
+            <span class="ix-page__num">01</span>
+            <span class="ix-page__title">个人项目档案</span>
+            <span class="ix-page__meta">编辑式排版 / 大字号 / 索引</span>
+            <svg class="d3-icon"><use href="assets/icons.svg#i-arrow-up-right"></use></svg>
+          </a>
+          <a class="ix-page" href="pages/browse.html">
+            <span class="ix-page__num">02</span>
+            <span class="ix-page__title">内容浏览</span>
+            <span class="ix-page__meta">筛选 / 网格 / 原位展开</span>
+            <svg class="d3-icon"><use href="assets/icons.svg#i-arrow-up-right"></use></svg>
+          </a>
+          <a class="ix-page" href="pages/desktop.html">
+            <span class="ix-page__num">03</span>
+            <span class="ix-page__title">桌面工具</span>
+            <span class="ix-page__meta">三栏 / 表格 / 检查器</span>
+            <svg class="d3-icon"><use href="assets/icons.svg#i-arrow-up-right"></use></svg>
+          </a>
+          <a class="ix-page" href="pages/settings.html">
+            <span class="ix-page__num">04</span>
+            <span class="ix-page__title">设置界面</span>
+            <span class="ix-page__meta">表单 / 导航 / 状态</span>
+            <svg class="d3-icon"><use href="assets/icons.svg#i-arrow-up-right"></use></svg>
+          </a>
+          <a class="ix-page" href="pages/lab.html">
+            <span class="ix-page__num">05</span>
+            <span class="ix-page__title">数据与科研</span>
+            <span class="ix-page__meta">KPI / 图表 / 运行表</span>
+            <svg class="d3-icon"><use href="assets/icons.svg#i-arrow-up-right"></use></svg>
+          </a>
+          <a class="ix-page" href="pages/doujin.html">
+            <span class="ix-page__num">06</span>
+            <span class="ix-page__title">二次元企划</span>
+            <span class="ix-page__meta">主视觉 / 节目 / 票务</span>
+            <svg class="d3-icon"><use href="assets/icons.svg#i-arrow-up-right"></use></svg>
+          </a>
+        </div>
+      </section>
+
+      <section class="d3-section">
+        <div class="d3-section-head">
+          <h2 class="d3-section-title"><span class="d3-section-index">03</span> 系统构成</h2>
+          <a class="d3-section-action" href="AGENTS.md">AI 接入</a>
+        </div>
+        <div class="ix-files">
+          <a href="tokens.css"><code>tokens.css</code><span>颜色 · 字体 · 间距 · 几何 · 动效</span></a>
+          <a href="dndl.css"><code>dndl.css</code><span>基础样式 · 21 个组件 · 空间能力</span></a>
+          <a href="pages.css"><code>pages.css</code><span>参考页面组合，产品层示例</span></a>
+          <a href="js/dndl.js"><code>js/dndl.js</code><span>对话框 · 标签 · 菜单 · 展开 · 视差</span></a>
+          <a href="SPEC.html"><code>SPEC.html</code><span>正式候选规范</span></a>
+          <a href="docs/AI-GUIDE.md"><code>AI-GUIDE.md</code><span>Agent 执行流程与验收</span></a>
+        </div>
+      </section>
+
+      <section class="ix-archive d3-mt-8">
+        <p class="d3-kicker">Version Note</p>
+        <h2 class="d3-h2 d3-mt-2">2.0 是研究，3.0 是生产。</h2>
+        <p class="d3-lede d3-mt-3">2.0 的实验、文档与发布物已完整归档；3.0 从 1.0 的工程基础重建，只保留经过验证的空间与媒体能力。归档带 SHA-256 清单与 <code class="d3-mono">dndl-2.0-final</code> tag。</p>
+        <a class="d3-btn d3-btn--outline d3-mt-4" href="docs/ARCHIVE.md">查看归档</a>
+      </section>
+
+      <footer class="ix-footer">
+        <span>DNDL 3.0 · 2026</span>
+        <span>MIT · 参考 ak-ui / QIANSI 的 MIT 实现，见 THIRD-PARTY.md</span>
+        <span>静态示例数据</span>
+      </footer>
+    </div>
+    </main>
+  </div>
+  <script src="./js/dndl.js"></script>
+</body>
+</html>
