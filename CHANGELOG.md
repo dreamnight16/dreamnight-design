@@ -58,8 +58,10 @@ to "ship a language an agent can execute consistently".
 
 ### Post-tag hardening
 
-The `dndl-3.0.0-rc.1` tag points at `2af9962`. The commits below land after it
-and keep the same version until the final `3.0.0` release; the tag is a
+The annotated `dndl-3.0.0-rc.1` tag points at `257c7ee` (the production
+candidate commit). `2af9962` is the later commit that promotes the 3.0 tree to
+the repository root; it is not the tag target. The commits below land after the
+tag and keep the same version until the final `3.0.0` release; the tag is a
 snapshot, not a moving reference.
 
 - Ink panels no longer inherit dark body text (1.96:1); selected list metadata
