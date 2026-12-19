@@ -15,7 +15,7 @@ struct TokenValue {
   std::string_view ink;
 };
 
-inline constexpr std::array<TokenValue, 220> kTokens = {{
+inline constexpr std::array<TokenValue, 215> kTokens = {{
   {"--dndl-accent", "#0098dc", "#18d1ff"},
   {"--dndl-accent-fg", "#ffffff", "#000000"},
   {"--dndl-accent-hover", "#0075a9", "#7ee5ff"},
@@ -158,7 +158,6 @@ inline constexpr std::array<TokenValue, 220> kTokens = {{
   {"--dndl-measure", "40em", "40em"},
   {"--dndl-on-danger", "#ffffff", "#ffffff"},
   {"--dndl-on-primary", "#ffffff", "#000000"},
-  {"--dndl-on-signal", "#ffffff", "#000000"},
   {"--dndl-on-yellow", "#1d1f20", "#000000"},
   {"--dndl-orange-400", "#ff9433", "#ff9433"},
   {"--dndl-orange-500", "#f49800", "#f49800"},
@@ -184,10 +183,6 @@ inline constexpr std::array<TokenValue, 220> kTokens = {{
   {"--dndl-section", "48px", "48px"},
   {"--dndl-selection", "rgba(0, 152, 220, 0.25)", "rgba(24, 209, 255, 0.28)"},
   {"--dndl-shadow", "none", "none"},
-  {"--dndl-shadow-overlay", "0 12px 32px rgba(0, 0, 0, 0.18), 0 2px 6px rgba(0, 0, 0, 0.10)", "0 16px 40px rgba(0, 0, 0, 0.55), 0 2px 6px rgba(0, 0, 0, 0.40)"},
-  {"--dndl-signal", "#0098dc", "#18d1ff"},
-  {"--dndl-signal-soft", "rgba(0, 152, 220, 0.10)", "rgba(24, 209, 255, 0.10)"},
-  {"--dndl-signal-strong", "#0075a9", "#7ee5ff"},
   {"--dndl-space-1", "4px", "4px"},
   {"--dndl-space-10", "64px", "64px"},
   {"--dndl-space-11", "80px", "80px"},

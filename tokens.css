@@ -223,12 +223,6 @@
   --dndl-link-hover: #005a82;
   --dndl-mark-bg: rgba(0, 152, 220, 0.14);
 
-  /* legacy semantic aliases kept for products migrating from DNDL 3.0 */
-  --dndl-signal: var(--dndl-accent);
-  --dndl-signal-strong: var(--dndl-accent-hover);
-  --dndl-signal-soft: var(--dndl-accent-soft);
-  --dndl-on-signal: var(--dndl-accent-fg);
-
   --dndl-yellow: #ffd800;
   --dndl-yellow-soft: rgba(255, 216, 0, 0.16);
   --dndl-on-yellow: #1d1f20;
@@ -248,7 +242,6 @@
   --dndl-selection: rgba(0, 152, 220, 0.25);
   --dndl-overlay: rgba(15, 15, 16, 0.60);
   --dndl-shadow: none;
-  --dndl-shadow-overlay: 0 12px 32px rgba(0, 0, 0, 0.18), 0 2px 6px rgba(0, 0, 0, 0.10);
   --dndl-panel-head-bg: #f5f5f5;
   --dndl-panel-head-ink: #1d1f20;
   --dndl-code-bg: #1d1f20;
@@ -297,10 +290,6 @@
   --dndl-link-hover: #7ee5ff;
   --dndl-mark-bg: rgba(24, 209, 255, 0.20);
 
-  --dndl-signal: var(--dndl-accent);
-  --dndl-signal-strong: var(--dndl-accent-hover);
-  --dndl-signal-soft: var(--dndl-accent-soft);
-  --dndl-on-signal: var(--dndl-accent-fg);
 
   --dndl-yellow: #ffd800;
   --dndl-yellow-soft: rgba(255, 216, 0, 0.14);
@@ -321,7 +310,6 @@
   --dndl-selection: rgba(24, 209, 255, 0.28);
   --dndl-overlay: rgba(0, 0, 0, 0.70);
   --dndl-shadow: none;
-  --dndl-shadow-overlay: 0 16px 40px rgba(0, 0, 0, 0.55), 0 2px 6px rgba(0, 0, 0, 0.40);
   --dndl-panel-head-bg: #232425;
   --dndl-panel-head-ink: #f0f0f0;
   --dndl-code-bg: #0c0d0e;
@@ -367,10 +355,6 @@
   --dndl-link: #0072a8;
   --dndl-link-hover: #005a82;
   --dndl-mark-bg: rgba(0, 152, 220, 0.14);
-  --dndl-signal: var(--dndl-accent);
-  --dndl-signal-strong: var(--dndl-accent-hover);
-  --dndl-signal-soft: var(--dndl-accent-soft);
-  --dndl-on-signal: var(--dndl-accent-fg);
   --dndl-yellow: #ffd800;
   --dndl-yellow-soft: rgba(255, 216, 0, 0.16);
   --dndl-on-yellow: #1d1f20;
@@ -388,7 +372,6 @@
   --dndl-focus: #0098dc;
   --dndl-selection: rgba(0, 152, 220, 0.25);
   --dndl-overlay: rgba(15, 15, 16, 0.60);
-  --dndl-shadow-overlay: 0 12px 32px rgba(0, 0, 0, 0.18), 0 2px 6px rgba(0, 0, 0, 0.10);
   --dndl-panel-head-bg: #f5f5f5;
   --dndl-panel-head-ink: #1d1f20;
   --dndl-code-bg: #1d1f20;

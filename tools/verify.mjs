@@ -21,6 +21,16 @@ for (const n of vars) {
   if (!(n in tokens.tokens.ink)) errors.push("tokens.json ink missing " + n);
 }
 if (tokens.version !== "4.0.0-alpha.1") errors.push("tokens.json version mismatch: " + tokens.version);
+if (/--dndl-shadow-overlay|--dndl-signal\b|--dndl-on-signal/.test(css)) errors.push("tokens.css still contains legacy aliases or overlay shadows");
+const badShadow = (value) => {
+  const v = value.trim().replace(/;$/, "");
+  if (v === "none" || v === "var(--dndl-shadow)") return false;
+  if (/^0\s+0\s+0\b/.test(v) || /^inset\b/.test(v)) return false;
+  return true;
+};
+for (const m of (await read("dndl.css")).replace(/\/\*[\s\S]*?\*\//g, "").matchAll(/box-shadow\s*:\s*([^;}]+)/g)) {
+  if (badShadow(m[1])) errors.push("dndl.css contains elevation/blur box-shadow: " + m[1].trim().slice(0, 100));
+}
 const qt = await read("dist/qt/dndl4_tokens.h");
 const qtCount = Number((qt.match(/std::array<TokenValue, (\d+)>/) || [])[1]);
 if (qtCount !== Object.keys(tokens.tokens.paper).length) errors.push("Qt header token count " + qtCount + " != " + Object.keys(tokens.tokens.paper).length);
@@ -34,7 +44,7 @@ for (const [name, text] of pageCss) {
     if (/^\s*\/\*|^\s*\*/.test(l)) return;
     if (/#[0-9a-fA-F]{3,8}\b|rgba?\(|hsla?\(/.test(l)) errors.push(name + ":" + (i + 1) + " raw color: " + l.slice(0, 120));
     if (/border-radius\s*:\s*(?!var\(--dndl-radius\)|0)/.test(l)) errors.push(name + ":" + (i + 1) + " non-token radius: " + l.slice(0, 120));
-    if (/box-shadow\s*:\s*(?!none|var\(--dndl-shadow\)|inset)/.test(l)) errors.push(name + ":" + (i + 1) + " shadow: " + l.slice(0, 120));
+    for (const m of l.matchAll(/box-shadow\s*:\s*([^;}]+)/g)) if (badShadow(m[1])) errors.push(name + ":" + (i + 1) + " shadow: " + l.slice(0, 120));
     if (/linear-gradient|radial-gradient|backdrop-filter/.test(l)) errors.push(name + ":" + (i + 1) + " gradient/blur in page CSS: " + l.slice(0, 120));
     if (/!important/.test(l)) errors.push(name + ":" + (i + 1) + " !important: " + l.slice(0, 120));
     if (/font-family\s*:/.test(l) && !/font-family\s*:\s*var\(--dndl-font-(?:display|sans|mono|serif)\)\s*;/.test(l)) errors.push(name + ":" + (i + 1) + " literal font-family: " + l.slice(0, 120));

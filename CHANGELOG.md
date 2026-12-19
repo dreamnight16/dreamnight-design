@@ -6,10 +6,10 @@
 
 ### 视觉与令牌
 
-- 重建 `tokens.css`：纸面（默认）与终端（深色）双表面，共 220 个令牌。命令栏为双表面不变的近黑外壳。
+- 重建 `tokens.css`：纸面（默认）与终端（深色）双表面，共 215 个令牌。命令栏为双表面不变的近黑外壳。
 - 纸面：底色 `#f5f5f5`、面板 `#ffffff`、正文 `#1d1f20`、细线 `#d9dbdc`、强调蓝 `#0098dc`、主按钮 `#0075a9`（白字 5.10:1）、链接 `#0072a8`、信号黄 `#ffd800`。
 - 终端：底色 `#0f0f10`、面板 `#1a1b1c`、正文 `#f0f0f0`、强调青 `#18d1ff`。终端不是纸面的简单反色。
-- 移除 3.0 的宋体标题、青色信号、切角与斜带令牌；圆角为 0，阴影为 `none`，无切角、无渐变、无模糊或发光。
+- 移除 3.0 的宋体标题、青色信号、切角、斜带、旧语义别名与浮层投影令牌；圆角为 0，阴影为 `none`，无切角、无渐变、无模糊或发光。
 - 字体角色改为 Noto Sans SC（中文标题与正文，800–900 字重）+ Saira（拉丁标题与数字，可变宽度）+ IBM Plex Mono（时间、代码、元数据）。
 
 ### 组件与运行时
@@ -28,7 +28,7 @@
 
 ### 工具与文档
 
-- 新增 `tools/export-tokens.mjs`：从 `tokens.css` 导出 `tokens.json`（base/paper/ink 三组）、`dist/qt/dndl4_tokens.h`（220 个令牌）与 `dist/unity/Dndl4Tokens.cs`。
+- 新增 `tools/export-tokens.mjs`：从 `tokens.css` 导出 `tokens.json`（base/paper/ink 三组）、`dist/qt/dndl4_tokens.h`（215 个令牌）与 `dist/unity/Dndl4Tokens.cs`。
 - 新增 `tools/verify.mjs`：检查令牌导出一致性、页面 CSS 禁用写法、截图与引用。
 - 新增 `tools/serve.mjs` 本地静态服务器。
 - 重写 `SPEC.md`、`SKILL.md`、`README.md`、`AGENTS.md`、`PLATFORMS.md` 与 `THIRD-PARTY.md`；更新研究来源优先级，endfield-ui-skill 已完全移出视觉参考体系。

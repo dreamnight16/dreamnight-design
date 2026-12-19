@@ -11,7 +11,7 @@ node tools/verify.mjs
 
 | 文件 | 消费方 | 用法 |
 | --- | --- | --- |
-| `tokens.json` | 任意平台 / 工具 | `tokens.base` 为与表面无关的数值（157 项）；`tokens.paper` 与 `tokens.ink` 为已解析的完整语义表（各 220 项）。 |
+| `tokens.json` | 任意平台 / 工具 | `tokens.base` 为与表面无关的数值（157 项）；`tokens.paper` 与 `tokens.ink` 为已解析的完整语义表（各 215 项）。 |
 | `dist/qt/dndl4_tokens.h` | Qt / C++17 | 命名空间 `dndl4`：`dndl4::paper(name)`、`dndl4::ink(name)`、`dndl4::value(name, dark)` 返回 `std::string_view`（CSS 字符串）。 |
 | `dist/unity/Dndl4Tokens.cs` | Unity / C# | 命名空间 `DreamNight.DNDL`：`Dndl4Tokens.Get("--dndl-canvas", dark)` 返回字符串；`Dndl4Tokens.Paper` / `Ink` 字典可直接读取。 |
 
@@ -43,7 +43,7 @@ node tools/verify.mjs
 - 产品保留自己的 HUD 布局与交互；颜色、字号、间距、动效时长从 `Dndl4Tokens` 取值。
 - 直角、无切角、无发光、无模糊、无渐变；强调色只作功能与状态。
 - Unity 运行态需要在有许可的编辑器中验证；当前仅完成导出与接入说明，未在 Unity 编辑器中运行。
-- Qt 头文件已用 g++ 16.1.0（C++17）编译并核对 220 个令牌与纸面/终端取值；尚未在具体 Qt 产品中联调。
+- Qt 头文件已用 g++ 16.1.0（C++17）编译并核对 215 个令牌与纸面/终端取值；尚未在具体 Qt 产品中联调。
 
 ## 平台验收
 
