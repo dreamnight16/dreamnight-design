@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>目录模板 · DNDL 4.0</title>
+  <meta name="description" content="DNDL 4.0 目录模板：大字号标题、搜索与分类筛选、编号条目列表与空结果状态。">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="dndl.css">
+  <link rel="stylesheet" href="docs.css">
+  <link rel="stylesheet" href="template.css">
+  <script src="js/dndl.js" defer></script>
+</head>
+<body>
+<header class="dndl-topbar" data-surface="ink">
+  <a class="dndl-brand" href="index.html" aria-label="DNDL 4.0 首页">
+    <svg class="dndl-brand__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="1" y="1" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2"></rect><path d="M7 25 19 7h6L13 25H7Z" fill="var(--dndl-signal-fill)"></path><rect x="24" y="21" width="4" height="4" fill="currentColor"></rect></svg>
+    <span class="dndl-brand__name">DNDL<sup>4.0</sup></span>
+    <span class="dndl-brand__sub">Tactical Archive</span>
+  </a>
+  <nav class="dndl-nav" aria-label="主导航">
+    <a class="dndl-nav__link" href="index.html">概览</a>
+    <a class="dndl-nav__link" href="foundations.html">基础</a>
+    <a class="dndl-nav__link" href="components.html">组件</a>
+    <a class="dndl-nav__link" href="templates.html" aria-current="page">模板</a>
+  </nav>
+  <div class="dndl-topbar__tools">
+    <span class="dndl-topbar__rev">Rev 4.0 · Alpha</span>
+    <button class="dndl-btn dndl-btn--icon dndl-btn--ghost dndl-btn--sm dndl-nav-toggle" type="button" data-dndl-drawer-open="#mobile-menu" aria-label="打开导航菜单">
+      <svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-menu"></use></svg>
+    </button>
+  </div>
+</header>
+<dialog class="dndl-drawer" id="mobile-menu" aria-label="导航菜单">
+  <div class="dndl-drawer__head">
+    <span class="dndl-brand__name">DNDL<sup>4.0</sup></span>
+    <button class="dndl-btn dndl-btn--icon dndl-btn--ghost dndl-btn--sm" type="button" data-dndl-dialog-close aria-label="关闭导航菜单">
+      <svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-close"></use></svg>
+    </button>
+  </div>
+  <nav class="dndl-drawer__nav" aria-label="移动端导航">
+    <a href="index.html">概览</a>
+    <a href="foundations.html">基础</a>
+    <a href="components.html">组件</a>
+    <a href="templates.html" aria-current="page">模板</a>
+  </nav>
+  <div class="dndl-drawer__foot">DNDL 4.0 · Tactical Archive</div>
+</dialog>
+
+<main id="main">
+  <div class="dndl-tri" aria-hidden="true"><span></span><span></span><span></span></div>
+  <div class="dndl-container">
+    <header class="tpl-catalog-head">
+      <div class="tpl-kicker-row">
+        <span class="dndl-kicker">Catalog</span>
+        <span class="dndl-label">Rev 4.0 / 2026</span>
+      </div>
+      <h1 class="tpl-catalog-head__title">规范目录</h1>
+      <p class="tpl-catalog-head__intro">DNDL 4.0 的规范、组件、模板与资源入口。搜索和分类都在当前页面完成，不请求服务端。</p>
+    </header>
+
+    <div class="tpl-toolbar">
+      <div class="dndl-searchbar">
+        <svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-search"></use></svg>
+        <input type="search" data-dndl-filter="#entries" aria-label="搜索目录条目" placeholder="搜索标题、类别或描述">
+      </div>
+      <div class="dndl-seg" data-dndl-seg aria-label="按类别筛选">
+        <button type="button" data-filter-cat="all" aria-pressed="true">全部</button>
+        <button type="button" data-filter-cat="spec" aria-pressed="false">规范</button>
+        <button type="button" data-filter-cat="component" aria-pressed="false">组件</button>
+        <button type="button" data-filter-cat="template" aria-pressed="false">模板</button>
+        <button type="button" data-filter-cat="resource" aria-pressed="false">资源</button>
+      </div>
+      <span class="tpl-toolbar__count"><b data-filter-count>10</b> / 10 条</span>
+    </div>
+
+    <div class="tpl-entries" id="entries">
+      <a class="tpl-entry" href="SPEC.md" data-filter-item data-cat="spec">
+        <span class="tpl-entry__num" aria-hidden="true">01</span>
+        <div>
+          <div class="tpl-entry__title">设计规范 SPEC<span class="dndl-tag">规范</span></div>
+          <p class="tpl-entry__desc">单一视觉来源、固定层边界、组件语法与验收清单。</p>
+        </div>
+        <div class="tpl-entry__meta"><span>类别 <b>规范</b></span><span>更新 <b>2026-12-19</b></span></div>
+      </a>
+      <a class="tpl-entry" href="foundations.html" data-filter-item data-cat="spec">
+        <span class="tpl-entry__num" aria-hidden="true">02</span>
+        <div>
+          <div class="tpl-entry__title">视觉基础<span class="dndl-tag">规范</span></div>
+          <p class="tpl-entry__desc">色彩与表面、字体排版、几何标记、间距、动效、Tokens 与无障碍。</p>
+        </div>
+        <div class="tpl-entry__meta"><span>类别 <b>规范</b></span><span>更新 <b>2026-12-19</b></span></div>
+      </a>
+      <a class="tpl-entry" href="components.html" data-filter-item data-cat="component">
+        <span class="tpl-entry__num" aria-hidden="true">03</span>
+        <div>
+          <div class="tpl-entry__title">组件库<span class="dndl-tag">组件</span></div>
+          <p class="tpl-entry__desc">按钮、表单、面板、数据展示、反馈状态、浮层与 40 个线性图标。</p>
+        </div>
+        <div class="tpl-entry__meta"><span>类别 <b>组件</b></span><span>更新 <b>2026-12-19</b></span></div>
+      </a>
+      <a class="tpl-entry" href="templates.html" data-filter-item data-cat="template">
+        <span class="tpl-entry__num" aria-hidden="true">04</span>
+        <div>
+          <div class="tpl-entry__title">页面模板<span class="dndl-tag">模板</span></div>
+          <p class="tpl-entry__desc">控制台、目录、表单、档案四种构图，全部可操作。</p>
+        </div>
+        <div class="tpl-entry__meta"><span>类别 <b>模板</b></span><span>更新 <b>2026-12-19</b></span></div>
+      </a>
+      <a class="tpl-entry" href="#" data-filter-item data-cat="spec">
+        <span class="tpl-entry__num" aria-hidden="true">05</span>
+        <div>
+          <div class="tpl-entry__title">Design Tokens<span class="dndl-tag">规范</span></div>
+          <p class="tpl-entry__desc">tokens.css 的全部变量与命名规则，页面只消费语义 Token。</p>
+        </div>
+        <div class="tpl-entry__meta"><span>类别 <b>规范</b></span><span>更新 <b>2026-12-19</b></span></div>
+      </a>
+      <a class="tpl-entry" href="#" data-filter-item data-cat="component">
+        <span class="tpl-entry__num" aria-hidden="true">06</span>
+        <div>
+          <div class="tpl-entry__title">运行时 dndl.js<span class="dndl-tag">组件</span></div>
+          <p class="tpl-entry__desc">对话框、菜单、标签页、筛选、复制与提示，原生实现无依赖。</p>
+        </div>
+        <div class="tpl-entry__meta"><span>类别 <b>组件</b></span><span>更新 <b>2026-12-19</b></span></div>
+      </a>
+      <a class="tpl-entry" href="#" data-filter-item data-cat="component">
+        <span class="tpl-entry__num" aria-hidden="true">07</span>
+        <div>
+          <div class="tpl-entry__title">图标库<span class="dndl-tag">组件</span></div>
+          <p class="tpl-entry__desc">40 个 24 视口线性图标，stroke 当前色，仅用于控件与状态。</p>
+        </div>
+        <div class="tpl-entry__meta"><span>类别 <b>组件</b></span><span>更新 <b>2026-12-19</b></span></div>
+      </a>
+      <a class="tpl-entry" href="SKILL.md" data-filter-item data-cat="resource">
+        <span class="tpl-entry__num" aria-hidden="true">08</span>
+        <div>
+          <div class="tpl-entry__title">AI Agent Skill<span class="dndl-tag">资源</span></div>
+          <p class="tpl-entry__desc">SKILL.md：接入步骤、组件选择、硬规则与验收清单。</p>
+        </div>
+        <div class="tpl-entry__meta"><span>类别 <b>资源</b></span><span>更新 <b>2026-12-19</b></span></div>
+      </a>
+      <a class="tpl-entry" href="THIRD-PARTY.md" data-filter-item data-cat="resource">
+        <span class="tpl-entry__num" aria-hidden="true">09</span>
+        <div>
+          <div class="tpl-entry__title">研究来源与许可<span class="dndl-tag">资源</span></div>
+          <p class="tpl-entry__desc">五个外部参考仓的版本、许可证与可复用范围。</p>
+        </div>
+        <div class="tpl-entry__meta"><span>类别 <b>资源</b></span><span>更新 <b>2026-12-19</b></span></div>
+      </a>
+      <a class="tpl-entry" href="archive/dndl-3.0/README.md" data-filter-item data-cat="resource">
+        <span class="tpl-entry__num" aria-hidden="true">10</span>
+        <div>
+          <div class="tpl-entry__title">DNDL 3.0 归档<span class="dndl-tag">归档</span></div>
+          <p class="tpl-entry__desc">已停止执行的旧版规范，仅保留作历史记录。</p>
+        </div>
+        <div class="tpl-entry__meta"><span>类别 <b>归档</b></span><span>更新 <b>2026-12-19</b></span></div>
+      </a>
+    </div>
+    <div class="tpl-empty" data-filter-empty hidden>
+      <strong>没有匹配的条目</strong>
+      <span>换一个关键词，或把类别切回“全部”。</span>
+    </div>
+  </div>
+</main>
+<footer class="dndl-footer" data-surface="ink">
+  <div class="dndl-container">
+    <div class="dndl-footer__grid">
+      <div>
+        <div class="dndl-footer__title">DNDL 4.0</div>
+        <p class="dndl-small">以《明日方舟：终末地》工业视觉语言为主干的通用软件设计系统。一套语法，纸面与墨面两种表面。</p>
+        <p class="dndl-label">DreamNight Design Language</p>
+      </div>
+      <div>
+        <div class="dndl-label">系统</div>
+        <div class="dndl-footer__links">
+          <a href="foundations.html">视觉基础</a>
+          <a href="components.html">组件库</a>
+          <a href="templates.html">页面模板</a>
+          <a href="archive/dndl-3.0/README.md">DNDL 3.0 归档</a>
+        </div>
+      </div>
+      <div>
+        <div class="dndl-label">规范与资源</div>
+        <div class="dndl-footer__links">
+          <a href="SPEC.md">设计规范 SPEC</a>
+          <a href="SKILL.md">AI Agent Skill</a>
+          <a href="THIRD-PARTY.md">研究来源与许可</a>
+          <a href="CHANGELOG.md">版本记录</a>
+        </div>
+      </div>
+    </div>
+    <div class="dndl-footer__bottom">
+      <span>DNDL 4.0 · 2026-12-19</span>
+      <span>MIT · 不含游戏素材与商标</span>
+      <span>Documentation built from the live pages</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
+
+

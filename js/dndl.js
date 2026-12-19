@@ -1,288 +1,376 @@
-/* ==========================================================================
-   DNDL 3.0 · Interaction layer
-   Dependency-free. Progressive enhancement only: every feature works without
-   pointer motion or animation; dialogs fall back to native <dialog>.
-   ========================================================================== */
+/* DNDL 4.0 runtime — progressive enhancement only. Every page works without it. */
 (function () {
   "use strict";
 
-  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  var finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+  const qs = (sel, root = document) => root.querySelector(sel);
+  const qsa = (sel, root = document) => Array.from(root.querySelectorAll(sel));
 
-  function all(selector, root) {
-    return Array.prototype.slice.call((root || document).querySelectorAll(selector));
+  /* Toasts ---------------------------------------------------------------- */
+  function toastRegion() {
+    let region = document.getElementById("dndl-toasts");
+    if (!region) {
+      region = document.createElement("div");
+      region.id = "dndl-toasts";
+      region.className = "dndl-toasts";
+      region.setAttribute("role", "status");
+      region.setAttribute("aria-live", "polite");
+      document.body.appendChild(region);
+    }
+    return region;
+  }
+  function toast({ title, message = "", type = "" } = {}) {
+    const item = document.createElement("div");
+    item.className = "dndl-toast" + (type ? " dndl-toast--" + type : "");
+    const body = document.createElement("div");
+    if (title) {
+      const strong = document.createElement("strong");
+      strong.textContent = title;
+      body.appendChild(strong);
+    }
+    if (message) {
+      const span = document.createElement("span");
+      span.textContent = message;
+      body.appendChild(span);
+    }
+    item.appendChild(body);
+    toastRegion().appendChild(item);
+    const ttl = type === "error" ? 5200 : 3200;
+    window.setTimeout(() => item.remove(), ttl);
   }
 
-  /* ---------------------------------------------------------------- theme */
-  function initTheme() {
-    var stored = null;
-    try { stored = window.localStorage.getItem("dndl-theme"); } catch (error) { stored = null; }
-    if (stored === "terminal" || stored === "paper") {
-      document.documentElement.dataset.theme = stored;
-    }
-    function applyTheme(next) {
-      document.documentElement.dataset.theme = next;
-      try { window.localStorage.setItem("dndl-theme", next); } catch (error) {}
-      all("[data-theme-toggle], [data-theme-set]").forEach(syncThemeButton);
-    }
-    all("[data-theme-toggle]").forEach(function (button) {
-      syncThemeButton(button);
-      button.addEventListener("click", function () {
-        applyTheme(document.documentElement.dataset.theme === "terminal" ? "paper" : "terminal");
-      });
-    });
-    all("[data-theme-set]").forEach(function (button) {
-      syncThemeButton(button);
-      button.addEventListener("click", function () { applyTheme(button.getAttribute("data-theme-set")); });
-    });
-    all("[data-density-set]").forEach(function (button) {
-      button.addEventListener("click", function () {
-        var value = button.getAttribute("data-density-set");
-        if (value === "standard") delete document.documentElement.dataset.density;
-        else document.documentElement.dataset.density = value;
-        all("[data-density-set]").forEach(function (item) {
-          item.setAttribute("aria-pressed", item === button ? "true" : "false");
-        });
-      });
-    });
+  /* Dialogs & drawers ----------------------------------------------------- */
+  function openDialog(target) {
+    const dialog = typeof target === "string" ? qs(target) : target;
+    if (dialog && typeof dialog.showModal === "function" && !dialog.open) dialog.showModal();
   }
-  function syncThemeButton(button) {
-    var terminal = document.documentElement.dataset.theme === "terminal";
-    if (button.hasAttribute("data-theme-set")) {
-      button.setAttribute("aria-pressed", button.getAttribute("data-theme-set") === (terminal ? "terminal" : "paper") ? "true" : "false");
-      return;
-    }
-    button.setAttribute("aria-pressed", terminal ? "true" : "false");
-    var label = button.getAttribute("data-theme-label") || "主题";
-    button.setAttribute("aria-label", label + (terminal ? "：切换为纸面" : "：切换为终端"));
+  function closeDialog(target) {
+    const dialog = typeof target === "string" ? qs(target) : target;
+    if (dialog && dialog.open) dialog.close();
   }
-
-  /* --------------------------------------------------------------- dialog */
-  function initDialogs() {
-    all("[data-dialog-open]").forEach(function (trigger) {
-      trigger.addEventListener("click", function () {
-        var dialog = document.getElementById(trigger.getAttribute("data-dialog-open"));
-        if (!dialog || typeof dialog.showModal !== "function") return;
-        dialog.__dndlReturn = trigger;
-        dialog.showModal();
-      });
+  function bindDialogs() {
+    document.addEventListener("click", (event) => {
+      const opener = event.target.closest("[data-dndl-dialog-open]");
+      if (opener) {
+        openDialog(opener.getAttribute("data-dndl-dialog-open"));
+        return;
+      }
+      const closer = event.target.closest("[data-dndl-dialog-close]");
+      if (closer) {
+        const dialog = closer.closest("dialog");
+        if (dialog) closeDialog(dialog);
+      }
     });
-    all("dialog").forEach(function (dialog) {
-      all("[data-dialog-close]", dialog).forEach(function (button) {
-        button.addEventListener("click", function () { dialog.close(); });
+    qsa("dialog.dndl-dialog, dialog.dndl-drawer").forEach((dialog) => {
+      dialog.addEventListener("click", (event) => {
+        if (event.target === dialog) closeDialog(dialog);
       });
-      dialog.addEventListener("close", function () {
-        if (dialog.__dndlReturn && document.contains(dialog.__dndlReturn)) {
-          dialog.__dndlReturn.focus();
+      dialog.addEventListener("close", () => {
+        const returnTo = dialog.getAttribute("data-return");
+        if (returnTo) {
+          const el = qs(returnTo);
+          if (el) el.focus();
         }
-        dialog.__dndlReturn = null;
       });
-      dialog.addEventListener("click", function (event) {
-        if (event.target !== dialog) return;
-        var rect = dialog.getBoundingClientRect();
-        var inside = event.clientX >= rect.left && event.clientX <= rect.right &&
-                     event.clientY >= rect.top && event.clientY <= rect.bottom;
-        if (!inside) dialog.close();
+      qsa("a[href]", dialog).forEach((a) => {
+        a.addEventListener("click", () => closeDialog(dialog));
+      });
+    });
+    qsa("[data-dndl-drawer-open]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const dialog = qs(btn.getAttribute("data-dndl-drawer-open"));
+        if (dialog) openDialog(dialog);
       });
     });
   }
 
-  /* ----------------------------------------------------------------- tabs */
-  function initTabs() {
-    all("[data-tabs]").forEach(function (group) {
-      var tabs = all('[role="tab"]', group);
-      var panels = all('[role="tabpanel"]', group);
+  /* Menus ----------------------------------------------------------------- */
+  function closeMenus(except) {
+    qsa("[data-dndl-menu]").forEach((menu) => {
+      if (menu !== except) {
+        menu.hidden = true;
+        const toggle = qs('[data-dndl-menu-toggle="' + menu.id + '"]');
+        if (toggle) toggle.setAttribute("aria-expanded", "false");
+      }
+    });
+  }
+  function bindMenus() {
+    qsa("[data-dndl-menu-toggle]").forEach((toggle) => {
+      const menu = document.getElementById(toggle.getAttribute("data-dndl-menu-toggle"));
+      if (!menu) return;
+      toggle.setAttribute("aria-controls", menu.id);
+      toggle.setAttribute("aria-expanded", "false");
+      menu.hidden = true;
+      toggle.addEventListener("click", (event) => {
+        event.stopPropagation();
+        const willOpen = menu.hidden;
+        closeMenus(menu);
+        menu.hidden = !willOpen;
+        toggle.setAttribute("aria-expanded", String(willOpen));
+        if (willOpen) {
+          const first = menu.querySelector(".dndl-menu__item");
+          if (first) first.focus();
+        }
+      });
+      menu.addEventListener("keydown", (event) => {
+        const items = qsa(".dndl-menu__item", menu);
+        const index = items.indexOf(document.activeElement);
+        if (event.key === "ArrowDown") {
+          event.preventDefault();
+          items[(index + 1) % items.length]?.focus();
+        } else if (event.key === "ArrowUp") {
+          event.preventDefault();
+          items[(index - 1 + items.length) % items.length]?.focus();
+        } else if (event.key === "Escape") {
+          event.preventDefault();
+          menu.hidden = true;
+          toggle.setAttribute("aria-expanded", "false");
+          toggle.focus();
+        }
+      });
+      menu.addEventListener("click", (event) => {
+        if (event.target.closest(".dndl-menu__item")) {
+          menu.hidden = true;
+          toggle.setAttribute("aria-expanded", "false");
+        }
+      });
+    });
+    document.addEventListener("click", (event) => {
+      if (!event.target.closest(".dndl-menu-wrap")) closeMenus();
+    });
+  }
+
+  /* Tabs ------------------------------------------------------------------ */
+  function bindTabs() {
+    qsa("[data-dndl-tabs]").forEach((root) => {
+      const tabs = qsa('[role="tab"]', root);
+      const panels = tabs.map((tab) => document.getElementById(tab.getAttribute("aria-controls"))).filter(Boolean);
       if (!tabs.length) return;
       function select(tab, focus) {
-        tabs.forEach(function (item) {
-          var active = item === tab;
-          item.setAttribute("aria-selected", active ? "true" : "false");
-          item.tabIndex = active ? 0 : -1;
-          var panel = document.getElementById(item.getAttribute("aria-controls"));
+        tabs.forEach((t) => {
+          const active = t === tab;
+          t.setAttribute("aria-selected", String(active));
+          t.tabIndex = active ? 0 : -1;
+          const panel = document.getElementById(t.getAttribute("aria-controls"));
           if (panel) panel.hidden = !active;
         });
         if (focus) tab.focus();
       }
-      tabs.forEach(function (tab, index) {
-        tab.addEventListener("click", function () { select(tab, false); });
-        tab.addEventListener("keydown", function (event) {
-          var next = null;
+      tabs.forEach((tab, index) => {
+        tab.addEventListener("click", () => select(tab, false));
+        tab.addEventListener("keydown", (event) => {
+          let next = null;
           if (event.key === "ArrowRight") next = tabs[(index + 1) % tabs.length];
-          if (event.key === "ArrowLeft") next = tabs[(index - 1 + tabs.length) % tabs.length];
-          if (event.key === "Home") next = tabs[0];
-          if (event.key === "End") next = tabs[tabs.length - 1];
-          if (next) { event.preventDefault(); select(next, true); }
+          else if (event.key === "ArrowLeft") next = tabs[(index - 1 + tabs.length) % tabs.length];
+          else if (event.key === "Home") next = tabs[0];
+          else if (event.key === "End") next = tabs[tabs.length - 1];
+          if (next) {
+            event.preventDefault();
+            select(next, true);
+          }
         });
       });
-      select(tabs.filter(function (tab) { return tab.getAttribute("aria-selected") === "true"; })[0] || tabs[0], false);
-      if (panels.length) panels.forEach(function (panel) { panel.setAttribute("role", "tabpanel"); });
+      const initial = tabs.find((t) => t.getAttribute("aria-selected") === "true") || tabs[0];
+      panels.forEach((p) => (p.hidden = p.id !== initial.getAttribute("aria-controls")));
+      select(initial, false);
     });
   }
 
-  /* ----------------------------------------------------------------- menu */
-  function initMenus() {
-    var open = null;
-    function closeMenu() {
-      if (!open) return;
-      open.menu.hidden = true;
-      open.trigger.setAttribute("aria-expanded", "false");
-      open = null;
+  /* Segmented controls ---------------------------------------------------- */
+  function bindSegments() {
+    qsa("[data-dndl-seg]").forEach((root) => {
+      const buttons = qsa("button", root);
+      buttons.forEach((button) => {
+        button.addEventListener("click", () => {
+          buttons.forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
+          root.dispatchEvent(new CustomEvent("dndl:segment", { bubbles: true, detail: { value: button.dataset.value || button.textContent.trim() } }));
+        });
+      });
+    });
+  }
+
+  /* Copy ------------------------------------------------------------------ */
+  async function copyText(text) {
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+        return true;
+      }
+    } catch (_) { /* fall through to legacy path */ }
+    const helper = document.createElement("textarea");
+    helper.value = text;
+    helper.setAttribute("readonly", "");
+    helper.style.position = "fixed";
+    helper.style.opacity = "0";
+    document.body.appendChild(helper);
+    helper.select();
+    let ok = false;
+    try { ok = document.execCommand("copy"); } catch (_) { ok = false; }
+    helper.remove();
+    return ok;
+  }
+  function bindCopy() {
+    document.addEventListener("click", async (event) => {
+      const button = event.target.closest("[data-dndl-copy]");
+      if (!button) return;
+      const selector = button.getAttribute("data-dndl-copy");
+      const source = selector ? qs(selector) : null;
+      const text = source ? source.textContent : button.getAttribute("data-copy-text") || "";
+      const ok = await copyText(text);
+      const label = button.getAttribute("data-copy-label") || "复制";
+      if (ok) {
+        button.setAttribute("data-copied", "true");
+        toast({ title: "已复制", message: button.getAttribute("data-copy-subject") || label, type: "success" });
+        window.setTimeout(() => button.removeAttribute("data-copied"), 1600);
+      } else {
+        toast({ title: "复制失败", message: "当前浏览器不允许访问剪贴板，请手动选择文本。", type: "error" });
+      }
+    });
+  }
+
+  /* Catalog filter -------------------------------------------------------- */
+  function bindFilters() {
+    const catButtons = qsa("[data-filter-cat]");
+    let activeCat = "all";
+    let applyAll = null;
+    qsa("[data-dndl-filter]").forEach((input) => {
+      const scope = input.getAttribute("data-dndl-filter") ? qs(input.getAttribute("data-dndl-filter")) : document;
+      const items = scope ? qsa("[data-filter-item]", scope) : [];
+      const count = qs("[data-filter-count]");
+      const empty = qs("[data-filter-empty]");
+      if (!items.length) return;
+      function apply() {
+        const query = input.value.trim().toLowerCase();
+        let shown = 0;
+        items.forEach((item) => {
+          const haystack = (item.getAttribute("data-filter-text") || item.textContent || "").toLowerCase();
+          const cats = (item.getAttribute("data-cat") || "").split(/\s+/).filter(Boolean);
+          const queryOk = !query || query.split(/\s+/).every((part) => haystack.includes(part));
+          const catOk = activeCat === "all" || cats.includes(activeCat);
+          const match = queryOk && catOk;
+          item.hidden = !match;
+          if (match) shown += 1;
+        });
+        if (count) count.textContent = String(shown);
+        if (empty) empty.hidden = shown !== 0;
+      }
+      input.addEventListener("input", apply);
+      applyAll = apply;
+      apply();
+    });
+    if (catButtons.length && applyAll) {
+      catButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          catButtons.forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
+          activeCat = button.getAttribute("data-filter-cat") || "all";
+          applyAll();
+        });
+      });
     }
-    all("[data-menu-trigger]").forEach(function (trigger) {
-      var id = trigger.getAttribute("data-menu-trigger");
-      var menu = document.getElementById(id);
-      if (!menu) return;
-      trigger.setAttribute("aria-expanded", "false");
-      trigger.setAttribute("aria-haspopup", "true");
-      trigger.addEventListener("click", function (event) {
-        event.stopPropagation();
-        var isOpen = open && open.menu === menu;
-        closeMenu();
-        if (!isOpen) {
-          menu.hidden = false;
-          trigger.setAttribute("aria-expanded", "true");
-          open = { trigger: trigger, menu: menu };
-          var first = menu.querySelector("[role=menuitem], button");
-          if (first) first.focus();
-        }
-      });
-    });
-    document.addEventListener("click", function (event) {
-      if (open && !open.menu.contains(event.target) && !open.trigger.contains(event.target)) closeMenu();
-    });
-    document.addEventListener("keydown", function (event) {
-      if (event.key === "Escape" && open) {
-        var trigger = open.trigger;
-        closeMenu();
-        trigger.focus();
-      }
-    });
   }
 
-  /* -------------------------------------------------------- inline expand */
-  function initExpand() {
-    all("[data-expand-trigger]").forEach(function (trigger) {
-      var id = trigger.getAttribute("aria-controls");
-      var panel = id ? document.getElementById(id) : null;
-      if (!panel) return;
-      var inner = panel.querySelector(".d3-expand__inner");
-      function setOpen(open, focus) {
-        panel.classList.toggle("is-open", open);
-        trigger.setAttribute("aria-expanded", open ? "true" : "false");
-        if (inner) {
-          if (open) inner.removeAttribute("inert");
-          else inner.setAttribute("inert", "");
+  /* Toast triggers and demo forms ---------------------------------------- */
+  function bindToastTriggers() {
+    document.addEventListener("click", (event) => {
+      const trigger = event.target.closest("[data-dndl-toast]");
+      if (!trigger) return;
+      event.preventDefault();
+      toast({
+        title: trigger.getAttribute("data-toast-title") || "提示",
+        message: trigger.getAttribute("data-toast-message") || "",
+        type: trigger.getAttribute("data-toast-type") || ""
+      });
+    });
+  }
+  function bindDemoForms() {
+    qsa("form[data-dndl-demo-form]").forEach((form) => {
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        if (!form.checkValidity()) {
+          form.reportValidity();
+          return;
         }
-        if (open && focus) {
-          var heading = panel.querySelector("h3, h4, [tabindex]");
-          if (heading) heading.focus();
-        }
-      }
-      setOpen(trigger.getAttribute("aria-expanded") === "true", false);
-      trigger.addEventListener("click", function () {
-        var willOpen = !panel.classList.contains("is-open");
-        var group = trigger.closest("[data-expand-group]");
-        if (willOpen && group) {
-          all("[data-expand-trigger]", group).forEach(function (other) {
-            if (other !== trigger && other.getAttribute("aria-expanded") === "true") other.click();
-          });
-        }
-        setOpen(willOpen, willOpen);
+        toast({ title: "已提交", message: "本地演示表单，未发送任何数据。", type: "success" });
+        form.reset();
       });
     });
   }
 
-  /* -------------------------------------------------------- range outputs */
-  function initRanges() {
-    all("[data-range]").forEach(function (input) {
-      var output = document.getElementById(input.getAttribute("data-range"));
-      if (!output) return;
-      function sync() { output.textContent = input.value; }
-      input.addEventListener("input", sync);
-      sync();
-    });
-  }
 
-  /* ------------------------------------------------------------- parallax */
-  function initDepth() {
-    all("[data-depth-root]").forEach(function (root) {
-      var layers = all("[data-depth]", root);
-      if (!layers.length) return;
-      var frame = null;
-      var max = parseFloat(root.getAttribute("data-depth-max") || "10");
-      function reset() {
-        root.classList.add("is-resetting");
-        layers.forEach(function (layer) { layer.style.transform = ""; });
-        window.setTimeout(function () { root.classList.remove("is-resetting"); }, 320);
-      }
-      function onMove(event) {
-        if (!finePointer.matches || reduceMotion.matches) return;
-        if (frame) return;
-        frame = window.requestAnimationFrame(function () {
-          frame = null;
-          var rect = root.getBoundingClientRect();
-          var nx = ((event.clientX - rect.left) / rect.width - 0.5) * 2;
-          var ny = ((event.clientY - rect.top) / rect.height - 0.5) * 2;
-          layers.forEach(function (layer) {
-            var depth = parseFloat(layer.getAttribute("data-depth") || "1");
-            layer.style.transform = "translate3d(" + (-nx * max * depth).toFixed(2) + "px," + (-ny * max * depth).toFixed(2) + "px,0)";
-          });
+  /* Live form summary ----------------------------------------------------- */
+  function bindFormReview() {
+    qsa("form[data-dndl-review]").forEach((form) => {
+      const apply = () => {
+        qsa("[data-review-field]", form).forEach((out) => {
+          const field = form.elements[out.getAttribute("data-review-field")];
+          if (!field) return;
+          const value = field.tagName === "SELECT" ? field.options[field.selectedIndex]?.textContent : field.value;
+          out.textContent = value && value.trim() ? value : "未填写";
         });
-      }
-      root.addEventListener("pointermove", onMove);
-      root.addEventListener("pointerleave", reset);
-      finePointer.addEventListener("change", function () { if (!finePointer.matches) reset(); });
-      reduceMotion.addEventListener("change", function () { if (reduceMotion.matches) reset(); });
+      };
+      form.addEventListener("input", apply);
+      form.addEventListener("change", apply);
+      form.addEventListener("reset", () => window.setTimeout(apply, 0));
+      apply();
     });
   }
 
-  /* ------------------------------------------------------------ tilt cards */
-  function initTilt() {
-    all("[data-tilt]").forEach(function (element) {
-      var frame = null;
-      element.addEventListener("pointermove", function (event) {
-        if (!finePointer.matches || reduceMotion.matches) return;
-        if (frame) return;
-        frame = window.requestAnimationFrame(function () {
-          frame = null;
-          var rect = element.getBoundingClientRect();
-          var rx = ((event.clientY - rect.top) / rect.height - 0.5) * -5;
-          var ry = ((event.clientX - rect.left) / rect.width - 0.5) * 5;
-          element.style.transform = "perspective(900px) rotateX(" + rx.toFixed(2) + "deg) rotateY(" + ry.toFixed(2) + "deg)";
-        });
+  /* Document nav highlight ------------------------------------------------ */
+  function bindDocNav() {
+    const nav = qs(".dndl-doc-nav");
+    if (!nav || !("IntersectionObserver" in window)) return;
+    const links = qsa('a[href^="#"]', nav);
+    const targets = links.map((a) => document.getElementById(a.getAttribute("href").slice(1))).filter(Boolean);
+    if (!targets.length) return;
+    const visible = new Map();
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) visible.set(entry.target.id, entry.boundingClientRect.top);
+        else visible.delete(entry.target.id);
       });
-      element.addEventListener("pointerleave", function () {
-        element.style.transform = "";
+      if (!visible.size) return;
+      const topId = Array.from(visible.entries()).sort((a, b) => a[1] - b[1])[0][0];
+      links.forEach((a) => {
+        if (a.getAttribute("href") === "#" + topId) a.setAttribute("aria-current", "true");
+        else a.removeAttribute("aria-current");
       });
-    });
+    }, { rootMargin: "-96px 0px -62% 0px", threshold: 0 });
+    targets.forEach((target) => observer.observe(target));
   }
 
-  /* --------------------------------------------------------------- helpers */
-  function initYear() {
-    all("[data-year]").forEach(function (element) { element.textContent = String(new Date().getFullYear()); });
+  /* Refresh buttons ------------------------------------------------------- */
+  function bindRefresh() {
+    qsa("[data-dndl-refresh]").forEach((button) => {
+      button.addEventListener("click", () => {
+        const label = button.querySelector("[data-refresh-label]");
+        const previous = label ? label.textContent : "";
+        button.disabled = true;
+        button.classList.add("is-loading");
+        window.setTimeout(() => {
+          button.disabled = false;
+          button.classList.remove("is-loading");
+          if (label) label.textContent = "已更新";
+          toast({ title: "数据已刷新", message: "本地演示未连接数据源，状态为模拟反馈。", type: "success" });
+          window.setTimeout(() => { if (label) label.textContent = previous; }, 1800);
+        }, 700);
+      });
+    });
   }
 
   function init() {
-    initTheme();
-    initDialogs();
-    initTabs();
-    initMenus();
-    initExpand();
-    initRanges();
-    initDepth();
-    initTilt();
-    initYear();
-    document.documentElement.classList.add("d3-ready");
+    bindDialogs();
+    bindMenus();
+    bindTabs();
+    bindSegments();
+    bindCopy();
+    bindFilters();
+    bindDocNav();
+    bindRefresh();
+    bindToastTriggers();
+    bindDemoForms();
+    bindFormReview();
   }
 
+  window.DNDL = { toast, openDialog, closeDialog, copy: copyText };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
-
-  window.DNDL = {
-    init: init,
-    version: "3.0.0",
-    tokens: {
-      get: function (name) { return getComputedStyle(document.documentElement).getPropertyValue("--d3-" + name).trim(); }
-    }
-  };
 })();

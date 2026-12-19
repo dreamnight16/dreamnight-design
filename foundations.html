@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>视觉基础 · DNDL 4.0</title>
+  <meta name="description" content="DNDL 4.0 视觉基础：设计立场、纸面与墨面、色彩角色、三字体排版系统、几何、间距布局、动效、Tokens 与无障碍。">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="dndl.css">
+  <link rel="stylesheet" href="docs.css">
+  <script src="js/dndl.js" defer></script>
+</head>
+<body>
+<a class="dndl-skip-link" href="#main">跳到主要内容</a>
+<header class="dndl-topbar" data-surface="ink">
+  <a class="dndl-brand" href="index.html" aria-label="DNDL 4.0 首页">
+    <svg class="dndl-brand__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="1" y="1" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2"></rect><path d="M7 25 19 7h6L13 25H7Z" fill="var(--dndl-signal-fill)"></path><rect x="24" y="21" width="4" height="4" fill="currentColor"></rect></svg>
+    <span class="dndl-brand__name">DNDL<sup>4.0</sup></span>
+    <span class="dndl-brand__sub">Tactical Archive</span>
+  </a>
+  <nav class="dndl-nav" aria-label="主导航">
+    <a class="dndl-nav__link" href="index.html">概览</a>
+    <a class="dndl-nav__link" href="foundations.html" aria-current="page">基础</a>
+    <a class="dndl-nav__link" href="components.html">组件</a>
+    <a class="dndl-nav__link" href="templates.html">模板</a>
+  </nav>
+  <div class="dndl-topbar__tools">
+    <span class="dndl-topbar__rev">Rev 4.0 · Alpha</span>
+    <button class="dndl-btn dndl-btn--icon dndl-btn--ghost dndl-btn--sm dndl-nav-toggle" type="button" data-dndl-drawer-open="#mobile-menu" aria-label="打开导航菜单">
+      <svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-menu"></use></svg>
+    </button>
+  </div>
+</header>
+<dialog class="dndl-drawer" id="mobile-menu" aria-label="导航菜单">
+  <div class="dndl-drawer__head">
+    <span class="dndl-brand__name">DNDL<sup>4.0</sup></span>
+    <button class="dndl-btn dndl-btn--icon dndl-btn--ghost dndl-btn--sm" type="button" data-dndl-dialog-close aria-label="关闭导航菜单">
+      <svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-close"></use></svg>
+    </button>
+  </div>
+  <nav class="dndl-drawer__nav" aria-label="移动端导航">
+    <a href="index.html">概览</a>
+    <a href="foundations.html" aria-current="page">基础</a>
+    <a href="components.html">组件</a>
+    <a href="templates.html">模板</a>
+  </nav>
+  <div class="dndl-drawer__foot">DNDL 4.0 · Tactical Archive</div>
+</dialog>
+<main id="main">
+  <div class="dndl-tri" aria-hidden="true"><span></span><span></span><span></span></div>
+  <section class="dndl-page-head">
+    <div class="dndl-container dndl-page-head__layout">
+      <div class="dndl-page-head__title">
+        <div class="dndl-cluster">
+          <span class="dndl-kicker">Foundations</span>
+          <span class="dndl-label">Rev 4.0 / 2026</span>
+        </div>
+        <h1 class="dndl-title dndl-title--xl">视觉基础</h1>
+        <p class="dndl-lede dndl-page-head__lede">以《明日方舟：终末地》的工业视觉语言为主干：纸面与墨面、单一黄色信号、切角只给可点对象、Saira 宽体压中文黑体。数值在 tokens.css，实现在 dndl.css，规则在 SPEC.md。</p>
+      </div>
+      <div class="dndl-page-head__index" aria-hidden="true">01</div>
+      <dl class="dndl-page-head__meta">
+        <div><dt>Version</dt><dd>4.0.0-alpha.1</dd></div>
+        <div><dt>Surfaces</dt><dd>Paper + Ink</dd></div>
+        <div><dt>Fonts</dt><dd>Saira / Noto Sans SC / IBM Plex Mono</dd></div>
+        <div><dt>Grid</dt><dd>12 col / 1440 max</dd></div>
+        <div><dt>Updated</dt><dd>2026-12-19</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <div class="dndl-container dndl-section">
+    <div class="dndl-doc-layout">
+      <nav class="dndl-doc-nav" aria-label="本页目录">
+        <div class="dndl-doc-nav__label">On this page</div>
+        <a href="#position">01 设计立场</a>
+        <a href="#color">02 色彩与表面</a>
+        <a href="#type">03 字体与排版</a>
+        <a href="#geometry">04 几何与标记</a>
+        <a href="#space">05 间距与布局</a>
+        <a href="#motion">06 动效</a>
+        <a href="#tokens">07 Tokens</a>
+        <a href="#accessibility">08 无障碍</a>
+      </nav>
+      <div class="dndl-doc-body">
+
+        <section class="dndl-doc-section" id="position">
+          <div class="dndl-doc-section__head">
+            <h2 class="dndl-doc-section__title">01 · 设计立场</h2>
+            <span class="dndl-label">Position</span>
+          </div>
+          <div class="dndl-doc-stack">
+            <p class="dndl-doc-lead">DNDL 4.0 只有一个视觉来源：明日方舟系列的现代工业界面语言，以《终末地》的终端设计为主要表现。DNDL 2.0 与 3.0 不再作为继承基础，旧规范归档在 archive/dndl-3.0。</p>
+            <div class="dndl-doc-grid-3">
+              <article class="dndl-card">
+                <div class="dndl-card__top"><span class="dndl-kicker">01</span></div>
+                <h3 class="dndl-card__title">信息先于装饰</h3>
+                <p class="dndl-card__text">层级由内容重要性决定。编号、标记、分割线只在帮助定位、分组或提示状态时出现。</p>
+              </article>
+              <article class="dndl-card">
+                <div class="dndl-card__top"><span class="dndl-kicker">02</span></div>
+                <h3 class="dndl-card__title">几何区分对象</h3>
+                <p class="dndl-card__text">内容板保持直角；切角只留给可点击、可操作的对象。黄色只作填充，不当正文色、不做渐变与发光。</p>
+              </article>
+              <article class="dndl-card">
+                <div class="dndl-card__top"><span class="dndl-kicker">03</span></div>
+                <h3 class="dndl-card__title">动效只解释状态</h3>
+                <p class="dndl-card__text">短促、机械、无回弹。悬停、展开、切换、校验各有固定时长；减弱动效偏好下退化为即时切换。</p>
+              </article>
+            </div>
+            <div class="dndl-note dndl-note--warning">
+              <svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-alert"></use></svg>
+              <div class="dndl-note__body">
+                <span class="dndl-note__title">不做的事</span>
+                不把风格理解成配色加装饰的堆砌；不把普通后台套工业风外壳；不使用游戏解包素材、官方商标或受限字体；不为了通用性稀释参考实现的完成度。
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="dndl-doc-section" id="color">
+          <div class="dndl-doc-section__head">
+            <h2 class="dndl-doc-section__title">02 · 色彩与表面</h2>
+            <span class="dndl-label">Color &amp; Surface</span>
+          </div>
+          <div class="dndl-doc-stack">
+            <p class="dndl-body">色彩按角色命名，不按色相命名。同一组角色在纸面与墨面给出不同明度值，组件实现完全相同。页面默认纸面；墨面用于命令栏、封面、强调区块与深色工作台。</p>
+            <div class="dndl-doc-grid-2">
+              <div class="dndl-panel">
+                <div class="dndl-panel__head"><span class="dndl-panel__title">纸面 / Paper</span><span class="dndl-panel__meta">Default</span></div>
+                <div class="dndl-panel__body">
+                  <div class="dndl-cluster">
+                    <span class="dndl-tag dndl-tag--signal">Signal</span>
+                    <span class="dndl-tag dndl-tag--solid">Solid</span>
+                    <span class="dndl-tag dndl-tag--warning">Warning</span>
+                    <span class="dndl-tag dndl-tag--danger">Danger</span>
+                  </div>
+                  <dl class="dndl-kv dndl-kv--mono" style="margin-top: var(--dndl-space-4)">
+                    <div><dt>画布</dt><dd>#f4f4f2</dd></div>
+                    <div><dt>表面</dt><dd>#ffffff</dd></div>
+                    <div><dt>主文字</dt><dd>#161616</dd></div>
+                    <div><dt>次文字</dt><dd>#5c5c5c</dd></div>
+                    <div><dt>线条</dt><dd>#d9d9d6</dd></div>
+                  </dl>
+                </div>
+              </div>
+              <div class="dndl-panel" data-surface="ink">
+                <div class="dndl-panel__head"><span class="dndl-panel__title">墨面 / Ink</span><span class="dndl-panel__meta">data-surface="ink"</span></div>
+                <div class="dndl-panel__body">
+                  <div class="dndl-cluster">
+                    <span class="dndl-tag dndl-tag--signal">Signal</span>
+                    <span class="dndl-tag dndl-tag--solid">Solid</span>
+                    <span class="dndl-tag dndl-tag--warning">Warning</span>
+                    <span class="dndl-tag dndl-tag--danger">Danger</span>
+                  </div>
+                  <dl class="dndl-kv dndl-kv--mono" style="margin-top: var(--dndl-space-4)">
+                    <div><dt>画布</dt><dd>#191919</dd></div>
+                    <div><dt>表面</dt><dd>#222222</dd></div>
+                    <div><dt>主文字</dt><dd>#ededed</dd></div>
+                    <div><dt>次文字</dt><dd>#a3a3a3</dd></div>
+                    <div><dt>线条</dt><dd>#353535</dd></div>
+                  </dl>
+                </div>
+              </div>
+            </div>
+            <div class="dndl-label">明度与线条角色</div>
+            <div class="swatch-grid">
+              <div class="swatch"><div class="swatch__chip chip-canvas"></div><div class="swatch__meta"><span class="swatch__name">画布</span><span class="swatch__token">--dndl-canvas</span><span class="swatch__value">#F4F4F2</span></div></div>
+              <div class="swatch"><div class="swatch__chip chip-surface"></div><div class="swatch__meta"><span class="swatch__name">表面</span><span class="swatch__token">--dndl-surface</span><span class="swatch__value">#FFFFFF</span></div></div>
+              <div class="swatch"><div class="swatch__chip chip-sunken"></div><div class="swatch__meta"><span class="swatch__name">下沉面</span><span class="swatch__token">--dndl-surface-sunken</span><span class="swatch__value">#E4E4E0</span></div></div>
+              <div class="swatch"><div class="swatch__chip chip-ink"></div><div class="swatch__meta"><span class="swatch__name">主文字</span><span class="swatch__token">--dndl-ink</span><span class="swatch__value">#161616</span></div></div>
+              <div class="swatch"><div class="swatch__chip chip-ink-secondary"></div><div class="swatch__meta"><span class="swatch__name">次文字</span><span class="swatch__token">--dndl-ink-secondary</span><span class="swatch__value">#5C5C5C</span></div></div>
+              <div class="swatch"><div class="swatch__chip chip-line"></div><div class="swatch__meta"><span class="swatch__name">线条</span><span class="swatch__token">--dndl-line</span><span class="swatch__value">#D9D9D6</span></div></div>
+              <div class="swatch"><div class="swatch__chip chip-line-strong"></div><div class="swatch__meta"><span class="swatch__name">强线条</span><span class="swatch__token">--dndl-line-strong</span><span class="swatch__value">#161616</span></div></div>
+              <div class="swatch"><div class="swatch__chip chip-signal-soft"></div><div class="swatch__meta"><span class="swatch__name">弱信号</span><span class="swatch__token">--dndl-signal-soft</span><span class="swatch__value">#E4E4E0</span></div></div>
+            </div>
+            <div class="dndl-label">常量强调色（两种表面相同）</div>
+            <div class="swatch-grid">
+              <div class="swatch"><div class="swatch__chip chip-yellow"></div><div class="swatch__meta"><span class="swatch__name">信号黄</span><span class="swatch__token">--dndl-accent</span><span class="swatch__value">#FFFA00<br>只作填充</span></div></div>
+              <div class="swatch"><div class="swatch__chip chip-red-fill"></div><div class="swatch__meta"><span class="swatch__name">危险红</span><span class="swatch__token">--dndl-red-fill</span><span class="swatch__value">#B3261E<br>仅删除与错误</span></div></div>
+              <div class="swatch"><div class="swatch__chip" style="background: var(--dndl-tri-a)"></div><div class="swatch__meta"><span class="swatch__name">三色条 · 品红</span><span class="swatch__token">--dndl-tri-a</span><span class="swatch__value">#FF00F0</span></div></div>
+              <div class="swatch"><div class="swatch__chip" style="background: var(--dndl-tri-c)"></div><div class="swatch__meta"><span class="swatch__name">三色条 · 薄荷</span><span class="swatch__token">--dndl-tri-c</span><span class="swatch__value">#00FFA2</span></div></div>
+            </div>
+            <div class="dndl-note">
+              <svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-info"></use></svg>
+              <div class="dndl-note__body">
+                <span class="dndl-note__title">信号色规则</span>
+                纸面上 --dndl-signal 就是墨色，强调靠黄色填充块；墨面上 --dndl-signal 变为黄色，靠对比压过邻近内容。三色条只出现在页面顶部与详情标题下，单屏不超过一处。
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="dndl-doc-section" id="type">
+          <div class="dndl-doc-section__head">
+            <h2 class="dndl-doc-section__title">03 · 字体与排版</h2>
+            <span class="dndl-label">Typography</span>
+          </div>
+          <div class="dndl-doc-stack">
+            <p class="dndl-body">三种字体角色：Saira 可变字体承担拉丁展示标题、编号与宽体字标（字宽轴 112–125%），Noto Sans SC 承担中文标题、正文与控件，IBM Plex Mono 承担技术信息、标签与数据。字体文件随固定层分发，不依赖在线服务。</p>
+            <div class="type-pair">
+              <div>
+                <div class="dndl-label">中文 / Noto Sans SC</div>
+                <div class="type-pair__word">明日方舟</div>
+              </div>
+              <div>
+                <div class="dndl-label">Latin / Saira 800 · 125%</div>
+                <div class="type-pair__word type-pair__word--latin">Endfield</div>
+              </div>
+            </div>
+            <div class="type-stack">
+              <div class="type-row"><div class="type-row__meta"><strong>Display</strong><span>Saira 800 / 125%</span><span>clamp 3–8rem / 0.95</span></div><div class="type-row__specimen"><div class="type-sample-display">Tactical<br><span class="dndl-wordmark--hollow">Archive</span></div></div></div>
+              <div class="type-row"><div class="type-row__meta"><strong>Title</strong><span>Noto Sans SC 800</span><span>clamp 2–2.5rem / 1.25</span></div><div class="type-row__specimen"><div class="type-sample-title">视觉基础</div></div></div>
+              <div class="type-row"><div class="type-row__meta"><strong>Heading</strong><span>Noto Sans SC 800</span><span>1.625rem / 1.25</span></div><div class="type-row__specimen"><div class="type-sample-h2">单一语法，两种表面</div></div></div>
+              <div class="type-row"><div class="type-row__meta"><strong>Body</strong><span>Noto Sans SC 400</span><span>0.9375rem / 1.85</span></div><div class="type-row__specimen"><p class="type-sample-body">正文默认每行 28–40 个汉字，行高 1.85。字号只有 12px 以上用于中文，11px 仅用于拉丁标签与编号。</p></div></div>
+              <div class="type-row"><div class="type-row__meta"><strong>Small</strong><span>Noto Sans SC 400</span><span>0.8125rem / 1.6</span></div><div class="type-row__specimen"><p class="type-sample-small">辅助文字用于补充限制、时间、来源。次要信息用 --dndl-ink-muted，不用浅灰配透明。</p></div></div>
+              <div class="type-row"><div class="type-row__meta"><strong>Label</strong><span>Saira 600 / 112%</span><span>0.6875rem / 0.14em</span></div><div class="type-row__specimen"><span class="type-sample-label">REVISION 4.0 / SURFACE · INK / 2026-12-19</span></div></div>
+              <div class="type-row"><div class="type-row__meta"><strong>Mono</strong><span>IBM Plex Mono 400</span><span>0.8125rem / 0.02em</span></div><div class="type-row__specimen"><span class="type-sample-mono">npm run build -- --mode production → ok</span></div></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="dndl-doc-section" id="geometry">
+          <div class="dndl-doc-section__head">
+            <h2 class="dndl-doc-section__title">04 · 几何与标记</h2>
+            <span class="dndl-label">Geometry</span>
+          </div>
+          <div class="dndl-doc-stack">
+            <p class="dndl-body">默认直角，线条只用 1px。切角是交互态的专属标记：小切角 7px 用于按钮，8px 用于输入类小件，26px 用于可点卡片，52px 用于强调区块。内容面板、表格、代码块保持直角。</p>
+            <div class="dndl-doc-grid-3">
+              <div class="dndl-panel dndl-panel--cut"><div class="dndl-panel__head"><span class="dndl-panel__title">内容面板</span><span class="dndl-panel__meta">Panel</span></div><div class="dndl-panel__body">左上角墨条标记主区块，面板本身直角。</div></div>
+              <div class="dndl-panel dndl-panel--selected"><div class="dndl-panel__head"><span class="dndl-panel__title">选中态</span><span class="dndl-panel__meta">Selected</span></div><div class="dndl-panel__body">边框加粗到墨色，加 1px 内描边，不用阴影和放大。</div></div>
+              <div class="dndl-panel" data-surface="ink"><div class="dndl-panel__head"><span class="dndl-panel__title">墨面面板</span><span class="dndl-panel__meta">Ink</span></div><div class="dndl-panel__body">同一组件在墨面自动切换 Token，不重写样式。</div></div>
+            </div>
+            <div class="dndl-cluster">
+              <button class="dndl-btn dndl-btn--primary" type="button">保存更改
+                <svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-arrow-right"></use></svg>
+              </button>
+              <button class="dndl-btn dndl-btn--signal" type="button">运行检查</button>
+              <button class="dndl-btn dndl-btn--outline" type="button">导出</button>
+              <span class="dndl-tag dndl-tag--signal">切角 = 可点</span>
+              <span class="dndl-tag">内容 = 直角</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="dndl-doc-section" id="space">
+          <div class="dndl-doc-section__head">
+            <h2 class="dndl-doc-section__title">05 · 间距与布局</h2>
+            <span class="dndl-label">Space &amp; Layout</span>
+          </div>
+          <div class="dndl-doc-stack">
+            <p class="dndl-body">间距以 4px 为基数共 13 级。容器最大宽度 1440px，页面边距 16px，宽屏 40px，12 列网格 32px 栏距。控件高度三档：32 / 40 / 48px，触控目标不小于 44px。间距只用 Token，不写一次性像素值。</p>
+            <div class="space-ruler" aria-label="间距 Token 对应值">
+              <div class="space-row"><span class="space-row__token">space-1</span><span class="space-row__size">4px</span><div class="space-row__track"><div class="space-row__bar space-row__bar--1"></div></div><span class="space-row__use">图标与文字间隙</span></div>
+              <div class="space-row"><span class="space-row__token">space-2</span><span class="space-row__size">8px</span><div class="space-row__track"><div class="space-row__bar space-row__bar--2"></div></div><span class="space-row__use">标签内边距</span></div>
+              <div class="space-row"><span class="space-row__token">space-3</span><span class="space-row__size">12px</span><div class="space-row__track"><div class="space-row__bar space-row__bar--3"></div></div><span class="space-row__use">紧凑控件组</span></div>
+              <div class="space-row"><span class="space-row__token">space-4</span><span class="space-row__size">16px</span><div class="space-row__track"><div class="space-row__bar space-row__bar--4"></div></div><span class="space-row__use">表单字段间隙</span></div>
+              <div class="space-row"><span class="space-row__token">space-5</span><span class="space-row__size">20px</span><div class="space-row__track"><div class="space-row__bar space-row__bar--5"></div></div><span class="space-row__use">面板内边距</span></div>
+              <div class="space-row"><span class="space-row__token">space-6</span><span class="space-row__size">24px</span><div class="space-row__track"><div class="space-row__bar space-row__bar--6"></div></div><span class="space-row__use">区块内间隙</span></div>
+              <div class="space-row"><span class="space-row__token">space-7</span><span class="space-row__size">32px</span><div class="space-row__track"><div class="space-row__bar space-row__bar--7"></div></div><span class="space-row__use">区块间距</span></div>
+              <div class="space-row"><span class="space-row__token">space-9</span><span class="space-row__size">48px</span><div class="space-row__track"><div class="space-row__bar space-row__bar--9"></div></div><span class="space-row__use">大区块留白</span></div>
+              <div class="space-row"><span class="space-row__token">space-10</span><span class="space-row__size">64px</span><div class="space-row__track"><div class="space-row__bar space-row__bar--10"></div></div><span class="space-row__use">章间距</span></div>
+              <div class="space-row"><span class="space-row__token">space-13</span><span class="space-row__size">128px</span><div class="space-row__track"><div class="space-row__bar space-row__bar--13"></div></div><span class="space-row__use">页面首尾留白</span></div>
+            </div>
+            <div class="dndl-label">12 列网格组合</div>
+            <div class="col-demo" aria-hidden="true">
+              <div class="col-demo__row"><div class="col-demo__cell col-demo__cell--a" style="grid-column: span 3">3 栏</div><div class="col-demo__cell col-demo__cell--b" style="grid-column: span 6">6 栏主内容</div><div class="col-demo__cell col-demo__cell--c" style="grid-column: span 3">3 栏</div></div>
+              <div class="col-demo__row"><div class="col-demo__cell col-demo__cell--d" style="grid-column: span 8">8 栏详情</div><div class="col-demo__cell col-demo__cell--e" style="grid-column: span 4">4 栏侧列</div></div>
+              <div class="col-demo__row"><div class="col-demo__cell col-demo__cell--e" style="grid-column: span 12">12 栏通栏</div></div>
+            </div>
+            <p class="dndl-small">宽屏内容按 12 栏对齐，栏宽随视口等比缩放。窄屏统一收为单列。</p>
+          </div>
+        </section>
+
+        <section class="dndl-doc-section" id="motion">
+          <div class="dndl-doc-section__head">
+            <h2 class="dndl-doc-section__title">06 · 动效</h2>
+            <span class="dndl-label">Motion</span>
+          </div>
+          <div class="dndl-doc-stack">
+            <p class="dndl-body">四档时长：即时反馈 100ms，悬停与状态色切换 200ms，展开与内容切换 280ms，抽屉与强调动作 360ms。缓动使用机械曲线（0.7, 0, 0.2, 1），不做回弹与弹性。</p>
+            <div class="dndl-doc-grid-2">
+              <div class="dndl-panel"><div class="dndl-panel__head"><span class="dndl-panel__title">快 / Fast</span><span class="dndl-panel__meta">100 ms</span></div><div class="dndl-panel__body"><p class="dndl-small">按下、即时状态、焦点切换。</p></div></div>
+              <div class="dndl-panel"><div class="dndl-panel__head"><span class="dndl-panel__title">标准 / Base</span><span class="dndl-panel__meta">280 ms</span></div><div class="dndl-panel__body"><p class="dndl-small">按钮擦入、菜单展开、标签切换。</p></div></div>
+            </div>
+            <table class="dndl-table">
+              <thead><tr><th>Token</th><th>值</th><th>用途</th></tr></thead>
+              <tbody>
+                <tr><td><code class="dndl-inline-code">--dndl-ease-mech</code></td><td>cubic-bezier(0.7, 0, 0.2, 1)</td><td>按钮擦入、悬停、状态切换</td></tr>
+                <tr><td><code class="dndl-inline-code">--dndl-ease-snap</code></td><td>cubic-bezier(0.16, 1, 0.3, 1)</td><td>弹窗、抽屉入场</td></tr>
+                <tr><td><code class="dndl-inline-code">--dndl-ease-out</code></td><td>cubic-bezier(0.2, 0.7, 0.1, 1)</td><td>颜色与透明度过渡</td></tr>
+              </tbody>
+            </table>
+            <p class="dndl-small">禁止弹性回弹。没有状态含义的动效一律删除。减弱动效偏好下全部时长降为 0.01ms，仅保留最终状态。</p>
+          </div>
+        </section>
+
+        <section class="dndl-doc-section" id="tokens">
+          <div class="dndl-doc-section__head">
+            <h2 class="dndl-doc-section__title">07 · Tokens</h2>
+            <span class="dndl-label">Design Tokens</span>
+          </div>
+          <div class="dndl-doc-stack">
+            <p class="dndl-body"><code class="dndl-inline-code">tokens.css</code> 是唯一数值来源。页面 CSS 只引用 <code class="dndl-inline-code">--dndl-*</code> 变量，不写十六进制颜色、不写一次性像素值。需要新增数值时先进入 Tokens，再在组件中使用。</p>
+            <table class="dndl-table">
+              <thead><tr><th>分组</th><th>Token 前缀</th><th>内容</th></tr></thead>
+              <tbody>
+                <tr><td>字体与字号</td><td><code class="dndl-inline-code">--dndl-font-*</code> <code class="dndl-inline-code">--dndl-fs-*</code></td><td>三种字体角色、字宽轴、五档字重、十七级字号与五档行高</td></tr>
+                <tr><td>表面与明度</td><td><code class="dndl-inline-code">--dndl-canvas</code> <code class="dndl-inline-code">--dndl-ink-*</code></td><td>纸面与墨面各自的画布、表面、文字与线条角色</td></tr>
+                <tr><td>功能色</td><td><code class="dndl-inline-code">--dndl-signal</code> <code class="dndl-inline-code">--dndl-danger</code></td><td>signal / success / warning / danger / info 与 soft 变体</td></tr>
+                <tr><td>常量强调色</td><td><code class="dndl-inline-code">--dndl-accent</code> <code class="dndl-inline-code">--dndl-red-fill</code></td><td>跨表面固定的信号黄、危险红、三色条与焦点环参数</td></tr>
+                <tr><td>间距与布局</td><td><code class="dndl-inline-code">--dndl-space-*</code> <code class="dndl-inline-code">--dndl-gutter*</code></td><td>4px 基数十三级间距，容器、边距、栏宽与网格参数</td></tr>
+                <tr><td>几何与控件</td><td><code class="dndl-inline-code">--dndl-cut-*</code> <code class="dndl-inline-code">--dndl-control-*</code></td><td>四档切角、三档控件高度、图标尺寸与触控目标</td></tr>
+                <tr><td>动效</td><td><code class="dndl-inline-code">--dndl-dur-*</code> <code class="dndl-inline-code">--dndl-ease-*</code></td><td>五档时长与四种机械缓动曲线</td></tr>
+                <tr><td>层级</td><td><code class="dndl-inline-code">--dndl-z-*</code></td><td>sticky / nav / overlay / dialog / toast / tooltip</td></tr>
+              </tbody>
+            </table>
+            <div class="dndl-code">
+              <div class="dndl-code__head">
+                <span>卡片 / CSS</span>
+                <button class="dndl-btn dndl-btn--sm" type="button" data-dndl-copy="#token-snippet" data-copy-label="复制" data-copy-subject="变量示例">
+                  <svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-copy"></use></svg>
+                  复制
+                </button>
+              </div>
+              <pre><code id="token-snippet"><span class="c">/* 页面只用语义角色，不绑定具体色值 */</span>
+<span class="k">background</span>: var(--dndl-surface);
+<span class="k">color</span>: var(--dndl-ink);
+<span class="k">border</span>: var(--dndl-border) solid var(--dndl-line);
+<span class="k">padding</span>: var(--dndl-space-6);
+<span class="k">font-size</span>: var(--dndl-fs-14);</code></pre>
+            </div>
+            <p class="dndl-small">行内代码使用 <code class="dndl-inline-code">.dndl-inline-code</code>；代码块固定墨底，不随主题反转。完整键表见 SPEC.md。</p>
+          </div>
+        </section>
+
+        <section class="dndl-doc-section" id="accessibility">
+          <div class="dndl-doc-section__head">
+            <h2 class="dndl-doc-section__title">08 · 无障碍</h2>
+            <span class="dndl-label">Accessibility</span>
+          </div>
+          <div class="dndl-doc-stack">
+            <p class="dndl-body">无障碍不是附加功能，是划线的一部分：焦点始终可见，弹层与菜单支持 Esc 关闭并归还焦点，状态同时用文字与形状表达，所有动效尊重减弱动效偏好。</p>
+            <table class="dndl-table">
+              <thead><tr><th>组合</th><th>对比度</th><th>AA 判定</th></tr></thead>
+              <tbody>
+                <tr><td>主文字 on 纸面</td><td>16.9 : 1</td><td>通过</td></tr>
+                <tr><td>次文字 on 纸面</td><td>6.4 : 1</td><td>通过</td></tr>
+                <tr><td>主文字 on 表面</td><td>18.1 : 1</td><td>通过</td></tr>
+                <tr><td>主文字 on 信号黄</td><td>17.2 : 1</td><td>通过</td></tr>
+                <tr><td>主文字 on 墨面</td><td>14.2 : 1</td><td>通过</td></tr>
+                <tr><td>次文字 on 墨面</td><td>5.1 : 1</td><td>通过</td></tr>
+              </tbody>
+            </table>
+            <ul class="dndl-prose">
+              <li>所有交互控件可 Tab 到达；焦点环 2px、偏移 2px，纸面用墨色，墨面用黄色。</li>
+              <li>状态不单靠颜色：运行中为空心方点，完成为实心方点，警告为黄底方块，失败为红色方点，都附带文字。</li>
+              <li>图标按钮必须提供 <code class="dndl-inline-code">aria-label</code>；装饰图形 <code class="dndl-inline-code">aria-hidden="true"</code>。</li>
+              <li>正文对比度不足的组合不得用于正文；黄色永不作为正文前景色，只做填充与线。</li>
+            </ul>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="dndl-footer" data-surface="ink">
+  <div class="dndl-container">
+    <div class="dndl-footer__grid">
+      <div>
+        <div class="dndl-footer__title">DNDL 4.0</div>
+        <p class="dndl-small">以《明日方舟：终末地》工业视觉语言为主干的通用软件设计系统。一套语法，纸面与墨面两种表面。</p>
+        <p class="dndl-label">DreamNight Design Language</p>
+      </div>
+      <div>
+        <div class="dndl-label">系统</div>
+        <div class="dndl-footer__links">
+          <a href="foundations.html">视觉基础</a>
+          <a href="components.html">组件库</a>
+          <a href="templates.html">页面模板</a>
+          <a href="archive/dndl-3.0/README.md">DNDL 3.0 归档</a>
+        </div>
+      </div>
+      <div>
+        <div class="dndl-label">规范与资源</div>
+        <div class="dndl-footer__links">
+          <a href="SPEC.md">设计规范 SPEC</a>
+          <a href="SKILL.md">AI Agent Skill</a>
+          <a href="THIRD-PARTY.md">研究来源与许可</a>
+          <a href="CHANGELOG.md">版本记录</a>
+        </div>
+      </div>
+    </div>
+    <div class="dndl-footer__bottom">
+      <span>DNDL 4.0 · 2026-12-19</span>
+      <span>MIT · 不含游戏素材与商标</span>
+      <span>Documentation built from the live pages</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

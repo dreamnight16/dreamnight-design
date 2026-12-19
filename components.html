@@ -1,0 +1,763 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>组件库 · DNDL 4.0</title>
+  <meta name="description" content="DNDL 4.0 组件库：按钮、表单、面板、数据展示、反馈与浮层的真实实现与交互状态。">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="dndl.css">
+  <link rel="stylesheet" href="docs.css">
+  <script src="js/dndl.js" defer></script>
+</head>
+<body>
+<a class="dndl-skip-link" href="#main">跳到主要内容</a>
+<header class="dndl-topbar" data-surface="ink">
+  <a class="dndl-brand" href="index.html" aria-label="DNDL 4.0 首页">
+    <svg class="dndl-brand__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="1" y="1" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2"></rect><path d="M7 25 19 7h6L13 25H7Z" fill="var(--dndl-signal-fill)"></path><rect x="24" y="21" width="4" height="4" fill="currentColor"></rect></svg>
+    <span class="dndl-brand__name">DNDL<sup>4.0</sup></span>
+    <span class="dndl-brand__sub">Tactical Archive</span>
+  </a>
+  <nav class="dndl-nav" aria-label="主导航">
+    <a class="dndl-nav__link" href="index.html">概览</a>
+    <a class="dndl-nav__link" href="foundations.html">基础</a>
+    <a class="dndl-nav__link" href="components.html" aria-current="page">组件</a>
+    <a class="dndl-nav__link" href="templates.html">模板</a>
+  </nav>
+  <div class="dndl-topbar__tools">
+    <span class="dndl-topbar__rev">Rev 4.0 · Alpha</span>
+    <button class="dndl-btn dndl-btn--icon dndl-btn--ghost dndl-btn--sm dndl-nav-toggle" type="button" data-dndl-drawer-open="#mobile-menu" aria-label="打开导航菜单">
+      <svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-menu"></use></svg>
+    </button>
+  </div>
+</header>
+<dialog class="dndl-drawer" id="mobile-menu" aria-label="导航菜单">
+  <div class="dndl-drawer__head">
+    <span class="dndl-brand__name">DNDL<sup>4.0</sup></span>
+    <button class="dndl-btn dndl-btn--icon dndl-btn--ghost dndl-btn--sm" type="button" data-dndl-dialog-close aria-label="关闭导航菜单">
+      <svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-close"></use></svg>
+    </button>
+  </div>
+  <nav class="dndl-drawer__nav" aria-label="移动端导航">
+    <a href="index.html">概览</a>
+    <a href="foundations.html">基础</a>
+    <a href="components.html" aria-current="page">组件</a>
+    <a href="templates.html">模板</a>
+  </nav>
+  <div class="dndl-drawer__foot">DNDL 4.0 · Tactical Archive</div>
+</dialog>
+<main id="main">
+  <div class="dndl-tri" aria-hidden="true"><span></span><span></span><span></span></div>
+  <section class="dndl-page-head">
+    <div class="dndl-container dndl-page-head__layout">
+      <div class="dndl-page-head__title">
+        <div class="dndl-cluster">
+          <span class="dndl-kicker dndl-kicker--signal">Components</span>
+          <span class="dndl-label">Rev 4.0 / 2026</span>
+        </div>
+        <h1 class="dndl-title dndl-title--xl">组件库</h1>
+        <p class="dndl-lede dndl-page-head__lede">固定层已经实现的组件与真实状态。每个示例都可以操作：展开、切换、校验、复制与关闭。</p>
+      </div>
+      <div class="dndl-page-head__index" aria-hidden="true">02</div>
+      <dl class="dndl-page-head__meta">
+        <div><dt>Version</dt><dd>4.0.0-alpha.1</dd></div>
+        <div><dt>Runtime</dt><dd>js/dndl.js · 原生，无依赖</dd></div>
+        <div><dt>Icons</dt><dd>40 symbols / assets/icons.svg</dd></div>
+        <div><dt>State</dt><dd>default / hover / focus / invalid / disabled</dd></div>
+        <div><dt>Updated</dt><dd>2026-12-19</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <div class="dndl-container dndl-section">
+    <div class="dndl-doc-layout">
+      <nav class="dndl-doc-nav" aria-label="本页目录">
+        <div class="dndl-doc-nav__label">On this page</div>
+        <a href="#buttons">01 按钮</a>
+        <a href="#forms">02 表单与输入</a>
+        <a href="#surfaces">03 面板与卡片</a>
+        <a href="#data">04 数据展示</a>
+        <a href="#navigation">05 标签页与折叠</a>
+        <a href="#feedback">06 反馈与状态</a>
+        <a href="#overlays">07 浮层</a>
+        <a href="#icons">08 图标</a>
+      </nav>
+      <div class="dndl-doc-body">
+
+        <section class="dndl-doc-section" id="buttons">
+          <div class="dndl-doc-section__head">
+            <h2 class="dndl-doc-section__title">01 · 按钮</h2>
+            <span class="dndl-label">Buttons</span>
+          </div>
+          <div class="dndl-doc-stack">
+            <p class="dndl-doc-lead">一个界面只保留一个主要按钮。其余操作在次要与描边之间选择，图标按钮必须带 <code class="dndl-inline-code">aria-label</code>。按钮文字使用动词，不使用确认 / 取消之外的模糊词。</p>
+            <div class="dndl-panel">
+              <div class="dndl-panel__body">
+                <div class="dndl-doc-stack">
+                  <div>
+                    <div class="demo-label">类型 / Variant</div>
+                    <div class="demo-row">
+                      <button class="dndl-btn dndl-btn--primary" type="button">保存更改
+                        <svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-arrow-right"></use></svg>
+                      </button>
+                      <button class="dndl-btn" type="button">预览</button>
+                      <button class="dndl-btn dndl-btn--outline" type="button">导出</button>
+                      <button class="dndl-btn dndl-btn--ghost" type="button">查看记录</button>
+                      <button class="dndl-btn dndl-btn--signal" type="button">运行检查</button>
+                      <button class="dndl-btn dndl-btn--danger" type="button">删除</button>
+                    </div>
+                  </div>
+                  <div>
+                    <div class="demo-label">尺寸 / Size</div>
+                    <div class="demo-row">
+                      <button class="dndl-btn dndl-btn--primary dndl-btn--sm" type="button">小号 28</button>
+                      <button class="dndl-btn dndl-btn--primary" type="button">默认 32</button>
+                      <button class="dndl-btn dndl-btn--primary dndl-btn--lg" type="button">大号 40</button>
+                      <button class="dndl-btn dndl-btn--outline dndl-btn--icon" type="button" aria-label="设置">
+                        <svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-settings"></use></svg>
+                      </button>
+                      <button class="dndl-btn dndl-btn--outline dndl-btn--icon" type="button" aria-label="刷新">
+                        <svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-refresh"></use></svg>
+                      </button>
+                    </div>
+                  </div>
+                  <div>
+                    <div class="demo-label">状态 / State</div>
+                    <div class="demo-row">
+                      <button class="dndl-btn dndl-btn--primary is-loading" type="button" aria-busy="true">提交中</button>
+                      <button class="dndl-btn" type="button" disabled>不可用</button>
+                      <button class="dndl-btn dndl-btn--danger" type="button" disabled>不可删除</button>
+                      <button class="dndl-btn dndl-btn--outline" type="button" data-dndl-copy="#btn-snippet" data-copy-label="复制" data-copy-subject="按钮示例">复制示例</button>
+                    </div>
+                  </div>
+                  <div class="demo-row">
+                    <button class="dndl-btn dndl-btn--primary dndl-btn--block" type="button">通栏按钮</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="dndl-code">
+              <div class="dndl-code__head"><span>按钮 / HTML</span></div>
+              <pre><code id="btn-snippet"><span class="c">&lt;!-- 主要操作：每个视图最多一个 --&gt;</span>
+&lt;button class="dndl-btn dndl-btn--primary" type="button"&gt;
+  保存更改
+  &lt;svg aria-hidden="true"&gt;&lt;use href="assets/icons.svg#i-arrow-right"&gt;&lt;/use&gt;&lt;/svg&gt;
+&lt;/button&gt;
+
+<span class="c">&lt;!-- 图标按钮必须提供无障碍名称 --&gt;</span>
+&lt;button class="dndl-btn dndl-btn--ghost dndl-btn--icon" aria-label="设置"&gt;…&lt;/button&gt;</code></pre>
+            </div>
+          </div>
+        </section>
+
+        <section class="dndl-doc-section" id="forms">
+          <div class="dndl-doc-section__head">
+            <h2 class="dndl-doc-section__title">02 · 表单与输入</h2>
+            <span class="dndl-label">Forms</span>
+          </div>
+          <div class="dndl-doc-stack">
+            <p class="dndl-doc-lead">标签在控件上方，帮助文字在下方，错误信息替换帮助文字并配图标与 <code class="dndl-inline-code">aria-invalid</code>。表单用原生校验，不写自定义提示层。</p>
+            <div class="form-demo-layout">
+              <div class="dndl-panel">
+                <div class="dndl-panel__head">
+                  <span class="dndl-panel__title">演示表单</span>
+                  <span class="dndl-panel__meta">本地提交 / 不发送数据</span>
+                </div>
+                <div class="dndl-panel__body">
+                  <form class="dndl-form" data-dndl-demo-form novalidate>
+                    <div class="dndl-form-grid">
+                      <div class="dndl-field">
+                        <div class="dndl-field__head">
+                          <label class="dndl-field__label" for="f-name">任务名称<span class="dndl-req" aria-hidden="true">*</span></label>
+                          <span class="dndl-field__opt">必填</span>
+                        </div>
+                        <input class="dndl-input" id="f-name" name="name" type="text" required placeholder="例如：数据同步检查" autocomplete="off">
+                        <p class="dndl-field__help">会在队列与日志中使用这个名称。</p>
+                      </div>
+                      <div class="dndl-field">
+                        <div class="dndl-field__head">
+                          <label class="dndl-field__label" for="f-owner">负责人</label>
+                        </div>
+                        <select class="dndl-select" id="f-owner" name="owner">
+                          <option value="">未指定</option>
+                          <option>林澈</option>
+                          <option>周遥</option>
+                          <option>值班队列</option>
+                        </select>
+                      </div>
+                      <div class="dndl-field">
+                        <div class="dndl-field__head">
+                          <label class="dndl-field__label" for="f-id">任务编号</label>
+                        </div>
+                        <div class="dndl-input-group">
+                          <span class="dndl-input-group__addon">TASK</span>
+                          <input class="dndl-input dndl-input--mono" id="f-id" name="id" type="text" value="0042" inputmode="numeric" pattern="[0-9]{4}" aria-describedby="f-id-help">
+                        </div>
+                        <p class="dndl-field__help" id="f-id-help">四位数字，提交后不可修改。</p>
+                      </div>
+                      <div class="dndl-field">
+                        <div class="dndl-field__head">
+                          <label class="dndl-field__label" for="f-email">通知邮箱</label>
+                        </div>
+                        <input class="dndl-input" id="f-email" name="email" type="email" placeholder="name@example.com" value="ops@" aria-invalid="true" aria-describedby="f-email-error">
+                        <p class="dndl-field__error" id="f-email-error">
+                          <svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-alert"></use></svg>
+                          缺少域名。
+                        </p>
+                      </div>
+                      <div class="dndl-field dndl-field--span">
+                        <div class="dndl-field__head">
+                          <label class="dndl-field__label" for="f-note">备注</label>
+                          <span class="dndl-field__opt">可选</span>
+                        </div>
+                        <textarea class="dndl-textarea" id="f-note" name="note" rows="3" placeholder="触发条件、依赖或回滚方式"></textarea>
+                      </div>
+                      <div class="dndl-field dndl-field--span">
+                        <div class="dndl-field__head"><span class="dndl-field__label">触发方式</span></div>
+                        <div class="dndl-seg" data-dndl-seg role="group" aria-label="触发方式">
+                          <button type="button" aria-pressed="true" data-value="manual">手动</button>
+                          <button type="button" aria-pressed="false" data-value="schedule">定时</button>
+                          <button type="button" aria-pressed="false" data-value="webhook">Webhook</button>
+                        </div>
+                      </div>
+                      <div class="dndl-field dndl-field--span">
+                        <label class="dndl-switch">
+                          <input type="checkbox" name="notify" checked>
+                          <span class="dndl-switch__text">任务失败时发送通知</span>
+                        </label>
+                      </div>
+                    </div>
+                    <div class="form-demo-actions">
+                      <button class="dndl-btn dndl-btn--primary" type="submit">提交表单</button>
+                      <button class="dndl-btn" type="reset">重置</button>
+                      <span class="demo-note">提交后只显示本地提示，不发送任何数据。</span>
+                    </div>
+                  </form>
+                </div>
+              </div>
+              <div class="dndl-doc-stack">
+                <div class="demo-label">输入状态 / Input state</div>
+                <div class="dndl-input-group">
+                  <svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-search"></use></svg>
+                  <input class="dndl-input" type="search" placeholder="搜索任务、节点或日志" aria-label="搜索示例">
+                </div>
+                <input class="dndl-input" type="text" value="不可编辑" disabled aria-label="禁用输入示例">
+                <div class="demo-label">选择控件 / Choice</div>
+                <label class="dndl-choice">
+                  <input class="dndl-check" type="checkbox" checked>
+                  <span class="dndl-choice__text">
+                    <span class="dndl-choice__title">记录执行日志</span>
+                    <span class="dndl-choice__desc">保留 30 天，可导出为纯文本。</span>
+                  </span>
+                </label>
+                <label class="dndl-choice">
+                  <input class="dndl-check dndl-radio" type="radio" name="demo-priority" checked>
+                  <span class="dndl-choice__text">
+                    <span class="dndl-choice__title">仅在失败时通知</span>
+                    <span class="dndl-choice__desc">成功执行不发送消息。</span>
+                  </span>
+                </label>
+                <label class="dndl-choice">
+                  <input class="dndl-check dndl-radio" type="radio" name="demo-priority">
+                  <span class="dndl-choice__text">
+                    <span class="dndl-choice__title">每次执行都通知</span>
+                    <span class="dndl-choice__desc">包含耗时与退出码。</span>
+                  </span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="dndl-doc-section" id="surfaces">
+          <div class="dndl-doc-section__head">
+            <h2 class="dndl-doc-section__title">03 · 面板与卡片</h2>
+            <span class="dndl-label">Panels</span>
+          </div>
+          <div class="dndl-doc-stack">
+            <p class="dndl-doc-lead">面板承载一个完整的信息块，卡片只用于并列的可点击入口。切角面板用于强调区块，普通面板保持直角。</p>
+            <div class="demo-grid-2">
+              <div class="dndl-panel dndl-panel--cut">
+                <div class="dndl-panel__head">
+                  <span class="dndl-panel__title">切角面板</span>
+                  <span class="dndl-panel__meta">Panel --cut</span>
+                </div>
+                <div class="dndl-panel__body">
+                  <p class="dndl-body">右上角 16px 切角，只用于页面的主要区块。里面可以放任意内容。</p>
+                </div>
+                <div class="dndl-panel__foot">
+                  <span class="dndl-label">Foot / Meta</span>
+                  <span class="dndl-status dndl-status--ok">已同步</span>
+                </div>
+              </div>
+              <div class="dndl-panel dndl-panel--accent-top">
+                <div class="dndl-panel__head">
+                  <span class="dndl-panel__title">顶部强调线</span>
+                  <span class="dndl-panel__meta">Panel --accent-top</span>
+                </div>
+                <div class="dndl-panel__body">
+                  <p class="dndl-body">用 4px 信号色线标记当前选中的区块或需要关注的对象。</p>
+                </div>
+              </div>
+              <div class="dndl-panel" data-surface="ink">
+                <div class="dndl-panel__head dndl-panel__head--ink">
+                  <span class="dndl-panel__title">墨面面板</span>
+                  <span class="dndl-panel__meta">data-surface="ink"</span>
+                </div>
+                <div class="dndl-panel__body">
+                  <p class="dndl-body">同一组件在墨面自动使用墨面 Token，不需要重写样式。</p>
+                </div>
+              </div>
+              <div class="dndl-panel dndl-panel--selected">
+                <div class="dndl-panel__head">
+                  <span class="dndl-panel__title">选中面板</span>
+                  <span class="dndl-panel__meta">Panel --selected</span>
+                </div>
+                <div class="dndl-panel__body">
+                  <p class="dndl-body">左侧信号色竖线表示当前选择，不用阴影与放大。</p>
+                </div>
+              </div>
+            </div>
+            <div class="demo-label">卡片与索引条目 / Cards &amp; Entries</div>
+            <div class="dndl-card-grid">
+              <a class="dndl-card dndl-card--link" href="foundations.html">
+                <div class="dndl-card__top"><span class="dndl-kicker">01</span><span class="dndl-tag">规范</span></div>
+                <h3 class="dndl-card__title">视觉基础</h3>
+                <p class="dndl-card__text">色彩、字体、几何、间距与动效的规则与示例。</p>
+                <div class="dndl-card__foot"><span>8 个章节</span><svg class="dndl-card__arrow" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-arrow-up-right"></use></svg></div>
+              </a>
+              <a class="dndl-card dndl-card--link" href="templates.html">
+                <div class="dndl-card__top"><span class="dndl-kicker">02</span><span class="dndl-tag">模板</span></div>
+                <h3 class="dndl-card__title">页面模板</h3>
+                <p class="dndl-card__text">控制台、目录、表单与档案四种完整页面。</p>
+                <div class="dndl-card__foot"><span>4 个模板</span><svg class="dndl-card__arrow" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-arrow-up-right"></use></svg></div>
+              </a>
+              <a class="dndl-card dndl-card--link" href="SPEC.md">
+                <div class="dndl-card__top"><span class="dndl-kicker">03</span><span class="dndl-tag">规则</span></div>
+                <h3 class="dndl-card__title">设计规范</h3>
+                <p class="dndl-card__text">固定层边界、组件语法与验收清单。</p>
+                <div class="dndl-card__foot"><span>SPEC.md</span><svg class="dndl-card__arrow" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-arrow-up-right"></use></svg></div>
+              </a>
+            </div>
+            <div class="demo-label">指标与说明 / Stats &amp; Notes</div>
+            <div class="dndl-stat-strip">
+              <div class="dndl-stat">
+                <span class="dndl-stat__label">队列长度</span>
+                <div class="dndl-stat__row"><span class="dndl-stat__value">128</span><span class="dndl-stat__unit">项</span></div>
+              </div>
+              <div class="dndl-stat">
+                <span class="dndl-stat__label">今日完成</span>
+                <div class="dndl-stat__row"><span class="dndl-stat__value">1,204</span><span class="dndl-stat__unit">项</span></div>
+                <span class="dndl-stat__delta dndl-stat__delta--up">+8.2% 较昨日</span>
+              </div>
+              <div class="dndl-stat">
+                <span class="dndl-stat__label">失败率</span>
+                <div class="dndl-stat__row"><span class="dndl-stat__value">0.6</span><span class="dndl-stat__unit">%</span></div>
+                <span class="dndl-stat__delta dndl-stat__delta--down">-0.2% 较昨日</span>
+              </div>
+              <div class="dndl-stat">
+                <span class="dndl-stat__label">平均耗时</span>
+                <div class="dndl-stat__row"><span class="dndl-stat__value">42</span><span class="dndl-stat__unit">秒</span></div>
+              </div>
+            </div>
+            <p class="demo-note">以上数值为演示数据。</p>
+            <div class="dndl-doc-grid-2">
+              <div class="dndl-note dndl-note--info">
+                <svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-info"></use></svg>
+                <div class="dndl-note__body"><span class="dndl-note__title">提示</span>说明不影响操作的附加信息。</div>
+              </div>
+              <div class="dndl-note dndl-note--success">
+                <svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-check"></use></svg>
+                <div class="dndl-note__body"><span class="dndl-note__title">已完成</span>配置已保存并生效。</div>
+              </div>
+              <div class="dndl-note dndl-note--warning">
+                <svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-alert"></use></svg>
+                <div class="dndl-note__body"><span class="dndl-note__title">需要确认</span>切换后将重启正在运行的任务。</div>
+              </div>
+              <div class="dndl-note dndl-note--danger">
+                <svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-alert"></use></svg>
+                <div class="dndl-note__body"><span class="dndl-note__title">失败</span>连接超时，最近一次同步未完成。</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="dndl-doc-section" id="data">
+          <div class="dndl-doc-section__head">
+            <h2 class="dndl-doc-section__title">04 · 数据展示</h2>
+            <span class="dndl-label">Data</span>
+          </div>
+          <div class="dndl-doc-stack">
+            <p class="dndl-doc-lead">表格用于对比，键值表用于描述单个对象，日志与时间线用于过程。状态同时使用文本与形状，不单靠颜色。</p>
+            <div class="table-demo-row">
+              <div class="dndl-table-wrap">
+                <table class="dndl-table">
+                  <caption>任务队列（演示数据）</caption>
+                  <thead>
+                    <tr><th scope="col">编号</th><th scope="col">任务</th><th scope="col">状态</th><th scope="col">耗时</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><code class="dndl-inline-code">T-0042</code></td><td>同步索引</td><td><span class="dndl-status dndl-status--live">运行中</span></td><td>00:42</td></tr>
+                    <tr><td><code class="dndl-inline-code">T-0041</code></td><td>清理缓存</td><td><span class="dndl-status dndl-status--ok">完成</span></td><td>00:08</td></tr>
+                    <tr><td><code class="dndl-inline-code">T-0040</code></td><td>导出日志</td><td><span class="dndl-status dndl-status--error">失败</span></td><td>01:15</td></tr>
+                    <tr><td><code class="dndl-inline-code">T-0039</code></td><td>构建快照</td><td><span class="dndl-status dndl-status--idle">排队</span></td><td>—</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <dl class="dndl-kv">
+                <div><dt>任务编号</dt><dd>T-0042</dd></div>
+                <div><dt>触发方式</dt><dd>手动</dd></div>
+                <div><dt>负责人</dt><dd>值班队列</dd></div>
+                <div><dt>开始时间</dt><dd>2026-12-19 16:20:08</dd></div>
+                <div><dt>重试次数</dt><dd>0</dd></div>
+              </dl>
+            </div>
+            <div class="demo-grid-2">
+              <div class="dndl-doc-stack">
+                <div class="demo-label">标签与状态 / Tags</div>
+                <div class="demo-row">
+                  <span class="dndl-tag">默认</span>
+                  <span class="dndl-tag dndl-tag--signal">进行中</span>
+                  <span class="dndl-tag dndl-tag--solid">已归档</span>
+                  <span class="dndl-tag dndl-tag--success">通过</span>
+                  <span class="dndl-tag dndl-tag--warning">待复核</span>
+                  <span class="dndl-tag dndl-tag--danger">阻塞</span>
+                </div>
+                <div class="demo-label">状态 / Status</div>
+                <div class="demo-row">
+                  <span class="dndl-status dndl-status--live">运行中</span>
+                  <span class="dndl-status dndl-status--ok">正常</span>
+                  <span class="dndl-status dndl-status--warn">警告</span>
+                  <span class="dndl-status dndl-status--error">错误</span>
+                  <span class="dndl-status dndl-status--idle">空闲</span>
+                </div>
+                <div class="demo-label">进度 / Progress</div>
+                <div class="dndl-progress">
+                  <div class="dndl-progress__head"><span>同步索引</span><span>64%</span></div>
+                  <div class="dndl-progress__track"><div class="dndl-progress__bar progress-fill-64"></div></div>
+                </div>
+                <div class="dndl-progress dndl-progress--success">
+                  <div class="dndl-progress__head"><span>构建快照</span><span>已完成</span></div>
+                  <div class="dndl-progress__track"><div class="dndl-progress__bar progress-fill-100"></div></div>
+                </div>
+                <div class="dndl-progress dndl-progress--indeterminate">
+                  <div class="dndl-progress__head"><span>等待执行</span><span>进行中</span></div>
+                  <div class="dndl-progress__track"><div class="dndl-progress__bar"></div></div>
+                </div>
+                <div class="demo-row">
+                  <span class="dndl-spinner" role="status" aria-label="加载中"></span>
+                  <span class="demo-note">加载指示器</span>
+                </div>
+                <nav aria-label="面包屑示例">
+                  <ol class="dndl-breadcrumb">
+                    <li><a href="index.html">概览</a></li>
+                    <li><a href="components.html">组件</a></li>
+                    <li><span aria-current="page">数据展示</span></li>
+                  </ol>
+                </nav>
+                <nav class="dndl-pagination" aria-label="分页示例">
+                  <a class="dndl-pagination__item" href="#" aria-disabled="true" aria-label="上一页">‹</a>
+                  <a class="dndl-pagination__item" href="#" aria-current="page">1</a>
+                  <a class="dndl-pagination__item" href="#">2</a>
+                  <a class="dndl-pagination__item" href="#">3</a>
+                  <span class="dndl-pagination__gap">…</span>
+                  <a class="dndl-pagination__item" href="#">9</a>
+                  <a class="dndl-pagination__item" href="#" aria-label="下一页">›</a>
+                </nav>
+              </div>
+              <div class="dndl-doc-stack">
+                <div class="demo-label">日志 / Log</div>
+                <div class="dndl-log">
+                  <div class="dndl-log__row"><span class="dndl-log__time">16:20:08</span><span class="dndl-log__tag">INFO</span><span class="dndl-log__msg">任务 T-0042 开始执行</span></div>
+                  <div class="dndl-log__row"><span class="dndl-log__time">16:20:09</span><span class="dndl-log__tag">INFO</span><span class="dndl-log__msg">读取索引分片 3 / 12</span></div>
+                  <div class="dndl-log__row dndl-log__row--warn"><span class="dndl-log__time">16:20:11</span><span class="dndl-log__tag">WARN</span><span class="dndl-log__msg">分片 4 响应超过 2 秒，重试一次</span></div>
+                  <div class="dndl-log__row dndl-log__row--error"><span class="dndl-log__time">16:20:14</span><span class="dndl-log__tag">ERROR</span><span class="dndl-log__msg">分片 7 校验失败：checksum mismatch</span></div>
+                  <div class="dndl-log__row dndl-log__row--ok"><span class="dndl-log__time">16:20:16</span><span class="dndl-log__tag">OK</span><span class="dndl-log__msg">已重新排队，等待第 2 次尝试</span></div>
+                </div>
+                <div class="demo-label">时间线 / Timeline</div>
+                <div class="dndl-timeline">
+                  <div class="dndl-timeline__item">
+                    <span class="dndl-timeline__mark" aria-hidden="true"></span>
+                    <div>
+                      <div class="dndl-timeline__title">提交申请</div>
+                      <div class="dndl-timeline__meta">2026-12-18 09:12 · 林澈</div>
+                      <p class="dndl-timeline__text">附带变更说明与回滚方案。</p>
+                    </div>
+                  </div>
+                  <div class="dndl-timeline__item">
+                    <span class="dndl-timeline__mark" aria-hidden="true"></span>
+                    <div>
+                      <div class="dndl-timeline__title">技术复核</div>
+                      <div class="dndl-timeline__meta">2026-12-18 14:40 · 周遥</div>
+                      <p class="dndl-timeline__text">确认兼容旧版配置文件。</p>
+                    </div>
+                  </div>
+                  <div class="dndl-timeline__item">
+                    <span class="dndl-timeline__mark" aria-hidden="true"></span>
+                    <div>
+                      <div class="dndl-timeline__title">等待发布窗口</div>
+                      <div class="dndl-timeline__meta">计划 2026-12-20 02:00</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="dndl-code">
+              <div class="dndl-code__head"><span>代码块 / Code</span></div>
+              <pre><code>npm run build
+
+<span class="k">const</span> result = <span class="k">await</span> check({ scope: <span class="s">"paper"</span> });
+console.log(result.status); <span class="c">// "ok"</span></code></pre>
+            </div>
+          </div>
+        </section>
+
+        <section class="dndl-doc-section" id="navigation">
+          <div class="dndl-doc-section__head">
+            <h2 class="dndl-doc-section__title">05 · 标签页与折叠</h2>
+            <span class="dndl-label">Navigation</span>
+          </div>
+          <div class="dndl-doc-stack">
+            <p class="dndl-doc-lead">标签页用于切换同一对象的并列视图，使用方向键切换；折叠用于渐进披露，默认只展开第一项。</p>
+            <div class="dndl-panel">
+              <div class="dndl-panel__body">
+                <div class="dndl-tabs" data-dndl-tabs>
+                  <div class="dndl-tabs__list" role="tablist" aria-label="任务详情">
+                    <button class="dndl-tabs__tab" type="button" role="tab" id="tab-overview" aria-controls="panel-overview" aria-selected="true">概览</button>
+                    <button class="dndl-tabs__tab" type="button" role="tab" id="tab-log" aria-controls="panel-log" aria-selected="false" tabindex="-1">日志</button>
+                    <button class="dndl-tabs__tab" type="button" role="tab" id="tab-settings" aria-controls="panel-settings" aria-selected="false" tabindex="-1">设置</button>
+                  </div>
+                  <div class="dndl-tabs__panel" id="panel-overview" role="tabpanel" aria-labelledby="tab-overview">
+                    <div class="tabs-demo-panel">
+                      <p class="dndl-body">T-0042 同步索引，当前读取到第 3 个分片。上次失败发生在分片 7，已安排重试。</p>
+                      <dl class="dndl-kv">
+                        <div><dt>进度</dt><dd>64%</dd></div>
+                        <div><dt>重试</dt><dd>0 / 3</dd></div>
+                      </dl>
+                    </div>
+                  </div>
+                  <div class="dndl-tabs__panel" id="panel-log" role="tabpanel" aria-labelledby="tab-log" hidden>
+                    <p class="dndl-body">日志按时间正序排列，最新一条在最下方。切换标签不会重新加载页面。</p>
+                  </div>
+                  <div class="dndl-tabs__panel" id="panel-settings" role="tabpanel" aria-labelledby="tab-settings" hidden>
+                    <p class="dndl-body">设置只在任务停止后可编辑；运行中的任务显示只读视图。</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div>
+              <details class="dndl-accordion" open>
+                <summary>如何接入到现有页面？</summary>
+                <div class="dndl-accordion__body">复制固定层文件后在页面引入 tokens.css、dndl.css 与 js/dndl.js，然后按信息角色重新组织区块与组件。</div>
+              </details>
+              <details class="dndl-accordion">
+                <summary>为什么只有一个主要按钮？</summary>
+                <div class="dndl-accordion__body">主要操作表达用户在该视图中最可能执行的动作。并列多个主要操作会让层级失效。</div>
+              </details>
+              <details class="dndl-accordion">
+                <summary>能否只改 CSS 变量换皮？</summary>
+                <div class="dndl-accordion__body">不能。Token 只定义数值；布局、信息层级、组件结构与文案都属于设计语言本身。</div>
+              </details>
+            </div>
+          </div>
+        </section>
+
+        <section class="dndl-doc-section" id="feedback">
+          <div class="dndl-doc-section__head">
+            <h2 class="dndl-doc-section__title">06 · 反馈与状态</h2>
+            <span class="dndl-label">Feedback</span>
+          </div>
+          <div class="dndl-doc-stack">
+            <p class="dndl-doc-lead">加载态保留原有布局，空状态说明为什么为空以及下一步，错误状态给出原因与可执行操作。</p>
+            <div class="demo-grid-3">
+              <div class="dndl-panel">
+                <div class="dndl-panel__head"><span class="dndl-panel__title">加载 / Skeleton</span></div>
+                <div class="dndl-panel__body">
+                  <div class="dndl-skeleton dndl-skeleton--title"></div>
+                  <div class="dndl-skeleton dndl-skeleton--text"></div>
+                  <div class="dndl-skeleton dndl-skeleton--text"></div>
+                  <div class="dndl-skeleton dndl-skeleton--block"></div>
+                </div>
+              </div>
+              <div class="dndl-panel">
+                <div class="dndl-panel__head"><span class="dndl-panel__title">空 / Empty</span></div>
+                <div class="dndl-panel__body">
+                  <div class="dndl-empty">
+                    <span class="dndl-empty__icon"><svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-file"></use></svg></span>
+                    <div class="dndl-empty__title">暂无记录</div>
+                    <p class="dndl-empty__text">这个筛选条件下没有条目。清除筛选后查看全部 12 条。</p>
+                    <button class="dndl-btn dndl-btn--sm" type="button">清除筛选</button>
+                  </div>
+                </div>
+              </div>
+              <div class="dndl-panel">
+                <div class="dndl-panel__head"><span class="dndl-panel__title">提示 / Toast</span></div>
+                <div class="dndl-panel__body">
+                  <div class="demo-stack">
+                    <button class="dndl-btn dndl-btn--sm" type="button" data-dndl-toast data-toast-title="已复制" data-toast-message="链接已复制到剪贴板。" data-toast-type="success">成功提示</button>
+                    <button class="dndl-btn dndl-btn--sm" type="button" data-dndl-toast data-toast-title="同步失败" data-toast-message="无法连接节点，请稍后重试。" data-toast-type="error">错误提示</button>
+                    <button class="dndl-btn dndl-btn--sm" type="button" data-dndl-toast data-toast-title="已更新" data-toast-message="设置将在下一个任务生效。">普通提示</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="demo-row">
+              <button class="dndl-btn dndl-btn--outline dndl-btn--sm dndl-tooltip" type="button" data-tip="复制当前页面的静态链接">悬停或聚焦查看提示</button>
+              <span class="demo-note">表单校验错误见 02；按钮加载态见 01。</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="dndl-doc-section" id="overlays">
+          <div class="dndl-doc-section__head">
+            <h2 class="dndl-doc-section__title">07 · 浮层</h2>
+            <span class="dndl-label">Overlays</span>
+          </div>
+          <div class="dndl-doc-stack">
+            <p class="dndl-doc-lead">对话框用于需要确认或补充信息的操作，菜单承载少量互斥选项。两者都支持 Esc 关闭，关闭后焦点回到触发元素。</p>
+            <div class="demo-grid-2">
+              <div class="demo-row">
+                <button class="dndl-btn dndl-btn--danger" type="button" data-dndl-dialog-open="#demo-dialog">删除任务</button>
+                <span class="demo-note">打开确认对话框</span>
+              </div>
+              <div class="menu-demo">
+                <div class="dndl-menu-wrap">
+                  <button class="dndl-btn dndl-btn--outline" type="button" data-dndl-menu-toggle="demo-menu" aria-haspopup="menu" aria-expanded="false">
+                    排序方式
+                    <svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-chevron-down"></use></svg>
+                  </button>
+                  <div class="dndl-menu" id="demo-menu" role="menu" aria-label="排序方式" data-dndl-menu hidden>
+                    <div class="dndl-menu__label">按时间</div>
+                    <button class="dndl-menu__item" type="button" role="menuitemradio" aria-checked="true">最新优先</button>
+                    <button class="dndl-menu__item" type="button" role="menuitemradio" aria-checked="false">最早优先</button>
+                    <div class="dndl-menu__sep" role="separator"></div>
+                    <div class="dndl-menu__label">按名称</div>
+                    <button class="dndl-menu__item" type="button" role="menuitemradio" aria-checked="false">A → Z</button>
+                    <button class="dndl-menu__item" type="button" role="menuitemradio" aria-checked="false">Z → A</button>
+                  </div>
+                </div>
+                <span class="demo-note">点击打开菜单，方向键移动，Esc 关闭</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="dndl-doc-section" id="icons">
+          <div class="dndl-doc-section__head">
+            <h2 class="dndl-doc-section__title">08 · 图标</h2>
+            <span class="dndl-label">Icons</span>
+          </div>
+          <div class="dndl-doc-stack">
+            <p class="dndl-doc-lead">40 个线性图标，统一 24 视口、1.75 描边、方形端点，继承 <code class="dndl-inline-code">currentColor</code>。图标只用于有功能的控件或状态标记，不用于装饰标题。</p>
+            <div class="icon-grid">
+              <div class="icon-cell"><svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-arrow-right"></use></svg><code>arrow-right</code></div>
+              <div class="icon-cell"><svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-arrow-up-right"></use></svg><code>arrow-up-right</code></div>
+              <div class="icon-cell"><svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-chevron-down"></use></svg><code>chevron-down</code></div>
+              <div class="icon-cell"><svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-chevron-right"></use></svg><code>chevron-right</code></div>
+              <div class="icon-cell"><svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-chevron-left"></use></svg><code>chevron-left</code></div>
+              <div class="icon-cell"><svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-close"></use></svg><code>close</code></div>
+              <div class="icon-cell"><svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-search"></use></svg><code>search</code></div>
+              <div class="icon-cell"><svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-check"></use></svg><code>check</code></div>
+              <div class="icon-cell"><svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-alert"></use></svg><code>alert</code></div>
+              <div class="icon-cell"><svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-info"></use></svg><code>info</code></div>
+              <div class="icon-cell"><svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-menu"></use></svg><code>menu</code></div>
+              <div class="icon-cell"><svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-plus"></use></svg><code>plus</code></div>
+              <div class="icon-cell"><svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-minus"></use></svg><code>minus</code></div>
+              <div class="icon-cell"><svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-copy"></use></svg><code>copy</code></div>
+              <div class="icon-cell"><svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-filter"></use></svg><code>filter</code></div>
+              <div class="icon-cell"><svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-download"></use></svg><code>download</code></div>
+              <div class="icon-cell"><svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-upload"></use></svg><code>upload</code></div>
+              <div class="icon-cell"><svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-more"></use></svg><code>more</code></div>
+              <div class="icon-cell"><svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-external"></use></svg><code>external</code></div>
+              <div class="icon-cell"><svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-settings"></use></svg><code>settings</code></div>
+              <div class="icon-cell"><svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-file"></use></svg><code>file</code></div>
+              <div class="icon-cell"><svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-terminal"></use></svg><code>terminal</code></div>
+              <div class="icon-cell"><svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-layers"></use></svg><code>layers</code></div>
+              <div class="icon-cell"><svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-grid"></use></svg><code>grid</code></div>
+              <div class="icon-cell"><svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-sliders"></use></svg><code>sliders</code></div>
+              <div class="icon-cell"><svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-activity"></use></svg><code>activity</code></div>
+              <div class="icon-cell"><svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-book"></use></svg><code>book</code></div>
+              <div class="icon-cell"><svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-list"></use></svg><code>list</code></div>
+              <div class="icon-cell"><svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-clock"></use></svg><code>clock</code></div>
+              <div class="icon-cell"><svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-lock"></use></svg><code>lock</code></div>
+              <div class="icon-cell"><svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-user"></use></svg><code>user</code></div>
+              <div class="icon-cell"><svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-edit"></use></svg><code>edit</code></div>
+              <div class="icon-cell"><svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-trash"></use></svg><code>trash</code></div>
+              <div class="icon-cell"><svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-refresh"></use></svg><code>refresh</code></div>
+              <div class="icon-cell"><svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-play"></use></svg><code>play</code></div>
+              <div class="icon-cell"><svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-pause"></use></svg><code>pause</code></div>
+              <div class="icon-cell"><svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-shield"></use></svg><code>shield</code></div>
+              <div class="icon-cell"><svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-package"></use></svg><code>package</code></div>
+              <div class="icon-cell"><svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-eye"></use></svg><code>eye</code></div>
+              <div class="icon-cell"><svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-link"></use></svg><code>link</code></div>
+            </div>
+            <div class="dndl-code">
+              <div class="dndl-code__head"><span>引用方式 / HTML</span></div>
+              <pre><code>&lt;svg aria-hidden="true" focusable="false"&gt;
+  &lt;use href="assets/icons.svg#i-search"&gt;&lt;/use&gt;
+&lt;/svg&gt;</code></pre>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </div>
+</main>
+
+<dialog class="dndl-dialog" id="demo-dialog" aria-labelledby="demo-dialog-title">
+  <div class="dndl-dialog__head">
+    <div>
+      <h2 class="dndl-dialog__title" id="demo-dialog-title">删除任务 T-0042？</h2>
+      <div class="dndl-dialog__sub">删除后无法恢复。</div>
+    </div>
+    <button class="dndl-btn dndl-btn--icon dndl-btn--ghost dndl-btn--sm" type="button" data-dndl-dialog-close aria-label="关闭对话框">
+      <svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-close"></use></svg>
+    </button>
+  </div>
+  <div class="dndl-dialog__body">
+    <p class="dialog-body-text">任务将立即停止，队列中的 3 个后续步骤一并取消。已写入的日志保留 30 天。</p>
+  </div>
+  <div class="dndl-dialog__foot">
+    <button class="dndl-btn" type="button" data-dndl-dialog-close>取消</button>
+    <button class="dndl-btn dndl-btn--danger" type="button" data-dndl-dialog-close>删除任务</button>
+  </div>
+</dialog>
+
+<footer class="dndl-footer" data-surface="ink">
+  <div class="dndl-container">
+    <div class="dndl-footer__grid">
+      <div>
+        <div class="dndl-footer__title">DNDL 4.0</div>
+        <p class="dndl-small">以《明日方舟：终末地》工业视觉语言为主干的通用软件设计系统。一套语法，纸面与墨面两种表面。</p>
+        <p class="dndl-label">DreamNight Design Language</p>
+      </div>
+      <div>
+        <div class="dndl-label">系统</div>
+        <div class="dndl-footer__links">
+          <a href="foundations.html">视觉基础</a>
+          <a href="components.html">组件库</a>
+          <a href="templates.html">页面模板</a>
+          <a href="archive/dndl-3.0/README.md">DNDL 3.0 归档</a>
+        </div>
+      </div>
+      <div>
+        <div class="dndl-label">规范与资源</div>
+        <div class="dndl-footer__links">
+          <a href="SPEC.md">设计规范 SPEC</a>
+          <a href="SKILL.md">AI Agent Skill</a>
+          <a href="THIRD-PARTY.md">研究来源与许可</a>
+          <a href="CHANGELOG.md">版本记录</a>
+        </div>
+      </div>
+    </div>
+    <div class="dndl-footer__bottom">
+      <span>DNDL 4.0 · 2026-12-19</span>
+      <span>MIT · 不含游戏素材与商标</span>
+      <span>Documentation built from the live pages</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

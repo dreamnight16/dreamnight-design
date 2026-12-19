@@ -1,253 +1,278 @@
 /* ==========================================================================
-   DNDL 3.0 · Design Tokens
-   DreamNight Design Language 3.0 — precision paper
-   Normative layer: tokens are the only source of colour, type, space,
-   geometry and motion values. Components consume tokens; pages consume
-   components. Do not hard-code a hex, radius or duration in product CSS.
+   DNDL 4.0 · ENDFIELD-GRADE INDUSTRIAL LANGUAGE — Design Tokens
+   Primary visual reference: the Endfield terminal grammar (paper + ink,
+   one yellow accent used only as a fill, cut corner = interactive, 1px rules,
+   wide geometric Latin over heavy Chinese). One grammar; [data-surface="ink"]
+   blocks compose dark zones inside a paper page, and :root[data-theme="dark"]
+   flips the whole page when a product needs a dark workspace.
+   Values live here; implementation lives in dndl.css; rules live in SPEC.md.
    ========================================================================== */
 
 :root {
+  /* --- Typography roles ------------------------------------------------ */
+  --dndl-font-display: "Saira", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --dndl-font-sans: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --dndl-font-mono: "IBM Plex Mono", "Consolas", "SFMono-Regular", monospace;
+
+  --dndl-fw-regular: 400;
+  --dndl-fw-medium: 500;
+  --dndl-fw-semibold: 600;
+  --dndl-fw-bold: 700;
+  --dndl-fw-black: 800;
+
+  /* Saira variable width axis: field 112 / label 125 / wordmark 125 */
+  --dndl-wdth-field: 112%;
+  --dndl-wdth-label: 125%;
+  --dndl-wdth-wordmark: 125%;
+
+  /* Micro sizes are for tracked Latin / numeric labels only. CJK min is 12px. */
+  --dndl-fs-11: 0.6875rem;
+  --dndl-fs-12: 0.75rem;
+  --dndl-fs-13: 0.8125rem;
+  --dndl-fs-14: 0.875rem;
+  --dndl-fs-15: 0.9375rem;
+  --dndl-fs-16: 1rem;
+  --dndl-fs-17: 1.0625rem;
+  --dndl-fs-20: 1.25rem;
+  --dndl-fs-22: 1.375rem;
+  --dndl-fs-26: 1.625rem;
+  --dndl-fs-30: 1.875rem;
+  --dndl-fs-34: 2.125rem;
+  --dndl-fs-40: 2.5rem;
+  --dndl-fs-48: 3rem;
+  --dndl-fs-64: 4rem;
+  --dndl-fs-88: 5.5rem;
+  --dndl-fs-display: clamp(3rem, 8.6vw, 8rem);
+  --dndl-fs-title: clamp(2rem, 4vw, 2.5rem);
+
+  --dndl-lh-tight: 0.9;
+  --dndl-lh-display: 0.95;
+  --dndl-lh-heading: 1.25;
+  --dndl-lh-ui: 1.6;
+  --dndl-lh-body: 1.85;
+
+  --dndl-track-display: -0.005em;
+  --dndl-track-tight: 0.01em;
+  --dndl-track-label: 0.14em;
+  --dndl-track-wide: 0.22em;
+  --dndl-track-mono: 0.02em;
+  --dndl-measure: 40em;
+
+  /* --- Layout ---------------------------------------------------------- */
+  --dndl-max: 1440px;
+  --dndl-gutter: 16px;
+  --dndl-gutter-lg: 40px;
+  --dndl-topbar: 56px;
+  --dndl-rail: 64px;
+  --dndl-grid-gap: 20px;
+  --dndl-grid-gap-lg: 32px;
+
+  /* --- Space (4px base) ------------------------------------------------ */
+  --dndl-space-1: 4px;
+  --dndl-space-2: 8px;
+  --dndl-space-3: 12px;
+  --dndl-space-4: 16px;
+  --dndl-space-5: 20px;
+  --dndl-space-6: 24px;
+  --dndl-space-7: 32px;
+  --dndl-space-8: 40px;
+  --dndl-space-9: 48px;
+  --dndl-space-10: 64px;
+  --dndl-space-11: 80px;
+  --dndl-space-12: 96px;
+  --dndl-space-13: 128px;
+
+  /* --- Geometry -------------------------------------------------------- */
+  --dndl-radius: 0px;
+  --dndl-border: 1px;
+  --dndl-border-strong: 2px;
+  --dndl-bar: 4px;
+  --dndl-bar-lg: 8px;
+  --dndl-strip: 3px;
+  --dndl-tab: 5px;
+  --dndl-cut-sm: 7px;
+  --dndl-cut-md: 8px;
+  --dndl-cut-lg: 26px;
+  --dndl-cut-xl: 52px;
+
+  /* --- Controls -------------------------------------------------------- */
+  --dndl-control-sm: 32px;
+  --dndl-control-md: 40px;
+  --dndl-control-lg: 48px;
+  --dndl-control-pad: 18px;
+  --dndl-icon-sm: 16px;
+  --dndl-icon-md: 20px;
+  --dndl-icon-lg: 24px;
+  --dndl-target: 44px;
+
+  /* --- Motion: short, mechanical, no bounce ---------------------------- */
+  --dndl-ease-out: cubic-bezier(0.2, 0.7, 0.1, 1);
+  --dndl-ease-in: cubic-bezier(0.7, 0, 0.2, 1);
+  --dndl-ease-mech: cubic-bezier(0.7, 0, 0.2, 1);
+  --dndl-ease-snap: cubic-bezier(0.16, 1, 0.3, 1);
+  --dndl-dur-instant: 100ms;
+  --dndl-dur-fast: 200ms;
+  --dndl-dur-base: 280ms;
+  --dndl-dur-slow: 360ms;
+  --dndl-dur-come: 320ms;
+
+  /* --- Z --------------------------------------------------------------- */
+  --dndl-z-base: 0;
+  --dndl-z-sticky: 10;
+  --dndl-z-nav: 20;
+  --dndl-z-overlay: 40;
+  --dndl-z-dialog: 60;
+  --dndl-z-toast: 100;
+  --dndl-z-tooltip: 120;
+
+  /* --- Constant accents (identical on both grounds) -------------------- */
+  --dndl-accent: #fffa00;
+  --dndl-on-accent: #161616;
+  --dndl-tri-a: #ff00f0;
+  --dndl-tri-b: #fffa00;
+  --dndl-tri-c: #00ffa2;
+  --dndl-red-fill: #b3261e;
+  --dndl-on-red: #ffffff;
+  --dndl-signal-fill: var(--dndl-accent);
+  --dndl-on-signal-fill: var(--dndl-on-accent);
+  --dndl-yellow: var(--dndl-accent);
+  --dndl-yellow-soft: var(--dndl-accent);
+  --dndl-on-yellow: var(--dndl-on-accent);
+  --dndl-cyan-fill: var(--dndl-accent);
+  --dndl-on-cyan: var(--dndl-on-accent);
+  --dndl-focus-ring: 2px;
+  --dndl-focus-offset: 2px;
+
+  /* Command bar: dark on both grounds */
+  --dndl-command-bg: #161616;
+  --dndl-command-ink: #ededed;
+  --dndl-command-muted: #a3a3a3;
+  --dndl-command-rule: #353535;
+}
+
+/* --- Surface · PAPER (default light ground) ----------------------------- */
+:root,
+[data-surface="paper"] {
+  --dndl-canvas: #f4f4f2;
+  --dndl-surface: #ffffff;
+  --dndl-surface-raised: #ffffff;
+  --dndl-surface-sunken: #e4e4e0;
+  --dndl-ink: #161616;
+  --dndl-ink-secondary: #5c5c5c;
+  --dndl-ink-muted: #5c5c5c;
+  --dndl-ink-inverse: #f4f4f2;
+  --dndl-line: #d9d9d6;
+  --dndl-line-strong: #161616;
+  --dndl-line-soft: #e4e4e0;
+
+  --dndl-signal: #161616;
+  --dndl-signal-strong: #161616;
+  --dndl-signal-soft: #e4e4e0;
+  --dndl-on-signal: #ffffff;
+
+  --dndl-success: #161616;
+  --dndl-success-soft: #e4e4e0;
+  --dndl-warning: #161616;
+  --dndl-warning-soft: #fffa00;
+  --dndl-danger: #b3261e;
+  --dndl-danger-soft: #e4e4e0;
+  --dndl-info: #161616;
+  --dndl-info-soft: #e4e4e0;
+
+  --dndl-focus: #161616;
+  --dndl-selection: #fffa008c;
+  --dndl-overlay: #1616168c;
+  --dndl-shadow: none;
+  --dndl-grid-line: #16161617;
+  --dndl-halftone: #16161638;
+  --dndl-stripe: #16161638;
+  --dndl-hatch: #16161638;
+  --dndl-contour: #16161617;
+  --dndl-panel-header-bg: #161616;
+  --dndl-panel-header-ink: #ededed;
+  --dndl-code-bg: #161616;
+  --dndl-code-ink: #ededed;
+  --dndl-code-comment: #a3a3a3;
+  --dndl-code-kw: #fffa00;
+  --dndl-code-str: #00ffa2;
+
+  --dndl-scrollbar: #161616;
+  --dndl-scrollbar-track: #f4f4f2;
   color-scheme: light;
-
-  /* --- Type families -------------------------------------------------- */
-  --d3-font-display: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", serif;
-  --d3-font-sans: "Noto Sans SC", "Segoe UI", "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
-  --d3-font-narrow: "Oswald", "Arial Narrow", "Roboto Condensed", "Noto Sans SC", sans-serif;
-  --d3-font-mono: "IBM Plex Mono", "Consolas", "SFMono-Regular", "Courier New", monospace;
-
-  /* --- Type scale ----------------------------------------------------- */
-  --d3-fs-2xs: 0.625rem;   /* 10 */
-  --d3-fs-xs: 0.6875rem;   /* 11 */
-  --d3-fs-sm: 0.75rem;     /* 12 */
-  --d3-fs-md: 0.8125rem;   /* 13 */
-  --d3-fs-base: 0.875rem;  /* 14 */
-  --d3-fs-lg: 1rem;        /* 16 */
-  --d3-fs-xl: 1.25rem;     /* 20 */
-  --d3-fs-2xl: 1.625rem;   /* 26 */
-  --d3-fs-3xl: 2.125rem;   /* 34 */
-  --d3-fs-4xl: 2.875rem;   /* 46 */
-  --d3-fs-5xl: 4rem;       /* 64 */
-  --d3-fs-6xl: 5.5rem;     /* 88 */
-
-  --d3-lh-tight: 1.02;
-  --d3-lh-heading: 1.16;
-  --d3-lh-ui: 1.3;
-  --d3-lh-body: 1.65;
-
-  --d3-fw-regular: 400;
-  --d3-fw-medium: 500;
-  --d3-fw-semibold: 600;
-  --d3-fw-bold: 700;
-  --d3-fw-black: 900;
-
-  --d3-track-display: -0.025em;
-  --d3-track-tight: -0.01em;
-  --d3-track-label: 0.14em;
-  --d3-track-mono: 0.02em;
-
-  /* --- Colour · paper (default) -------------------------------------- */
-  --d3-canvas: #ecece6;
-  --d3-surface: #f5f5ef;
-  --d3-surface-raised: #fbfbf6;
-  --d3-surface-sunken: #e1e1d9;
-  --d3-ink: #12140f;
-  --d3-ink-2: #44473f;
-  --d3-ink-3: #5f6259;
-  --d3-line: #c2c4bc;
-  --d3-line-strong: #8a8d84;
-  --d3-line-soft: #d6d8d0;
-
-  --d3-signal: #0e7c80;
-  --d3-signal-bright: #12b4b8;
-  --d3-signal-ink: #075457;
-  --d3-signal-soft: #d3ebeb;
-  --d3-brand: #2d7a75;
-  --d3-brand-ink: #1b5652;
-  --d3-brand-soft: #d9e8e4;
-
-  --d3-success: #2e6f4a;
-  --d3-warning: #8a5e0e;
-  --d3-danger: #a32f3c;
-  --d3-info: #0a6266;
-  --d3-focus: #0a6266;
-  --d3-selection: rgba(18, 180, 184, 0.18);
-  --d3-overlay: rgba(18, 20, 15, 0.62);
-  --d3-on-ink: #fbfbf6;
-  --d3-on-signal: #fbfbf6;
-  --d3-inverse-surface: #12140f;
-  --d3-inverse-ink: #fbfbf6;
-  --d3-check-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.2 4.6 9 10 3' fill='none' stroke='%23fbfbf6' stroke-width='1.8'/%3E%3C/svg%3E");
-
-  /* Original DNDL 1.0 brand palette. Large fields and data roles only;
-     do not use these eight as arbitrary text colours on paper. */
-  --d3-brand-teal: #59aaa5;
-  --d3-brand-cyan: #70b2d1;
-  --d3-brand-emerald: #72ad8c;
-  --d3-brand-violet: #a18bc8;
-  --d3-brand-amber: #d4ac65;
-  --d3-brand-orange: #d78e74;
-  --d3-brand-steel: #829ba9;
-  --d3-brand-crimson: #c98292;
-
-  /* Categorical accents that stay legible on paper. Charts, tags, swatches. */
-  --d3-accent-1: #2d7a75;
-  --d3-accent-2: #2c6c86;
-  --d3-accent-3: #3d7a55;
-  --d3-accent-4: #6b559b;
-  --d3-accent-5: #8a6516;
-  --d3-accent-6: #9c5535;
-  --d3-accent-7: #4c6675;
-  --d3-accent-8: #984458;
-
-  /* --- Material ------------------------------------------------------- */
-  --d3-paper-grain-opacity: 0.045;
-  --d3-acrylic: rgba(245, 245, 239, 0.86);
-  --d3-acrylic-blur: 14px;
-  --d3-scan-line: rgba(18, 20, 15, 0.05);
-
-  /* --- Space ---------------------------------------------------------- */
-  --d3-space-05: 2px;
-  --d3-space-1: 4px;
-  --d3-space-2: 8px;
-  --d3-space-3: 12px;
-  --d3-space-4: 16px;
-  --d3-space-5: 24px;
-  --d3-space-6: 32px;
-  --d3-space-7: 48px;
-  --d3-space-8: 64px;
-  --d3-space-9: 96px;
-  --d3-space-10: 128px;
-
-  /* --- Geometry ------------------------------------------------------- */
-  --d3-radius: 0px;
-  --d3-radius-circle: 50%;
-  --d3-border: 1px;
-  --d3-border-strong: 2px;
-  --d3-border-signal: 4px;
-  --d3-cut-sm: 6px;
-  --d3-cut-md: 10px;
-  --d3-cut-lg: 16px;
-  --d3-cut-xl: 24px;
-
-  /* --- Controls ------------------------------------------------------- */
-  --d3-control-xs: 28px;
-  --d3-control-sm: 32px;
-  --d3-control-md: 40px;
-  --d3-control-lg: 48px;
-  --d3-control-pad: 16px;
-  --d3-icon-sm: 16px;
-  --d3-icon-md: 20px;
-  --d3-icon-lg: 24px;
-  --d3-target-min: 44px;
-
-  /* --- Layout --------------------------------------------------------- */
-  --d3-container: 1440px;
-  --d3-rail: 56px;
-  --d3-topbar: 56px;
-  --d3-gutter: 24px;
-  --d3-gutter-lg: 40px;
-  --d3-grid-gap: 24px;
-  --d3-grid-gap-lg: 32px;
-
-  /* --- Elevation ------------------------------------------------------ */
-  --d3-shadow-1: 0 1px 0 rgba(18, 20, 15, 0.06);
-  --d3-shadow-2: 0 12px 32px -18px rgba(18, 20, 15, 0.45);
-  --d3-shadow-3: 0 32px 80px -40px rgba(18, 20, 15, 0.55);
-  --d3-inset-line: inset 0 0 0 1px var(--d3-line-soft);
-
-  /* --- Motion --------------------------------------------------------- */
-  --d3-ease-standard: cubic-bezier(0.2, 0, 0, 1);
-  --d3-ease-emphasis: cubic-bezier(0.2, 0.8, 0.2, 1);
-  --d3-ease-exit: cubic-bezier(0.4, 0, 1, 1);
-  --d3-dur-1: 90ms;
-  --d3-dur-2: 140ms;
-  --d3-dur-3: 200ms;
-  --d3-dur-4: 280ms;
-  --d3-dur-5: 420ms;
-  --d3-stagger: 36ms;
-
-  /* --- Depth / z ------------------------------------------------------ */
-  --d3-z-base: 0;
-  --d3-z-sticky: 10;
-  --d3-z-nav: 20;
-  --d3-z-overlay: 40;
-  --d3-z-dialog: 60;
-  --d3-z-tooltip: 80;
-  --d3-z-toast: 100;
 }
 
-/* --------------------------------------------------------------------------
-   Terminal theme. Same token names, same components. Only values change.
-   Opt in with <html data-theme="terminal">.
-   -------------------------------------------------------------------------- */
-[data-theme="terminal"] {
+/* --- Surface · INK (dark zones) and full dark theme --------------------- */
+[data-surface="ink"],
+:root[data-theme="dark"] {
+  --dndl-canvas: #191919;
+  --dndl-surface: #222222;
+  --dndl-surface-raised: #2a2a2a;
+  --dndl-surface-sunken: #2e2e2e;
+  --dndl-ink: #ededed;
+  --dndl-ink-secondary: #a3a3a3;
+  --dndl-ink-muted: #a3a3a3;
+  --dndl-ink-inverse: #161616;
+  --dndl-line: #353535;
+  --dndl-line-strong: #ededed;
+  --dndl-line-soft: #2e2e2e;
+
+  --dndl-signal: #fffa00;
+  --dndl-signal-strong: #fffa00;
+  --dndl-signal-soft: #2e2e2e;
+  --dndl-on-signal: #161616;
+
+  --dndl-success: #ededed;
+  --dndl-success-soft: #2e2e2e;
+  --dndl-warning: #fffa00;
+  --dndl-warning-soft: #fffa00;
+  --dndl-danger: #ff8a7a;
+  --dndl-danger-soft: #2e2e2e;
+  --dndl-info: #ededed;
+  --dndl-info-soft: #2e2e2e;
+
+  --dndl-focus: #fffa00;
+  --dndl-selection: #fffa0066;
+  --dndl-overlay: #000000a0;
+  --dndl-shadow: none;
+  --dndl-grid-line: #ededed17;
+  --dndl-halftone: #ededed38;
+  --dndl-stripe: #ededed38;
+  --dndl-hatch: #ededed38;
+  --dndl-contour: #ededed17;
+  --dndl-panel-header-bg: #161616;
+  --dndl-panel-header-ink: #ededed;
+  --dndl-code-bg: #101010;
+  --dndl-code-ink: #ededed;
+  --dndl-code-comment: #a3a3a3;
+
+  --dndl-scrollbar: #ededed;
+  --dndl-scrollbar-track: #191919;
   color-scheme: dark;
-
-  --d3-canvas: #0b0d0e;
-  --d3-surface: #111416;
-  --d3-surface-raised: #171b1e;
-  --d3-surface-sunken: #070809;
-  --d3-ink: #edefe9;
-  --d3-ink-2: #b4bab3;
-  --d3-ink-3: #858c85;
-  --d3-line: #2d3438;
-  --d3-line-strong: #4a5358;
-  --d3-line-soft: #1e2427;
-
-  --d3-signal: #35d5d9;
-  --d3-signal-bright: #6ff0f2;
-  --d3-signal-ink: #8ff6f7;
-  --d3-signal-soft: #123335;
-  --d3-brand: #4fb3ac;
-  --d3-brand-ink: #8fe0d9;
-  --d3-brand-soft: #16302e;
-
-  --d3-success: #5bcb8b;
-  --d3-warning: #e0b35c;
-  --d3-danger: #f07a85;
-  --d3-info: #5bd6da;
-  --d3-focus: #6ff0f2;
-  --d3-selection: rgba(53, 213, 217, 0.2);
-  --d3-overlay: rgba(0, 0, 0, 0.72);
-  --d3-on-ink: #0b0d0e;
-  --d3-on-signal: #071314;
-  --d3-inverse-surface: #171b1e;
-  --d3-inverse-ink: #edefe9;
-  --d3-check-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.2 4.6 9 10 3' fill='none' stroke='%230b0d0e' stroke-width='1.8'/%3E%3C/svg%3E");
-
-  --d3-accent-1: #4fb3ac;
-  --d3-accent-2: #6fb2d1;
-  --d3-accent-3: #72c295;
-  --d3-accent-4: #ab93d6;
-  --d3-accent-5: #d4ac65;
-  --d3-accent-6: #d78e74;
-  --d3-accent-7: #8fa9b7;
-  --d3-accent-8: #d98da0;
-
-  --d3-paper-grain-opacity: 0.06;
-  --d3-acrylic: rgba(17, 20, 22, 0.84);
-  --d3-scan-line: rgba(237, 239, 233, 0.04);
-
-  --d3-shadow-1: 0 1px 0 rgba(0, 0, 0, 0.5);
-  --d3-shadow-2: 0 16px 40px -20px rgba(0, 0, 0, 0.8);
-  --d3-shadow-3: 0 40px 100px -40px rgba(0, 0, 0, 0.9);
-  --d3-inset-line: inset 0 0 0 1px var(--d3-line-soft);
 }
 
-/* Density is a configuration-layer choice, applied on the shell. */
-[data-density="compact"] {
-  --d3-control-md: 32px;
-  --d3-control-lg: 40px;
-  --d3-control-pad: 12px;
-  --d3-gutter: 16px;
-  --d3-grid-gap: 16px;
-  --d3-fs-base: 0.8125rem;
-}
-
-[data-density="comfortable"] {
-  --d3-control-md: 44px;
-  --d3-control-lg: 52px;
-  --d3-control-pad: 20px;
-  --d3-gutter: 32px;
-  --d3-grid-gap: 32px;
+/* A nested paper region inside a dark zone restores the paper roles. */
+[data-surface="ink"] [data-surface="paper"],
+:root[data-theme="dark"] [data-surface="paper"] {
+  --dndl-canvas: #f4f4f2;
+  --dndl-surface: #ffffff;
+  --dndl-surface-raised: #ffffff;
+  --dndl-surface-sunken: #e4e4e0;
+  --dndl-ink: #161616;
+  --dndl-ink-secondary: #5c5c5c;
+  --dndl-ink-muted: #5c5c5c;
+  --dndl-ink-inverse: #f4f4f2;
+  --dndl-line: #d9d9d6;
+  --dndl-line-strong: #161616;
+  --dndl-line-soft: #e4e4e0;
+  --dndl-signal: #161616;
+  --dndl-signal-strong: #161616;
+  --dndl-signal-soft: #e4e4e0;
+  --dndl-focus: #161616;
+  --dndl-selection: #fffa008c;
+  --dndl-hatch: #16161638;
+  --dndl-contour: #16161617;
+  --dndl-code-bg: #161616;
+  --dndl-code-ink: #ededed;
+  --dndl-code-comment: #a3a3a3;
+  color-scheme: light;
 }

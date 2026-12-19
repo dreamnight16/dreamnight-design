@@ -1,83 +1,33 @@
 # Changelog
 
-## 3.0.0-rc.1 — 2026-12-08
+## 4.0.0-alpha.1 · 2026-12-19
 
-First production candidate. The goal changed from "explore a visual language"
-to "ship a language an agent can execute consistently".
+首个 DNDL 4.0 版本。DNDL 2.0 与 3.0 归档到 `archive/dndl-3.0/`，不再作为执行依据。
 
-### Added
+### 设计语言
 
-- Design tokens (`tokens.css`, generated `tokens.json`): type scale, paper and
-  terminal palettes, DNDL 1.0 brand colours as content roles, spacing, radius,
-  cut geometry, control heights, shadows, motion, z-index, density.
-- Base stylesheet `dndl.css` and page composition layer `pages.css`.
-- 21 component families with default variants, sizes, states and keyboard
-  behaviour, documented in `pages/components.html`.
-- Dependency-free interaction layer `js/dndl.js`: theme, density, tabs, menu,
-  dialog, inline expansion, range output, optional depth parallax and tilt,
-  reduced-motion handling.
-- Six reference screens plus the component index: project archive, browse,
-  desktop tool, settings, data/research lab, doujin project.
-- Formal candidate spec `SPEC.html` (16 sections, 106 rules), `AGENTS.md`,
-  `docs/AI-GUIDE.md`, `docs/VISUAL-QA.md`, `docs/THIRD-PARTY.md`.
-- Migration trial: 爱丽丝生日会 About page rebuilt on the DNDL shell, with
-  before/after screenshots and content-parity assertions.
-- Automated visual/interaction gate `tools/verify.mjs`, migration gate
-  `tools/verify-migration.mjs`, token checks and generator.
+- 以《明日方舟：终末地》工业视觉语言为唯一主干重建：纸面 `#f4f4f2`、墨面 `#191919`、命令栏 `#161616`、信号色 `#fffa00`（只作填充）、三色条（品红/黄/薄荷）。
+- 字体改为 Saira（宽体不变）+ Noto Sans SC + IBM Plex Mono，移除 Oswald 与宋体角色。
+- 默认直角；切角（7/8px）只用于可点击按钮与分段控件；面板、输入框保持直角。
+- 阴影改为 `none`；移除亚克力、模糊投影与旧版半调装饰；斜线纹与等高线只作低对比背景。
+- 动效改为短促机械曲线（100/200/280/320/360ms），支持 `prefers-reduced-motion`。
 
-### Changed
+### 固定层
 
-- DNDL 2.0 is frozen as experimental research under `archive/dndl-2.0/`.
-- DNDL 1.0 source is restored under `archive/dndl-1.0/`; 3.0 starts from its
-  principles and package shape, not from 2.0's surface system.
-- All historical references other than Arknights UI, QIANSI and DNDL 1.0 are
-  demoted to archive material and carry no art direction.
+- 重写 `tokens.css`：新增 Saira 宽度轴、展示字号、命令栏、三色常量、代码语法色；surface 与完整深色主题使用同一套语义角色。
+- 重写 `dndl.css` 的按钮、面板、状态、表格、标签、代码块、提示、浮层、页头、顶栏与页脚；组件在纸面/墨面自动换 Token。
+- `js/dndl.js` 保持原生渐进增强，新增分类筛选、演示表单提交、实时表单摘要、提示触发与刷新反馈。
+- `assets/icons.svg` 重绘为 40 个 24 视口线性图标（1.75 描边）。
+- 新增 `assets/favicon.svg`、`assets/mark.svg`。
 
-### Fixed
+### 文档与模板
 
-- Restored the missing `.d3-mt-*` / `.d3-mb-*` utilities, so the spacing
-  classes used by all eight pages actually apply.
-- Display-type descenders no longer collide with the lede on the index and
-  project heroes (`.ix-title`, `.pf-name`, adjacent `.d3-lede`).
-- Table body text and mono cells now meet AA in both themes.
-- Desktop-tool shell adapts at 390 px: the header wraps, low-priority columns
-  are removed, and the table fits without page overflow.
-- Toolbar labels no longer wrap vertically at narrow widths.
-- The doujin poster keeps ink typography in the terminal theme: its cream
-  artwork is product content, not a theme surface, so local ink tokens are
-  pinned rather than inheriting light terminal text.
-- Restored the missing small primitives used by the reference pages: filter
-  chips, keyboard keys, text links, spec lists, tab panels, inline fields,
-  padding/ink utilities and the full-bleed page variant. They had been falling
-  back to native browser controls.
-- Restored `.d3-sr-only`; search labels and table captions are visually hidden
-  again instead of rendering as page text.
-- Settings forms stack to one column below 860 px; the doujin title clears its
-  lede at 390 px; the project sample tag no longer covers the plate title.
-- Migration trial uses the shared status marker instead of a second dot.
+- 重写 `index.html`、`foundations.html`、`components.html`；新增 `templates.html` 与四个模板页：控制台、目录、表单、档案。
+- 新增 `template.css` 与 `tools/serve.mjs` 本地静态服务。
+- 新增 `SPEC.md`、`SKILL.md`、`README.md`、`AGENTS.md`、`THIRD-PARTY.md`。
+- 当前构建截图位于 `assets/screenshots/`。
 
-### Post-tag hardening
+### 未包含
 
-The annotated `dndl-3.0.0-rc.1` tag points at `257c7ee` (the production
-candidate commit). `2af9962` is the later commit that promotes the 3.0 tree to
-the repository root; it is not the tag target. The commits below land after the
-tag and keep the same version until the final `3.0.0` release; the tag is a
-snapshot, not a moving reference.
-
-- Ink panels no longer inherit dark body text (1.96:1); selected list metadata
-  and figures reach AA in the terminal theme; the 520 px top bar uses 9 px type.
-- Tabs are 32 px high; rail index, breadcrumb, section action and topbar links
-  have at least a 28 px hit area.
-- Buttons no longer suppress the global focus ring: keyboard focus shows the
-  2 px signal outline at 2 px offset in both themes; the cut variant keeps its
-  inset ring.
-- Added `tools/export-qt.mjs` and generated `dist/qt/dndl3_tokens.h`: 133
-  tokens with paper/terminal values, 6 density overrides and `kVersion`.
-  `examples/qt-tokens.cpp` compiles against the header and asserts the surface.
-
-### Not in this candidate
-
-- Safari/Firefox and screen-reader certification.
-- Batch migration of projects already on 2.0.
-- A JavaScript component runtime or framework adapters.
-- Qt/Flutter component packages (portable rules and a Qt token header only).
+- 无构建系统、无包管理器依赖、无服务端逻辑。
+- 不含游戏素材、官方商标、官方字体或非商业许可项目的代码。
