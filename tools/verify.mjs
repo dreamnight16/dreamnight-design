@@ -70,6 +70,21 @@ for (const shot of ["index.png", "foundations.png", "components.png", "templates
 }
 if (/\bTODO\b|\bFIXME\b/.test(await read("SPEC.md"))) warnings.push("TODO/FIXME in SPEC.md");
 
+const rootDocs = ["README.md", "SPEC.md", "SKILL.md", "AGENTS.md", "PLATFORMS.md", "CHANGELOG.md", "THIRD-PARTY.md"];
+const machinePath = /[A-Za-z]:[\\/](?:dev|Users|项目|research)\b|\/Users\/[A-Za-z]|\/home\/[a-z]|tools\/(?:shot|interact)\.mjs/i;
+for (const f of rootDocs) {
+  const lines = (await read(f)).split("\n");
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+    if (machinePath.test(line)) errors.push(f + ":" + (i + 1) + " machine-specific path or external tool reference: " + line.trim().slice(0, 120));
+    for (const m of line.matchAll(/\]\(([^)]+)\)/g)) {
+      const target = m[1].split("#")[0];
+      if (!target || /^(?:https?:|mailto:)/.test(target)) continue;
+      if (!(await exists(target))) errors.push(f + ":" + (i + 1) + " missing markdown link target: " + target);
+    }
+  }
+}
+
 console.log("DNDL 4.0 verify:", vars.size, "tokens,", htmlFiles.length, "pages");
 if (warnings.length) console.log("warnings:\n  " + warnings.join("\n  "));
 if (errors.length) {

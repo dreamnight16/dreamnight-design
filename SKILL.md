@@ -21,7 +21,7 @@ DNDL 4.0 的视觉来源是《明日方舟》本体界面语言，主要参考 P
 
 1. **查基线**：确认分支、HEAD、工作树；有未提交改动先停下问清归属。
 2. **看真实项目**：读路由、入口 HTML/CSS/JS、组件树和测试；记录所有页面、弹窗、隐藏页与移动端样式。
-3. **复制固定层**：把 `tokens.css`、`dndl.css`、`js/dndl.js`、`assets/icons.svg`、`assets/fonts/` 放进项目静态资源目录，保持相对路径。移除项目内旧 vendor 目录（如 `public/vendor/dndl3`），同时改所有引用。
+3. **复制固定层**：把 `tokens.css`、`dndl.css`、`js/dndl.js`、`assets/icons.svg`、`assets/mark.svg`、`assets/favicon.svg`、`assets/fonts/` 放进项目静态资源目录，保持相对路径。移除项目内旧 vendor 目录（如 `public/vendor/dndl3`），同时改所有引用。
 4. **重建外壳**：命令顶栏（近黑）+ 侧栏（200px）+ 主内容区（最大 1240px）+ 页脚。从模板页复制真实结构。
 5. **按页面类型重排内容**：
    - 监控/队列/工作台 → 控制台构图：深色命令页头、指标条、密表格与右栏活动。
@@ -149,12 +149,11 @@ DNDL 4.0 的视觉来源是《明日方舟》本体界面语言，主要参考 P
 在固定层仓库（`dreamnight-design`）：
 
 ```bash
-node tools/export-tokens.mjs
-node tools/verify.mjs
-node tools/serve.mjs 4321
-node F:/dev/tools/interact.mjs
-node F:/dev/tools/shot.mjs http://127.0.0.1:4321/index.html out.png 1440 900 view 1500
-node F:/dev/tools/shot.mjs http://127.0.0.1:4321/index.html out-390.png 390 844 full 1200
+node tools/export-tokens.mjs   # 仅在改动令牌后需要
+node tools/verify.mjs          # 静态检查，退出码 0
+node tools/serve.mjs 4321      # 启动本地静态服务器
 ```
+
+启动服务器后在浏览器打开 `http://127.0.0.1:4321/` 逐页人工验收：1440×900 与 390×844 视口下的布局与溢出；键盘 Tab 顺序、Esc 关闭浮层并归还焦点、减弱动效；控制台无错误、无 404。仓库不附带浏览器自动化脚本；如保存验收截图，不要提交草稿。
 
 验收报告必须写清：分支与提交、构建/类型检查/测试命令与退出码、真实截图路径与视口、交互测试结果、未验证项与原因。

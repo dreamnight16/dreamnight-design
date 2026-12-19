@@ -25,20 +25,20 @@ endfield-ui-skill 已完全移出视觉参考体系；本仓库不吸收其配�
 - **代码许可不等于素材版权。** 游戏立绘、头像、界面贴图、截图、阵营与职业图标、罗德岛商标、官方字体（包括官网字体 Bender 与 Novecento 的 woff2）归鹰角网络或各权利人所有。上述 MIT 许可只覆盖仓库作者代码；本仓库不含任何游戏解包素材、官方截图、官方商标或官方字体。
 - **endfield-ui-skill 的许可存在内部冲突**：根 LICENSE 与 README 为 PolyForm Noncommercial 1.0.0，其 SKILL.md 曾写可自由使用。本仓库按根 LICENSE 执行，且按设计决策将其完全移出参考体系，不复制其任何代码、CSS、令牌文件或模板。
 - **原创图标与品牌标**：`assets/icons.svg`、`assets/mark.svg`、`assets/favicon.svg` 为本仓库原创几何绘制，不描摹游戏图标或商标。
-- **Rust / 参考实现**：本仓库无运行时依赖。
+- **运行时依赖**：无；固定层只包含静态 CSS、原生 JavaScript 与本地字体子集。
 
 ## 字体
 
 | 字体 | 许可 | 来源说明 |
 | --- | --- | --- |
-| Saira（可变宽度） | SIL Open Font License 1.1，全文见 `assets/fonts/Saira-OFL.txt` | 属 Google Fonts / Omnibus-Type；工作区早期准备的字体资源，与视觉参考方向无关 |
+| Saira（可变宽度） | SIL Open Font License 1.1，全文见 `assets/fonts/Saira-OFL.txt` | 属 Google Fonts / Omnibus-Type；本项目早期选定的字体资源，与视觉参考方向无关 |
 | Noto Sans SC（子集） | SIL Open Font License 1.1 | 沿用既有 DNDL 资源；子集仅覆盖当前页面用到的汉字与标点 |
 | IBM Plex Mono（子集） | SIL Open Font License 1.1 | 沿用既有 DNDL 资源；子集覆盖当前页面用到的拉丁字符 |
 
-官方游戏字体 Bender、Novecento 不随系统分发，也不在仓库中。
+官方游戏字体 Bender、Novecento 不随系统分发，也不在仓库中。`Noto Sans SC` 与 `IBM Plex Mono` 的 OFL 许可全文目前未随仓库分发；对外再分发字体子集前需补齐对应许可文本。
 
 ## 研究记录
 
-完整调研报告位于工作区 `F:/dev/research/DNDL-4.0-RESEARCH.md`，包含逐仓库源码阅读结论、关键截图、版本证据与许可原文位置，不属于本仓库发布内容。参考仓库克隆位于 `F:/dev/research/external/`。
+逐仓库的调研笔记、版本证据与参考仓库克隆不随本仓库分发；本仓库的公开来源摘要见上表。
 
 本文件是工程风险记录，不是法律意见；再分发或商用前请按各项目仓库最新 LICENSE 复核。

@@ -14,7 +14,7 @@
 | `dndl.css` | 固定层组件：顶栏、侧栏、按钮、表单、面板、表格、状态、浮层、图标与装饰 |
 | `js/dndl.js` | 无依赖交互：对话框、抽屉、菜单、标签页、分段控件、筛选、复制、表单摘要与提示 |
 | `assets/icons.svg` | 40 个 24px 视口线性图标，继承 `currentColor` |
-| `assets/fonts/` | Noto Sans SC、Saira、IBM Plex Mono 子集及许可文件 |
+| `assets/fonts/` | Noto Sans SC、Saira、IBM Plex Mono 子集；Saira 附 `Saira-OFL.txt` |
 | `index.html` 等 8 页 | 概览、视觉基础、组件库、页面模板与四个完整模板页 |
 | `tokens.json` | 导出令牌：`base`、`paper`、`ink` 三组 |
 | `dist/qt/dndl4_tokens.h`、`dist/unity/Dndl4Tokens.cs` | Qt / C++17 与 Unity 的令牌导出 |
@@ -49,7 +49,7 @@ node tools/serve.mjs 4321
 
 ## 接入
 
-1. 把 `tokens.css`、`dndl.css`、`js/dndl.js`、`assets/icons.svg`、`assets/fonts/` 复制到项目的静态资源目录，保持相对路径。
+1. 把 `tokens.css`、`dndl.css`、`js/dndl.js`、`assets/icons.svg`、`assets/mark.svg`、`assets/favicon.svg`、`assets/fonts/` 复制到项目的静态资源目录，保持相对路径。
 2. 在页面 `<head>` 先引入 `tokens.css`，再引入 `dndl.css`，最后引入页面自有样式；在 `</body>` 前以 `defer` 引入 `js/dndl.js`。
 3. 按四种构图之一组织页面，从 `components.html` 与 `template-*.html` 复制真实结构。
 4. 页面 CSS 只写自有前缀的布局类，数值全部使用 `var(--dndl-*)`。
@@ -61,10 +61,10 @@ node tools/serve.mjs 4321
 
 ```bash
 node tools/export-tokens.mjs   # tokens.css → tokens.json、Qt 头文件、Unity 常量
-node tools/verify.mjs          # 令牌一致、页面 CSS 纪律、引用存在
+node tools/verify.mjs          # 令牌一致、页面 CSS 纪律、引用与文档卫生
 ```
 
-交互走查脚本位于工作区 `F:/dev/tools/interact.mjs`（工具，不属于仓库）；截图脚本位于 `F:/dev/tools/shot.mjs`。
+交互走查与截图在真实浏览器中人工完成，仓库不附带浏览器自动化脚本。启动 `node tools/serve.mjs 4321` 后按 `SKILL.md` 的验收步骤检查。
 
 ## 设计边界
 
@@ -72,14 +72,14 @@ node tools/verify.mjs          # 令牌一致、页面 CSS 纪律、引用存在
 - 黄色 `#ffd800` 只作填充与状态；红色只给删除与错误；纸面主按钮为 `#0075a9` 白字。
 - 页面 CSS 不写十六进制颜色、非令牌圆角、阴影或 `!important`；中文不小于 12px。
 - 复制或重写参考仓库的代码时保留 MIT 声明与来源记录；不包含游戏解包素材、官方商标、官方字体或 endfield-ui-skill 的代码与模板。
-- DNDL 2.0 / 3.0 归档在 `archive/dndl-3.0/`；终末地方向的内部草稿已作废。
+- DNDL 1.0 / 2.0 / 3.0 归档在 `archive/`；终末地方向的内部草稿已作废。
 
 ## 限制
 
 - 版本为 `4.0.0-alpha.1`，使用静态 HTML 与原生 CSS/JS，尚无 npm 包或构建产物发布。
 - 字体为页面所需字形子集；新增非拉丁字符前请检查覆盖范围，必要时回退到系统中文字体。
 - Unity 导出仅做令牌常量对齐，实际运行态需要在有许可的编辑器中验证；Qt 头文件为头文件级导出，未在具体产品中联调。
-- 当前截图均由 `tools/shot.mjs` 在 Edge 中对本地真实页面渲染生成（1440×900）。
+- 当前截图由本地静态服务器页面在真实浏览器中渲染截取（1440×900）；截图脚本不随仓库分发。
 
 ## 许可
 
