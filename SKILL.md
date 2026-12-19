@@ -1,72 +1,160 @@
 ---
 name: dndl
-description: DNDL 4.0 设计系统接入与验收。以《明日方舟：终末地》工业视觉语言为主干，提供 tokens、组件、模板与验收清单。用于构建或改版任何接入 DNDL 4.0 的 Web、桌面或移动端界面，以及审查页面是否符合该设计语言。
+description: 按 DNDL 4.0（以《明日方舟》本体界面语法为唯一基准的通用设计系统）设计、改造或审查 DreamNight 的 Web、Electron、Qt 与 Unity 界面。触发场景：新建或重写页面、迁移旧 DNDL 版本、清理 AI 味界面与文案、新增组件、设计验收。
 ---
 
-# DNDL 4.0 · Agent Skill
+# DNDL 4.0 接入 Skill
 
-先读本文件与 `SPEC.md`，再读目标项目的真实内容与功能。不要先改视觉再读规范。
+DNDL 4.0 的视觉来源是《明日方舟》本体界面语言，主要参考 PRTS Design（核心规范与视觉基础）、ak-ui（组件与令牌）、zhou-flavor-design（构图与排版）、arknights-ui（原版比例与交互）。终末地相关方向已完全移除。
 
-## 何时使用
+视觉目标只有三个：**统一、好看、可用**。不做多主题融合，不把风格简化成“黑白灰 + 斜切角 + 工业装饰”。
 
-- 新建或改版任何声明采用 DNDL 4.0 的产品页面。
-- 审查现有页面是否符合 4.0，或修补旧版残留。
-- 需要为产品选择页面构图与组件组合。
+## 读什么
+
+1. `SPEC.md`：数值、组件、构图、文案与验收规则。
+2. `foundations.html`、`components.html`：真实渲染的令牌与组件，复制结构而不是凭记忆重写。
+3. `template-console.html`、`template-catalog.html`、`template-form.html`、`template-archive.html`：四种页面构图。
+4. `tokens.css`、`dndl.css`、`js/dndl.js`：固定层实现。
+5. 目标项目的真实功能、数据、既有测试、路由与组件。
 
 ## 接入步骤
 
-1. 复制固定层到项目：`tokens.css`、`dndl.css`、`js/dndl.js`、`assets/icons.svg`、`assets/fonts/`。保持 CSS 相对路径。
-2. 页面按顺序引入：`tokens.css` → `dndl.css` → 项目自己的页面 CSS。需要额外交互时引入 `js/dndl.js`。
-3. 在 `components.html` 与四个 `template-*.html` 中找到最接近的真实结构，复制并替换为真实内容；不要凭记忆重写组件。
-4. 依据页面任务选构图：持续监控用控制台、检索浏览用目录、创建编辑用表单、长文详情用档案。组合使用，不叠加两套页面标题。
-5. 写项目页面 CSS：只使用 `--dndl-*` Token，类名加项目前缀。禁止写十六进制颜色与覆盖固定层数值。
-6. 执行验收（见下）并留存截图。
+1. **查基线**：确认分支、HEAD、工作树；有未提交改动先停下问清归属。
+2. **看真实项目**：读路由、入口 HTML/CSS/JS、组件树和测试；记录所有页面、弹窗、隐藏页与移动端样式。
+3. **复制固定层**：把 `tokens.css`、`dndl.css`、`js/dndl.js`、`assets/icons.svg`、`assets/fonts/` 放进项目静态资源目录，保持相对路径。移除项目内旧 vendor 目录（如 `public/vendor/dndl3`），同时改所有引用。
+4. **重建外壳**：命令顶栏（近黑）+ 侧栏（200px）+ 主内容区（最大 1240px）+ 页脚。从模板页复制真实结构。
+5. **按页面类型重排内容**：
+   - 监控/队列/工作台 → 控制台构图：深色命令页头、指标条、密表格与右栏活动。
+   - 检索/列表/文档索引 → 目录构图：页头信息 + 左侧类别/筛选 + 纵向条目。
+   - 设置/新建/编辑 → 表单构图：分段表单 + 右侧摘要或说明；错误态真实可见。
+   - 长文/说明/关于 → 档案构图：文档头元信息 + 长文栏 + 目录侧栏。
+   - 不要把每个页面套成同一模板；同一产品可组合构图，但视觉语法一致。
+6. **迁移组件**：逐类映射到 `dndl-*` 结构（按钮、表单、面板、表格、标签、状态、对话框、菜单、通知），不是只换 CSS 变量。旧前缀类全部清零。
+7. **重写页面样式**：只写自有前缀布局类；颜色、间距、字号、字号行高、动效全部引用 `var(--dndl-*)`；不写十六进制颜色、非令牌圆角、阴影、渐变、`!important`。
+8. **文案审计**：按 SPEC 第 11 节逐条清理，包括 README、空状态、错误、设置说明与引导文案。
+9. **验证**：构建/类型检查/测试全跑；启动真实服务或应用，用浏览器真实渲染 1440×900 与 390×844 截图；交互走查；更新文档与截图。
+10. **提交**：本地分支提交，不推送、不部署（除非用户明确授权）。
 
 ## 硬规则
 
-- 圆角 0；切角只给可点对象；黄色只作填充；红只给删除与错误；阴影 `none`。
-- 不用游戏素材、官方商标、官方字体；不把游戏世界观术语带进产品文案。
-- 标题用 Display（Saira 宽体 + 中文重字），正文 Noto Sans SC，技术信息 Plex Mono。
-- 间距为 4 的倍数 Token；控件高 32/40/48；中文不小于 12px。
-- 页面 CSS 不写十六进制颜色；不为深色另写组件；不 fork 固定层。
-- 状态不能只靠颜色；焦点可见；Esc 关闭浮层并归还焦点；支持 `prefers-reduced-motion`。
-- 演示数据必须标注；不能编造实时状态或统计。
-- 文案自然、具体、简短：删除“赋能、驱动、重塑、一站式、无缝、沉浸式”等空泛表达；删除无信息的英文装饰、编号与副标题。保留复杂功能所需的准确说明。按钮用动词。
+- 圆角为 0；不使用切角、斜切按钮、斜带。切角相关令牌与类已不存在。
+- 黄色 `#ffd800` 只作填充与状态；红色只给删除与错误；主按钮纸面用 `--dndl-primary`（白字 AA），终端用 `--dndl-accent`（黑字）。
+- 无投影、无模糊、无毛玻璃、无发光、无渐变。层级由 1px 细线、4px 色条、色块与留白承担。
+- 页面 CSS 不写十六进制 / rgb / hsl；不写非令牌圆角；不写 `!important`。只使用 `var(--dndl-*)`。
+- 间距只用 4 的倍数令牌；中文不小于 12px；控件高 24 / 30 / 36 / 44 / 48px，触摸目标不小于 44px。
+- 一个视图只能有一个主按钮；按钮文字用动词；图标按钮必须带 `aria-label`。
+- 状态同时使用文字与方形点或形状，不只靠颜色。
+- 焦点可见；对话框、抽屉、菜单 Esc 关闭并归还焦点；支持 `prefers-reduced-motion`。
+- 演示或静态数据必须标注；不编造状态、统计、更新时间或用户评价。
+- 文案自然、准确、简短；删除空泛宣传词、无信息副标题、装饰性英文与编号；不把游戏术语写进产品。
+- 不复制游戏素材、官方商标、官方字体；不复制非商业许可项目（如 endfield-ui-skill）的代码与模板。
+- 不修改已排除项目（天童爱丽丝生日会、Mizuki 博客）；不因视觉改动改变业务逻辑、数据、权限、API 或测试断言。
+
+## 可以直接复制的结构
+
+### 页面外壳
+
+```html
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="dndl.css">
+<link rel="stylesheet" href="page.css">
+...
+<header class="dndl-topbar" data-surface="ink">
+  <a class="dndl-brand" href="index.html" aria-label="产品名 首页">
+    <img src="assets/mark.svg" alt="" width="24" height="24" class="dndl-brand__mark">
+    <span class="dndl-brand__name">产品名</span>
+    <span class="dndl-brand__sub">后缀或版本</span>
+  </a>
+  <nav class="dndl-nav" aria-label="主导航">
+    <a class="dndl-nav__link" href="..." aria-current="page">当前页</a>
+    <a class="dndl-nav__link" href="...">其他页</a>
+  </nav>
+</header>
+<main class="dndl-container dndl-section">...</main>
+<footer class="dndl-footer" data-surface="ink">...</footer>
+<script src="js/dndl.js" defer></script>
+```
+
+### 区块标题
+
+```html
+<header class="dndl-heading">
+  <div>
+    <p class="dndl-kicker">SECTION</p>
+    <h2 class="dndl-heading__title">区块标题</h2>
+  </div>
+  <span class="dndl-heading__meta">右侧元信息</span>
+</header>
+```
+
+### 面板与表格
+
+```html
+<section class="dndl-panel">
+  <header class="dndl-panel__head">
+    <h2 class="dndl-panel__title">任务队列</h2>
+    <span class="dndl-panel__meta">演示数据</span>
+  </header>
+  <div class="dndl-table-wrap">
+    <table class="dndl-table">
+      <thead><tr><th>编号</th><th>状态</th><th class="dndl-num">耗时</th></tr></thead>
+      <tbody>
+        <tr class="is-selected"><td>T-0042</td><td><span class="dndl-status dndl-status--running">运行中</span></td><td class="dndl-num">00:42</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+```
+
+### 表单与错误
+
+```html
+<div class="dndl-field">
+  <label class="dndl-field__label" for="email">通知邮箱 <span class="dndl-req" aria-hidden="true">*</span></label>
+  <input class="dndl-input" id="email" name="email" type="email" required
+         value="ops@" aria-invalid="true" aria-describedby="email-error">
+  <p class="dndl-field__error" id="email-error">请输入完整邮箱地址。</p>
+</div>
+```
+
+### 交互钩子
+
+```html
+<button class="dndl-btn dndl-btn--danger" type="button" data-dndl-dialog-open="#confirm-delete">删除任务</button>
+<dialog class="dndl-dialog" id="confirm-delete" aria-labelledby="confirm-delete-title">
+  ...
+  <button class="dndl-btn dndl-btn--outline" type="button" data-dndl-dialog-close>取消</button>
+</dialog>
+```
+
+生命周期细节见 `SPEC.md` 第 9 节与 `js/dndl.js`。
 
 ## 常见错误
 
 | 错误 | 修正 |
 | --- | --- |
-| 只替换 CSS 变量或颜色 | 按模板与组件重构布局、层级与状态。 |
-| 给卡片、输入框加圆角 | 全部直角；切角只给按钮与可点项。 |
-| 用黄色当正文或背景大面积铺开 | 黄色只填充按钮、当前项与警示块。 |
-| 深色区域另写一套颜色 | 给容器加 `data-surface="ink"`，组件自动换 Token。 |
-| 用标题装饰的英文小字 | 只保留真实标签、编号与单位，其余删掉。 |
-| 无意义的卡片网格 | 用表格、键值、列表、面板承载真实信息。 |
-| 用模糊阴影制造层级 | 用 1px/2px 描边、墨色底、切角与三色条。 |
-| 自造图标或 emoji | 使用 `assets/icons.svg` 的 40 个线性图标。 |
+| 只替换 `--d3-` → `--dndl-` 或只改颜色 | 按四种构图重排页面与组件，重新截图验收 |
+| 主按钮用 `#0098dc` + 白字 | 纸面用 `--dndl-primary` 白字；亮青只用于暗面 |
+| 在页面 CSS 写 `#fff`、`rgba(...)` | 用 `--dndl-surface`、`--dndl-ink` 等语义令牌 |
+| 给卡片加圆角、投影、渐变 | DNDL 无这些材质；用 1px 线、色条与选中角标 |
+| 按钮做成切角或斜带 | 系统无切角；保持直角，用主/次/描边/危险区分 |
+| 保留旧类名或旧 vendor | 清理全部旧前缀与旧目录；改前确认页面已切到新路径 |
+| 一个视图多个主操作 | 只保留一个 `dndl-btn--primary`；其余用描边或幽灵 |
+| 表格在 390px 竖排成一列字 | 给 `.dndl-table-wrap` 内表格设置合理最小宽度并横向滚动 |
+| 用虚构数据撑页面 | 标注演示数据或显示真实空状态 |
+| 文案写“开启智能之旅” | 写功能名与真实动作，如“实验记录”“管理训练任务与结果” |
 
-## 组合速查
+## 验收命令
 
-- 页面外壳：`.dndl-topbar` + `.dndl-drawer`（移动端）+ `main` + `.dndl-footer`；页面顶边放 `.dndl-tri`。
-- 页头：普通页用 `.dndl-page-head`；控制台用 `.tpl-console-head`；长文用 `.tpl-archive-cover`。
-- 列表：`.dndl-table` 用于对比；`.dndl-kv` 用于单对象；`.tpl-entry` 用于可检索目录。
-- 反馈：`.dndl-note` 用于页内提示；`.dndl-toast` 用于操作结果；`.dndl-field__error` 用于字段错误。
-- 浮层：`<dialog class="dndl-dialog">` 与 `<dialog class="dndl-drawer">`；菜单用 `.dndl-menu` + `data-dndl-menu-toggle`。
+在固定层仓库（`dreamnight-design`）：
 
-## 验收
+```bash
+node tools/export-tokens.mjs
+node tools/verify.mjs
+node tools/serve.mjs 4321
+node F:/dev/tools/interact.mjs
+node F:/dev/tools/shot.mjs http://127.0.0.1:4321/index.html out.png 1440 900 view 1500
+node F:/dev/tools/shot.mjs http://127.0.0.1:4321/index.html out-390.png 390 844 full 1200
+```
 
-- 1440px 与 390px 真实截图，无横向溢出，无裁切。
-- 无控制台错误与 404；字体加载完成。
-- 键盘：Tab 顺序、焦点可见、Esc 关闭并归还焦点、方向键切换菜单与标签页。
-- 页面 CSS 无十六进制颜色；无圆角、渐变、发光、模糊阴影；演示数据已标注。
-- 文案逐条检查：无空泛宣传词、无无信息副标题与装饰英文、无编造数据。
-- 截图必须实际查看后再宣布完成；构建通过不等于视觉合格。
-
-## 参考
-
-- `SPEC.md`：完整规则与数值。
-- `foundations.html`：色彩、字体、几何、间距、动效、Tokens、无障碍。
-- `components.html`：全部组件与可操作状态。
-- `template-*.html`：四种完整构图。
-- `THIRD-PARTY.md`：外部来源与许可。
+验收报告必须写清：分支与提交、构建/类型检查/测试命令与退出码、真实截图路径与视口、交互测试结果、未验证项与原因。

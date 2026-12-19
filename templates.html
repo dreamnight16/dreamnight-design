@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>页面模板 · DNDL 4.0</title>
-  <meta name="description" content="DNDL 4.0 页面模板：控制台、目录、表单、档案四种构图，覆盖列表、详情、流程与长文阅读。">
+  <meta name="description" content="DNDL 4.0 页面模板：控制台、目录、表单、档案四种构图，全部可操作。">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="tokens.css">
   <link rel="stylesheet" href="dndl.css">
@@ -13,136 +13,120 @@
   <script src="js/dndl.js" defer></script>
 </head>
 <body>
+<a class="dndl-skip-link" href="#main">跳到主要内容</a>
 <header class="dndl-topbar" data-surface="ink">
-  <a class="dndl-brand" href="index.html" aria-label="DNDL 4.0 首页">
-    <svg class="dndl-brand__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="1" y="1" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2"></rect><path d="M7 25 19 7h6L13 25H7Z" fill="var(--dndl-signal-fill)"></path><rect x="24" y="21" width="4" height="4" fill="currentColor"></rect></svg>
-    <span class="dndl-brand__name">DNDL<sup>4.0</sup></span>
-    <span class="dndl-brand__sub">Tactical Archive</span>
-  </a>
-  <nav class="dndl-nav" aria-label="主导航">
-    <a class="dndl-nav__link" href="index.html">概览</a>
-    <a class="dndl-nav__link" href="foundations.html">基础</a>
-    <a class="dndl-nav__link" href="components.html">组件</a>
-    <a class="dndl-nav__link" href="templates.html" aria-current="page">模板</a>
-  </nav>
-  <div class="dndl-topbar__tools">
-    <span class="dndl-topbar__rev">Rev 4.0 · Alpha</span>
-    <button class="dndl-btn dndl-btn--icon dndl-btn--ghost dndl-btn--sm dndl-nav-toggle" type="button" data-dndl-drawer-open="#mobile-menu" aria-label="打开导航菜单">
-      <svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-menu"></use></svg>
-    </button>
+  <div class="dndl-container dndl-container--wide dndl-topbar__inner">
+    <a class="dndl-brand" href="index.html" aria-label="DNDL 4.0 首页">
+      <svg class="dndl-brand__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="1" y="1" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2"/><rect x="6" y="6" width="5" height="20" fill="var(--dndl-header-blue)"/><rect x="15" y="6" width="11" height="5" fill="currentColor"/><rect x="15" y="15" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+      <span class="dndl-brand__name">DNDL<sup>4.0</sup></span>
+      <span class="dndl-brand__sub">DreamNight Design Language</span>
+    </a>
+    <nav class="dndl-nav" aria-label="主导航">
+      <a class="dndl-nav__link" href="index.html">概览</a>
+      <a class="dndl-nav__link" href="foundations.html">基础</a>
+      <a class="dndl-nav__link" href="components.html">组件</a>
+      <a class="dndl-nav__link" href="templates.html" aria-current="page">模板</a>
+    </nav>
+    <div class="dndl-topbar__tools">
+      <span class="dndl-topbar__rev">4.0.0-alpha.1</span>
+      <button class="dndl-btn dndl-btn--icon dndl-btn--sm dndl-nav-toggle" type="button" data-dndl-drawer-open="#mobile-menu" aria-label="打开导航菜单">
+        <svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-menu"></use></svg>
+      </button>
+    </div>
   </div>
 </header>
 <dialog class="dndl-drawer" id="mobile-menu" aria-label="导航菜单">
   <div class="dndl-drawer__head">
     <span class="dndl-brand__name">DNDL<sup>4.0</sup></span>
-    <button class="dndl-btn dndl-btn--icon dndl-btn--ghost dndl-btn--sm" type="button" data-dndl-dialog-close aria-label="关闭导航菜单">
-      <svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-close"></use></svg>
-    </button>
+    <button class="dndl-btn dndl-btn--icon dndl-btn--sm" type="button" data-dndl-dialog-close aria-label="关闭导航菜单"><svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-close"></use></svg></button>
   </div>
   <nav class="dndl-drawer__nav" aria-label="移动端导航">
     <a href="index.html">概览</a>
     <a href="foundations.html">基础</a>
     <a href="components.html">组件</a>
     <a href="templates.html" aria-current="page">模板</a>
+    <a href="templates.html#templates">页面模板</a>
   </nav>
-  <div class="dndl-drawer__foot">DNDL 4.0 · Tactical Archive</div>
+  <div class="dndl-drawer__foot">DNDL 4.0 · 2026-12-19</div>
 </dialog>
-
 <main id="main">
-  <div class="dndl-tri" aria-hidden="true"><span></span><span></span><span></span></div>
-  <section class="dndl-page-head">
-    <div class="dndl-container dndl-page-head__layout">
-      <div class="dndl-page-head__title">
-        <div class="dndl-cluster">
-          <span class="dndl-kicker">Templates</span>
-          <span class="dndl-label">Rev 4.0 / 2026</span>
+  <header class="doc-hero">
+    <div class="dndl-container">
+      <div class="doc-hero__grid">
+        <div>
+          <span class="dndl-kicker">DNDL 4.0 · 页面模板</span>
+          <div class="dndl-heading dndl-heading--lg doc-hero__title"><h1 class="dndl-heading__title">页面模板</h1></div>
+          <p class="dndl-lede doc-hero__lede">同一套语言下的四种构图：控制台处理持续操作，目录处理检索与筛选，表单处理录入与校验，档案处理长文阅读。每个模板都是可直接运行的完整页面。</p>
         </div>
-        <h1 class="dndl-title dndl-title--xl">页面模板</h1>
-        <p class="dndl-lede dndl-page-head__lede">同一套语言下的四种真实构图：控制台面向持续操作，目录面向检索与浏览，表单面向流程与校验，档案面向长文阅读。模板展示的是布局与组件的组合方式，不是可以直接改字的成品页。</p>
+        <dl class="doc-facts" aria-label="模板信息">
+          <div class="doc-facts__row"><dt>模板</dt><dd>4 · 控制台 / 目录 / 表单 / 档案</dd></div>
+          <div class="doc-facts__row"><dt>运行时</dt><dd>js/dndl.js · 原生，无依赖</dd></div>
+          <div class="doc-facts__row"><dt>数据</dt><dd>演示数据均标注</dd></div>
+          <div class="doc-facts__row"><dt>宽度</dt><dd>1440 / 900 / 390 已验收</dd></div>
+          <div class="doc-facts__row"><dt>更新</dt><dd>2026-12-19</dd></div>
+        </dl>
       </div>
-      <div class="dndl-page-head__index" aria-hidden="true">03</div>
-      <dl class="dndl-page-head__meta">
-        <div><dt>Templates</dt><dd>4</dd></div>
-        <div><dt>Layout</dt><dd>Console / Catalog / Form / Archive</dd></div>
-        <div><dt>Runtime</dt><dd>js/dndl.js · 原生，无依赖</dd></div>
-        <div><dt>Data</dt><dd>演示数据均标注</dd></div>
-        <div><dt>Updated</dt><dd>2026-12-19</dd></div>
-      </dl>
     </div>
-  </section>
+  </header>
 
-  <div class="dndl-container dndl-section">
-    <div class="dndl-template-grid">
-      <a class="dndl-card dndl-card--link" href="template-console.html">
-        <img class="dndl-card__img" src="assets/screenshots/template-console.png" alt="控制台模板：深色页头、任务队列表格与节点负载" width="1440" height="900" loading="lazy">
-        <div class="dndl-card__top">
-          <span class="dndl-kicker">Template 01</span>
-          <span class="dndl-tag">工作台</span>
-        </div>
-        <h2 class="dndl-card__title">控制台</h2>
-        <p class="dndl-card__text">墨面页头加升降指标条，左侧任务队列，右侧实时日志与节点负载。用于需要同时盯着状态与进度的持续操作。</p>
-        <div class="dndl-card__foot">
-          <span>Console · 2 列主副区</span>
-          <svg class="dndl-card__arrow" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-arrow-up-right"></use></svg>
-        </div>
-      </a>
-      <a class="dndl-card dndl-card--link" href="template-catalog.html">
-        <img class="dndl-card__img" src="assets/screenshots/template-catalog.png" alt="目录模板：大字号标题、搜索与分类筛选、编号条目列表" width="1440" height="900" loading="lazy">
-        <div class="dndl-card__top">
-          <span class="dndl-kicker">Template 02</span>
-          <span class="dndl-tag">目录</span>
-        </div>
-        <h2 class="dndl-card__title">目录</h2>
-        <p class="dndl-card__text">大标题压住页面，工具条一行解决搜索与分类，编号条目按行排列。筛选在前端完成，空结果给出明确原因。</p>
-        <div class="dndl-card__foot">
-          <span>Catalog · 单列检索流</span>
-          <svg class="dndl-card__arrow" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-arrow-up-right"></use></svg>
-        </div>
-      </a>
-      <a class="dndl-card dndl-card--link" href="template-form.html">
-        <img class="dndl-card__img" src="assets/screenshots/template-form.png" alt="表单模板：分组表单、字段错误态与右侧摘要面板" width="1440" height="900" loading="lazy">
-        <div class="dndl-card__top">
-          <span class="dndl-kicker">Template 03</span>
-          <span class="dndl-tag">表单</span>
-        </div>
-        <h2 class="dndl-card__title">表单</h2>
-        <p class="dndl-card__text">主列分三组填写，右侧摘要随输入更新。错误留在字段旁并配图标，提交后只在本地提示，不发送数据。</p>
-        <div class="dndl-card__foot">
-          <span>Form · 主列与侧栏摘要</span>
-          <svg class="dndl-card__arrow" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-arrow-up-right"></use></svg>
-        </div>
-      </a>
-      <a class="dndl-card dndl-card--link" href="template-archive.html">
-        <img class="dndl-card__img" src="assets/screenshots/template-archive.png" alt="档案模板：墨面封面、宽体标题、元数据与长文正文" width="1440" height="900" loading="lazy">
-        <div class="dndl-card__top">
-          <span class="dndl-kicker">Template 04</span>
-          <span class="dndl-tag">档案</span>
-        </div>
-        <h2 class="dndl-card__title">档案</h2>
-        <p class="dndl-card__text">墨面封面放大标题与元数据，正文按 760px 行宽排布，页边注承载目录、版本与责任说明。适合规范、发布说明与长文详情。</p>
-        <div class="dndl-card__foot">
-          <span>Archive · 正文与页边注</span>
-          <svg class="dndl-card__arrow" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-arrow-up-right"></use></svg>
-        </div>
-      </a>
-    </div>
-
-    <section class="dndl-doc-section" style="margin-top: var(--dndl-space-10)">
-      <div class="dndl-doc-section__head">
-        <h2 class="dndl-doc-section__title">怎么选用</h2>
-        <span class="dndl-label">Selection</span>
+  <div class="doc-layout">
+    <aside class="doc-nav" aria-label="本页目录">
+      <div class="doc-nav__title">本页目录</div>
+      <div class="doc-nav__list">
+        <a class="doc-nav__link" href="#console"><span class="doc-nav__num">01</span>同步控制台</a>
+        <a class="doc-nav__link" href="#catalog"><span class="doc-nav__num">02</span>规范目录</a>
+        <a class="doc-nav__link" href="#form"><span class="doc-nav__num">03</span>新建同步任务</a>
+        <a class="doc-nav__link" href="#archive"><span class="doc-nav__num">04</span>发布说明</a>
       </div>
-      <table class="dndl-table">
-        <thead><tr><th>场景</th><th>用哪个模板</th><th>判断依据</th></tr></thead>
-        <tbody>
-          <tr><td>持续监控、批量操作</td><td>控制台</td><td>用户需要同时看到队列与实时反馈</td></tr>
-          <tr><td>资料、文档、组件索引</td><td>目录</td><td>核心动作是搜索、筛选、逐条进入</td></tr>
-          <tr><td>创建、编辑、配置</td><td>表单</td><td>结果依赖多字段输入与校验</td></tr>
-          <tr><td>规范、发布说明、详情</td><td>档案</td><td>以阅读为主，需要稳定行宽与页边信息</td></tr>
-        </tbody>
-      </table>
-      <p class="dndl-small" style="margin-top: var(--dndl-space-4)">模板之间可以组合：控制台里打开档案、表单完成后回到目录。组合时保留各自的页头层级，不叠加两套页面标题。</p>
-    </section>
+    </aside>
+    <div class="doc-main" id="templates">
+      <div class="tpl-index">
+      <article class="tpl-index__row" id="console">
+        <div class="tpl-index__num" aria-hidden="true">01</div>
+        <a class="tpl-index__shot" href="template-console.html" aria-label="同步控制台模板截图"><img src="assets/screenshots/template-console.png" alt="同步控制台模板截图：1440 宽桌面视图" width="1440" height="900" loading="lazy"></a>
+        <div class="tpl-index__body">
+          <div class="tpl-index__top"><span class="dndl-tag">工作台</span><span class="dndl-meta">页面模板 01</span></div>
+          <h2 class="tpl-index__title"><a href="template-console.html">同步控制台</a></h2>
+          <p class="tpl-index__text">持续操作的工作台：任务队列、节点负载与最近活动在同一屏内，页头给出当前状态与操作。</p>
+          <div class="tpl-index__meta"><span>深色命令页头</span><span>队列表格</span><span>活动流</span></div>
+          <a class="tpl-index__link" href="template-console.html">打开控制台模板<svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-arrow-right"></use></svg></a>
+        </div>
+      </article>
+      <article class="tpl-index__row" id="catalog">
+        <div class="tpl-index__num" aria-hidden="true">02</div>
+        <a class="tpl-index__shot" href="template-catalog.html" aria-label="规范目录模板截图"><img src="assets/screenshots/template-catalog.png" alt="规范目录模板截图：1440 宽桌面视图" width="1440" height="900" loading="lazy"></a>
+        <div class="tpl-index__body">
+          <div class="tpl-index__top"><span class="dndl-tag">目录</span><span class="dndl-meta">页面模板 02</span></div>
+          <h2 class="tpl-index__title"><a href="template-catalog.html">规范目录</a></h2>
+          <p class="tpl-index__text">在页面内搜索并按类别筛选，把文档、组件与模板放进同一个索引；左侧类别栏对应真实筛选。</p>
+          <div class="tpl-index__meta"><span>左侧类别栏</span><span>搜索与筛选</span><span>条目索引</span></div>
+          <a class="tpl-index__link" href="template-catalog.html">打开目录模板<svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-arrow-right"></use></svg></a>
+        </div>
+      </article>
+      <article class="tpl-index__row" id="form">
+        <div class="tpl-index__num" aria-hidden="true">03</div>
+        <a class="tpl-index__shot" href="template-form.html" aria-label="新建同步任务模板截图"><img src="assets/screenshots/template-form.png" alt="新建同步任务模板截图：1440 宽桌面视图" width="1440" height="900" loading="lazy"></a>
+        <div class="tpl-index__body">
+          <div class="tpl-index__top"><span class="dndl-tag">表单</span><span class="dndl-meta">页面模板 03</span></div>
+          <h2 class="tpl-index__title"><a href="template-form.html">新建同步任务</a></h2>
+          <p class="tpl-index__text">分段录入任务信息、调度方式与通知，右侧摘要随输入更新，提交只在本地校验。</p>
+          <div class="tpl-index__meta"><span>分段表单</span><span>校验与错误态</span><span>实时摘要</span></div>
+          <a class="tpl-index__link" href="template-form.html">打开表单模板<svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-arrow-right"></use></svg></a>
+        </div>
+      </article>
+      <article class="tpl-index__row" id="archive">
+        <div class="tpl-index__num" aria-hidden="true">04</div>
+        <a class="tpl-index__shot" href="template-archive.html" aria-label="发布说明模板截图"><img src="assets/screenshots/template-archive.png" alt="发布说明模板截图：1440 宽桌面视图" width="1440" height="900" loading="lazy"></a>
+        <div class="tpl-index__body">
+          <div class="tpl-index__top"><span class="dndl-tag">档案</span><span class="dndl-meta">页面模板 04</span></div>
+          <h2 class="tpl-index__title"><a href="template-archive.html">发布说明</a></h2>
+          <p class="tpl-index__text">长文阅读版式：顶部文档信息、正文长栏与右侧目录，适合发布记录、研究档案与说明文档。</p>
+          <div class="tpl-index__meta"><span>文档头</span><span>正文长栏</span><span>目录侧栏</span></div>
+          <a class="tpl-index__link" href="template-archive.html">打开档案模板<svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-arrow-right"></use></svg></a>
+        </div>
+      </article>
+      </div>
+    </div>
   </div>
 </main>
 <footer class="dndl-footer" data-surface="ink">
@@ -150,11 +134,10 @@
     <div class="dndl-footer__grid">
       <div>
         <div class="dndl-footer__title">DNDL 4.0</div>
-        <p class="dndl-small">以《明日方舟：终末地》工业视觉语言为主干的通用软件设计系统。一套语法，纸面与墨面两种表面。</p>
-        <p class="dndl-label">DreamNight Design Language</p>
+        <p class="dndl-footer__desc">以《明日方舟》本体界面语言为基准的通用软件设计系统。纸面与终端两种模式，共用一套语法、组件与验收规则。</p>
       </div>
       <div>
-        <div class="dndl-label">系统</div>
+        <div class="dndl-footer__title">系统</div>
         <div class="dndl-footer__links">
           <a href="foundations.html">视觉基础</a>
           <a href="components.html">组件库</a>
@@ -163,22 +146,21 @@
         </div>
       </div>
       <div>
-        <div class="dndl-label">规范与资源</div>
+        <div class="dndl-footer__title">规范与资源</div>
         <div class="dndl-footer__links">
           <a href="SPEC.md">设计规范 SPEC</a>
-          <a href="SKILL.md">AI Agent Skill</a>
+          <a href="SKILL.md">AI Agent 接入 Skill</a>
           <a href="THIRD-PARTY.md">研究来源与许可</a>
           <a href="CHANGELOG.md">版本记录</a>
         </div>
       </div>
     </div>
-    <div class="dndl-footer__bottom">
+    <div class="dndl-footer__bar">
       <span>DNDL 4.0 · 2026-12-19</span>
       <span>MIT · 不含游戏素材与商标</span>
-      <span>Documentation built from the live pages</span>
+      <span>DreamNight · 2026</span>
     </div>
   </div>
 </footer>
 </body>
 </html>
-

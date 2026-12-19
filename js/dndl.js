@@ -39,9 +39,12 @@
   }
 
   /* Dialogs & drawers ----------------------------------------------------- */
-  function openDialog(target) {
+  function openDialog(target, opener) {
     const dialog = typeof target === "string" ? qs(target) : target;
-    if (dialog && typeof dialog.showModal === "function" && !dialog.open) dialog.showModal();
+    if (dialog && typeof dialog.showModal === "function" && !dialog.open) {
+      dialog._returnTo = opener || document.activeElement;
+      dialog.showModal();
+    }
   }
   function closeDialog(target) {
     const dialog = typeof target === "string" ? qs(target) : target;
@@ -51,7 +54,7 @@
     document.addEventListener("click", (event) => {
       const opener = event.target.closest("[data-dndl-dialog-open]");
       if (opener) {
-        openDialog(opener.getAttribute("data-dndl-dialog-open"));
+        openDialog(opener.getAttribute("data-dndl-dialog-open"), opener);
         return;
       }
       const closer = event.target.closest("[data-dndl-dialog-close]");
@@ -65,11 +68,8 @@
         if (event.target === dialog) closeDialog(dialog);
       });
       dialog.addEventListener("close", () => {
-        const returnTo = dialog.getAttribute("data-return");
-        if (returnTo) {
-          const el = qs(returnTo);
-          if (el) el.focus();
-        }
+        const returnTo = dialog._returnTo || (dialog.getAttribute("data-return") && qs(dialog.getAttribute("data-return")));
+        if (returnTo && typeof returnTo.focus === "function" && document.contains(returnTo)) returnTo.focus();
       });
       qsa("a[href]", dialog).forEach((a) => {
         a.addEventListener("click", () => closeDialog(dialog));
@@ -78,7 +78,7 @@
     qsa("[data-dndl-drawer-open]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const dialog = qs(btn.getAttribute("data-dndl-drawer-open"));
-        if (dialog) openDialog(dialog);
+        if (dialog) openDialog(dialog, btn);
       });
     });
   }
@@ -290,7 +290,6 @@
           return;
         }
         toast({ title: "已提交", message: "本地演示表单，未发送任何数据。", type: "success" });
-        form.reset();
       });
     });
   }
@@ -299,13 +298,30 @@
   /* Live form summary ----------------------------------------------------- */
   function bindFormReview() {
     qsa("form[data-dndl-review]").forEach((form) => {
+      const scopeSel = form.getAttribute("data-dndl-review");
+      const scope = (scopeSel && scopeSel !== "true" && qs(scopeSel)) || form;
+      const syncFieldState = (field) => {
+        const describedBy = field.getAttribute("aria-describedby");
+        if (!describedBy) return;
+        const errorEl = document.getElementById(describedBy.split(/\s+/)[0]);
+        if (!errorEl || !errorEl.classList.contains("dndl-field__error")) return;
+        const valid = field.checkValidity();
+        if (valid) {
+          field.removeAttribute("aria-invalid");
+          errorEl.hidden = true;
+        } else {
+          field.setAttribute("aria-invalid", "true");
+          errorEl.hidden = false;
+        }
+      };
       const apply = () => {
-        qsa("[data-review-field]", form).forEach((out) => {
+        qsa("[data-review-field]", scope).forEach((out) => {
           const field = form.elements[out.getAttribute("data-review-field")];
           if (!field) return;
           const value = field.tagName === "SELECT" ? field.options[field.selectedIndex]?.textContent : field.value;
           out.textContent = value && value.trim() ? value : "未填写";
         });
+        qsa("input, select, textarea", form).forEach(syncFieldState);
       };
       form.addEventListener("input", apply);
       form.addEventListener("change", apply);
@@ -316,25 +332,29 @@
 
   /* Document nav highlight ------------------------------------------------ */
   function bindDocNav() {
-    const nav = qs(".dndl-doc-nav");
-    if (!nav || !("IntersectionObserver" in window)) return;
+    const nav = qs(".doc-nav, .dndl-doc-nav");
+    if (!nav) return;
     const links = qsa('a[href^="#"]', nav);
     const targets = links.map((a) => document.getElementById(a.getAttribute("href").slice(1))).filter(Boolean);
     if (!targets.length) return;
-    const visible = new Map();
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) visible.set(entry.target.id, entry.boundingClientRect.top);
-        else visible.delete(entry.target.id);
+    const update = () => {
+      const line = Math.min(200, window.innerHeight * 0.3);
+      let current = null;
+      targets.forEach((target) => {
+        const rect = target.getBoundingClientRect();
+        if (rect.top <= line && rect.bottom > line) current = target;
       });
-      if (!visible.size) return;
-      const topId = Array.from(visible.entries()).sort((a, b) => a[1] - b[1])[0][0];
+      if (!current && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+        current = targets[targets.length - 1];
+      }
       links.forEach((a) => {
-        if (a.getAttribute("href") === "#" + topId) a.setAttribute("aria-current", "true");
+        if (current && a.getAttribute("href") === "#" + current.id) a.setAttribute("aria-current", "true");
         else a.removeAttribute("aria-current");
       });
-    }, { rootMargin: "-96px 0px -62% 0px", threshold: 0 });
-    targets.forEach((target) => observer.observe(target));
+    };
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    update();
   }
 
   /* Refresh buttons ------------------------------------------------------- */

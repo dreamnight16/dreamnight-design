@@ -3,187 +3,165 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>表单模板 · DNDL 4.0</title>
-  <meta name="description" content="DNDL 4.0 表单模板：分组字段、校验错误态、右侧摘要与本地演示提交。">
+  <title>新建同步任务 · DNDL 4.0 模板</title>
+  <meta name="description" content="DNDL 4.0 表单模板：分段录入、原生校验与实时摘要。">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="tokens.css">
   <link rel="stylesheet" href="dndl.css">
-  <link rel="stylesheet" href="docs.css">
   <link rel="stylesheet" href="template.css">
   <script src="js/dndl.js" defer></script>
 </head>
 <body>
+<a class="dndl-skip-link" href="#main">跳到主要内容</a>
 <header class="dndl-topbar" data-surface="ink">
-  <a class="dndl-brand" href="index.html" aria-label="DNDL 4.0 首页">
-    <svg class="dndl-brand__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="1" y="1" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2"></rect><path d="M7 25 19 7h6L13 25H7Z" fill="var(--dndl-signal-fill)"></path><rect x="24" y="21" width="4" height="4" fill="currentColor"></rect></svg>
-    <span class="dndl-brand__name">DNDL<sup>4.0</sup></span>
-    <span class="dndl-brand__sub">Tactical Archive</span>
-  </a>
-  <nav class="dndl-nav" aria-label="主导航">
-    <a class="dndl-nav__link" href="index.html">概览</a>
-    <a class="dndl-nav__link" href="foundations.html">基础</a>
-    <a class="dndl-nav__link" href="components.html">组件</a>
-    <a class="dndl-nav__link" href="templates.html" aria-current="page">模板</a>
-  </nav>
-  <div class="dndl-topbar__tools">
-    <span class="dndl-topbar__rev">Rev 4.0 · Alpha</span>
-    <button class="dndl-btn dndl-btn--icon dndl-btn--ghost dndl-btn--sm dndl-nav-toggle" type="button" data-dndl-drawer-open="#mobile-menu" aria-label="打开导航菜单">
-      <svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-menu"></use></svg>
-    </button>
+  <div class="dndl-container dndl-container--wide dndl-topbar__inner">
+    <a class="dndl-brand" href="index.html" aria-label="DNDL 4.0 首页">
+      <svg class="dndl-brand__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="1" y="1" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2"/><rect x="6" y="6" width="5" height="20" fill="var(--dndl-header-blue)"/><rect x="15" y="6" width="11" height="5" fill="currentColor"/><rect x="15" y="15" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+      <span class="dndl-brand__name">DNDL<sup>4.0</sup></span>
+      <span class="dndl-brand__sub">DreamNight Design Language</span>
+    </a>
+    <nav class="dndl-nav" aria-label="主导航">
+      <a class="dndl-nav__link" href="index.html">概览</a>
+      <a class="dndl-nav__link" href="foundations.html">基础</a>
+      <a class="dndl-nav__link" href="components.html">组件</a>
+      <a class="dndl-nav__link" href="templates.html" aria-current="page">模板</a>
+    </nav>
+    <div class="dndl-topbar__tools">
+      <span class="dndl-topbar__rev">4.0.0-alpha.1</span>
+      <button class="dndl-btn dndl-btn--icon dndl-btn--sm dndl-nav-toggle" type="button" data-dndl-drawer-open="#mobile-menu" aria-label="打开导航菜单"><svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-menu"></use></svg></button>
+    </div>
   </div>
 </header>
 <dialog class="dndl-drawer" id="mobile-menu" aria-label="导航菜单">
   <div class="dndl-drawer__head">
     <span class="dndl-brand__name">DNDL<sup>4.0</sup></span>
-    <button class="dndl-btn dndl-btn--icon dndl-btn--ghost dndl-btn--sm" type="button" data-dndl-dialog-close aria-label="关闭导航菜单">
-      <svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-close"></use></svg>
-    </button>
+    <button class="dndl-btn dndl-btn--icon dndl-btn--sm" type="button" data-dndl-dialog-close aria-label="关闭导航菜单"><svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-close"></use></svg></button>
   </div>
   <nav class="dndl-drawer__nav" aria-label="移动端导航">
     <a href="index.html">概览</a>
     <a href="foundations.html">基础</a>
     <a href="components.html">组件</a>
     <a href="templates.html" aria-current="page">模板</a>
+    <a href="templates.html#templates">页面模板</a>
   </nav>
-  <div class="dndl-drawer__foot">DNDL 4.0 · Tactical Archive</div>
+  <div class="dndl-drawer__foot">DNDL 4.0 · 2026-12-19</div>
 </dialog>
-
 <main id="main">
-  <div class="dndl-tri" aria-hidden="true"><span></span><span></span><span></span></div>
-  <section class="dndl-page-head">
-    <div class="dndl-container dndl-page-head__layout">
-      <div class="dndl-page-head__title">
-        <div class="dndl-cluster">
-          <span class="dndl-kicker">Form</span>
-          <span class="dndl-label">Template 03 / 2026</span>
-        </div>
-        <h1 class="dndl-title">新建同步任务</h1>
-        <p class="dndl-lede dndl-page-head__lede">填写任务信息、调度方式与通知。提交只在本地校验并给出提示，不发送任何数据。</p>
+  <header class="tpl-head">
+    <div class="tpl-head__inner">
+      <div class="tpl-head__main">
+        <span class="dndl-kicker">模板 03 / 表单</span>
+        <h1 class="tpl-head__title">新建同步任务</h1>
+        <p class="tpl-head__sub">填写任务信息、调度方式与通知。提交只在本地校验并给出提示，不发送任何数据。</p>
       </div>
-      <div class="dndl-page-head__index" aria-hidden="true">03</div>
-      <dl class="dndl-page-head__meta">
-        <div><dt>Groups</dt><dd>3</dd></div>
-        <div><dt>Validation</dt><dd>原生约束 + aria-invalid</dd></div>
-        <div><dt>Submit</dt><dd>本地演示</dd></div>
-        <div><dt>Updated</dt><dd>2026-12-19</dd></div>
+      <dl class="tpl-head__facts" aria-label="表单信息">
+        <div><dt>分组</dt><dd>3</dd></div>
+        <div><dt>校验</dt><dd>原生约束 + aria-invalid</dd></div>
+        <div><dt>提交</dt><dd>本地演示</dd></div>
+        <div><dt>更新</dt><dd>2026-12-19</dd></div>
       </dl>
     </div>
-  </section>
+  </header>
 
-  <div class="dndl-container dndl-section">
-    <form class="tpl-form-layout" data-dndl-demo-form data-dndl-review novalidate>
-      <div>
-        <section class="tpl-form-section">
-          <h2 class="tpl-form-section__legend">基本信息<span>01 / Basic</span></h2>
-          <div class="dndl-form-grid">
+  <div class="tpl-wrap">
+    <div class="tpl-form-layout">
+      <form class="tpl-form" id="new-task-form" data-dndl-demo-form data-dndl-review="#form-summary" novalidate>
+        <section class="tpl-form-section" aria-labelledby="sec-basic">
+          <div class="tpl-form-section__head"><span class="tpl-form-section__num">01</span><h2 class="tpl-form-section__title" id="sec-basic">基本信息</h2></div>
+          <div class="tpl-form-grid">
             <div class="dndl-field">
-              <label class="dndl-field__label" for="f-name">任务名称 <span class="dndl-req" aria-hidden="true">*</span></label>
-              <input class="dndl-input" id="f-name" name="name" type="text" required maxlength="40" placeholder="例如：每日索引同步" aria-describedby="f-name-hint">
-              <p class="dndl-field__help" id="f-name-hint">会在队列与日志中使用这个名称。</p>
+              <label class="dndl-field__label" for="taskname">任务名称 <span class="dndl-req">*</span></label>
+              <input class="dndl-input" id="taskname" name="taskname" type="text" placeholder="例如：每日索引同步" required>
+              <span class="dndl-field__help">会在队列与日志中使用这个名称。</span>
             </div>
             <div class="dndl-field">
-              <label class="dndl-field__label" for="f-owner">负责人</label>
-              <select class="dndl-select" id="f-owner" name="owner">
-                <option>值班队列</option>
-                <option>数据平台</option>
-                <option>前端基础组</option>
+              <label class="dndl-field__label" for="owner">负责人</label>
+              <select class="dndl-select" id="owner" name="owner">
+                <option selected>值班队列</option><option>林澈</option><option>周遥</option>
               </select>
-              <p class="dndl-field__help">失败告警发送给该负责人。</p>
+              <span class="dndl-field__help">失败告警发送给该负责人。</span>
             </div>
             <div class="dndl-field">
-              <label class="dndl-field__label" for="f-code">任务编号</label>
+              <label class="dndl-field__label" for="taskid">任务编号</label>
               <div class="dndl-input-group">
                 <span class="dndl-input-group__addon">TASK</span>
-                <input class="dndl-input dndl-input--mono" id="f-code" name="code" type="text" value="0042" readonly aria-describedby="f-code-hint">
+                <input class="dndl-input dndl-input--mono" id="taskid" name="taskid" type="text" value="0042" maxlength="4">
               </div>
-              <p class="dndl-field__help" id="f-code-hint">四位数字，创建后不可修改。</p>
+              <span class="dndl-field__help">四位数字，创建后不可修改。</span>
             </div>
             <div class="dndl-field">
-              <label class="dndl-field__label" for="f-email">通知邮箱 <span class="dndl-req" aria-hidden="true">*</span></label>
-              <input class="dndl-input" id="f-email" name="email" type="email" required value="ops@" aria-invalid="true" aria-describedby="f-email-error">
-              <p class="dndl-field__error" id="f-email-error"><svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-alert"></use></svg>缺少域名。</p>
+              <label class="dndl-field__label" for="email">通知邮箱 <span class="dndl-req">*</span></label>
+              <input class="dndl-input" id="email" name="email" type="email" value="ops@" required aria-invalid="true" aria-describedby="email-error">
+              <span class="dndl-field__error" id="email-error"><svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-alert"></use></svg>请输入完整邮箱地址。</span>
+            </div>
+            <div class="dndl-field tpl-span-2">
+              <label class="dndl-field__label" for="note">备注</label>
+              <textarea class="dndl-textarea" id="note" name="note" rows="3" placeholder="触发条件、依赖或回滚方式"></textarea>
+              <span class="dndl-field__help">选填。</span>
             </div>
           </div>
         </section>
 
-        <section class="tpl-form-section">
-          <h2 class="tpl-form-section__legend">调度<span>02 / Schedule</span></h2>
-          <div class="dndl-field">
-            <span class="dndl-field__label" id="f-trigger-label">触发方式</span>
-            <div class="dndl-seg" data-dndl-seg aria-labelledby="f-trigger-label">
-              <button type="button" aria-pressed="true" data-value="手动">手动</button>
-              <button type="button" aria-pressed="false" data-value="定时">定时</button>
-              <button type="button" aria-pressed="false" data-value="Webhook">Webhook</button>
-            </div>
-          </div>
-          <div class="dndl-form-grid" style="margin-top: var(--dndl-space-5)">
-            <div class="dndl-field">
-              <label class="dndl-field__label" for="f-time">执行窗口</label>
-              <input class="dndl-input" id="f-time" name="window" type="time" value="02:00">
-              <p class="dndl-field__help">只在手动或定时触发时生效。</p>
+        <section class="tpl-form-section" aria-labelledby="sec-schedule">
+          <div class="tpl-form-section__head"><span class="tpl-form-section__num">02</span><h2 class="tpl-form-section__title" id="sec-schedule">调度</h2></div>
+          <div class="tpl-form-grid">
+            <div class="dndl-field tpl-span-2">
+              <span class="dndl-field__label" id="trigger-label">触发方式</span>
+              <div class="dndl-seg" role="group" aria-labelledby="trigger-label" data-dndl-seg>
+                <button class="dndl-seg__btn" type="button" aria-pressed="true" data-value="manual">手动</button>
+                <button class="dndl-seg__btn" type="button" aria-pressed="false" data-value="scheduled">定时</button>
+                <button class="dndl-seg__btn" type="button" aria-pressed="false" data-value="webhook">Webhook</button>
+              </div>
             </div>
             <div class="dndl-field">
-              <label class="dndl-field__label" for="f-retry">失败重试</label>
-              <select class="dndl-select" id="f-retry" name="retry">
-                <option>不重试</option>
-                <option selected>最多 2 次</option>
-                <option>最多 5 次</option>
+              <label class="dndl-field__label" for="time">执行窗口</label>
+              <input class="dndl-input dndl-input--mono" id="time" name="time" type="time" value="02:00">
+              <span class="dndl-field__help">只在定时触发时生效。</span>
+            </div>
+            <div class="dndl-field">
+              <label class="dndl-field__label" for="retry">失败重试</label>
+              <select class="dndl-select" id="retry" name="retry">
+                <option>不重试</option><option selected>最多 2 次</option><option>最多 5 次</option>
               </select>
-              <p class="dndl-field__help">每次重试间隔 30 秒。</p>
+              <span class="dndl-field__help">每次重试间隔 30 秒。</span>
             </div>
-          </div>
-          <div class="dndl-field" style="margin-top: var(--dndl-space-4)">
-            <label class="dndl-switch">
-              <input type="checkbox" name="serial" checked>
-              <span class="dndl-switch__text">同一时间只运行一个实例</span>
-            </label>
+            <div class="dndl-field tpl-span-2">
+              <label class="dndl-switch"><input type="checkbox" name="single" checked><span class="dndl-switch__track" aria-hidden="true"></span><span class="dndl-switch__text">同一时间只运行一个实例</span></label>
+            </div>
           </div>
         </section>
 
-        <section class="tpl-form-section">
-          <h2 class="tpl-form-section__legend">通知<span>03 / Notify</span></h2>
-          <div class="dndl-field">
-            <label class="dndl-field__label" for="f-note">备注 <span class="dndl-field__opt">可选</span></label>
-            <textarea class="dndl-textarea" id="f-note" name="note" rows="4" placeholder="触发条件、依赖或回滚方式"></textarea>
-          </div>
-          <div class="dndl-field" style="margin-top: var(--dndl-space-4)">
-            <label class="dndl-choice">
-              <input class="dndl-check" type="checkbox" name="log" checked>
-              <span class="dndl-choice__title">记录执行日志</span>
-            </label>
-            <p class="dndl-field__help">保留 30 天，可导出为纯文本。</p>
+        <section class="tpl-form-section" aria-labelledby="sec-notify">
+          <div class="tpl-form-section__head"><span class="tpl-form-section__num">03</span><h2 class="tpl-form-section__title" id="sec-notify">通知</h2></div>
+          <div class="tpl-form-grid">
+            <label class="dndl-choice"><input type="checkbox" name="log" checked><span class="dndl-choice__text"><span>记录执行日志</span><span class="dndl-choice__help">保留 30 天，可导出为纯文本。</span></span></label>
+            <label class="dndl-choice"><input type="checkbox" name="notify" checked><span class="dndl-choice__text"><span>仅在失败时通知</span><span class="dndl-choice__help">成功执行不发送消息。</span></span></label>
           </div>
         </section>
 
         <div class="tpl-form-actions">
-          <button class="dndl-btn dndl-btn--primary" type="submit">创建任务<svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-arrow-right"></use></svg></button>
-          <button class="dndl-btn dndl-btn--outline" type="reset">重置</button>
-          <span class="tpl-form-actions__hint">本地演示，不发送数据。</span>
+          <button class="dndl-btn dndl-btn--primary" type="submit">创建任务</button>
+          <button class="dndl-btn" type="reset">重置</button>
+          <span class="dndl-meta">本地演示，不发送数据。</span>
         </div>
-      </div>
+      </form>
 
-      <aside class="tpl-review" aria-label="任务摘要">
-        <div class="dndl-panel">
-          <div class="dndl-panel__head">
-            <h2 class="dndl-panel__title">摘要</h2>
-            <span class="dndl-panel__meta">随输入更新</span>
-          </div>
+      <aside class="tpl-form-aside" id="form-summary" aria-label="表单摘要">
+        <section class="dndl-panel" aria-labelledby="summary-title">
+          <div class="dndl-panel__head"><span class="dndl-panel__title" id="summary-title">摘要</span><span class="dndl-panel__meta">随输入更新</span></div>
           <div class="dndl-panel__body">
-            <dl class="tpl-review__list">
-              <div class="tpl-review__row"><dt>任务名称</dt><dd data-review-field="name">未填写</dd></div>
-              <div class="tpl-review__row"><dt>负责人</dt><dd data-review-field="owner">值班队列</dd></div>
-              <div class="tpl-review__row"><dt>通知邮箱</dt><dd data-review-field="email">ops@</dd></div>
-              <div class="tpl-review__row"><dt>重试</dt><dd data-review-field="retry">最多 2 次</dd></div>
+            <dl class="dndl-kv">
+              <div><dt>任务名称</dt><dd data-review-field="taskname">未填写</dd></div>
+              <div><dt>负责人</dt><dd data-review-field="owner">值班队列</dd></div>
+              <div><dt>通知邮箱</dt><dd data-review-field="email">ops@</dd></div>
+              <div><dt>失败重试</dt><dd data-review-field="retry">最多 2 次</dd></div>
             </dl>
-            <p class="tpl-review__note">摘要只读取当前表单的值，不保存草稿。创建成功后，任务会出现在控制台的队列中。</p>
+            <p class="tpl-form-note">摘要只读取当前表单的值，不保存草稿。创建成功后，任务会出现在控制台的队列中。</p>
           </div>
-          <div class="dndl-panel__foot">
-            <a class="dndl-link" href="template-console.html">返回控制台</a>
-            <span class="dndl-panel__meta">TASK-0042</span>
-          </div>
-        </div>
+          <div class="dndl-panel__foot"><a class="dndl-link" href="template-console.html">返回控制台</a><code>TASK-0042</code></div>
+        </section>
       </aside>
-    </form>
+    </div>
   </div>
 </main>
 <footer class="dndl-footer" data-surface="ink">
@@ -191,11 +169,10 @@
     <div class="dndl-footer__grid">
       <div>
         <div class="dndl-footer__title">DNDL 4.0</div>
-        <p class="dndl-small">以《明日方舟：终末地》工业视觉语言为主干的通用软件设计系统。一套语法，纸面与墨面两种表面。</p>
-        <p class="dndl-label">DreamNight Design Language</p>
+        <p class="dndl-footer__desc">以《明日方舟》本体界面语言为基准的通用软件设计系统。纸面与终端两种模式，共用一套语法、组件与验收规则。</p>
       </div>
       <div>
-        <div class="dndl-label">系统</div>
+        <div class="dndl-footer__title">系统</div>
         <div class="dndl-footer__links">
           <a href="foundations.html">视觉基础</a>
           <a href="components.html">组件库</a>
@@ -204,23 +181,21 @@
         </div>
       </div>
       <div>
-        <div class="dndl-label">规范与资源</div>
+        <div class="dndl-footer__title">规范与资源</div>
         <div class="dndl-footer__links">
           <a href="SPEC.md">设计规范 SPEC</a>
-          <a href="SKILL.md">AI Agent Skill</a>
+          <a href="SKILL.md">AI Agent 接入 Skill</a>
           <a href="THIRD-PARTY.md">研究来源与许可</a>
           <a href="CHANGELOG.md">版本记录</a>
         </div>
       </div>
     </div>
-    <div class="dndl-footer__bottom">
+    <div class="dndl-footer__bar">
       <span>DNDL 4.0 · 2026-12-19</span>
       <span>MIT · 不含游戏素材与商标</span>
-      <span>Documentation built from the live pages</span>
+      <span>DreamNight · 2026</span>
     </div>
   </div>
 </footer>
 </body>
 </html>
-
-

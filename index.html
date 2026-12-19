@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>DNDL 4.0 · Tactical Archive</title>
-  <meta name="description" content="DNDL 4.0：以《明日方舟：终末地》工业视觉语言为主干的通用软件设计系统。一套语法，纸面与墨面两种表面。">
+  <title>DNDL 4.0 · 明日方舟界面系统</title>
+  <meta name="description" content="DNDL 4.0：以《明日方舟》本体界面语言为唯一基准的通用软件设计系统。纸面与终端两种模式，同一套语法、组件与验收规则。">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="tokens.css">
   <link rel="stylesheet" href="dndl.css">
@@ -14,28 +14,30 @@
 <body>
 <a class="dndl-skip-link" href="#main">跳到主要内容</a>
 <header class="dndl-topbar" data-surface="ink">
-  <a class="dndl-brand" href="index.html" aria-label="DNDL 4.0 首页">
-    <svg class="dndl-brand__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="1" y="1" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2"></rect><path d="M7 25 19 7h6L13 25H7Z" fill="var(--dndl-signal-fill)"></path><rect x="24" y="21" width="4" height="4" fill="currentColor"></rect></svg>
-    <span class="dndl-brand__name">DNDL<sup>4.0</sup></span>
-    <span class="dndl-brand__sub">Tactical Archive</span>
-  </a>
-  <nav class="dndl-nav" aria-label="主导航">
+  <div class="dndl-container dndl-container--wide dndl-topbar__inner">
+    <a class="dndl-brand" href="index.html" aria-label="DNDL 4.0 首页">
+      <svg class="dndl-brand__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="1" y="1" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2"/><rect x="6" y="6" width="5" height="20" fill="var(--dndl-header-blue)"/><rect x="15" y="6" width="11" height="5" fill="currentColor"/><rect x="15" y="15" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+      <span class="dndl-brand__name">DNDL<sup>4.0</sup></span>
+      <span class="dndl-brand__sub">DreamNight Design Language</span>
+    </a>
+    <nav class="dndl-nav" aria-label="主导航">
       <a class="dndl-nav__link" href="index.html" aria-current="page">概览</a>
       <a class="dndl-nav__link" href="foundations.html">基础</a>
       <a class="dndl-nav__link" href="components.html">组件</a>
       <a class="dndl-nav__link" href="templates.html">模板</a>
-  </nav>
-  <div class="dndl-topbar__tools">
-    <span class="dndl-topbar__rev">Rev 4.0 · Alpha</span>
-    <button class="dndl-btn dndl-btn--icon dndl-btn--ghost dndl-btn--sm dndl-nav-toggle" type="button" data-dndl-drawer-open="#mobile-menu" aria-label="打开导航菜单">
-      <svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-menu"></use></svg>
-    </button>
+    </nav>
+    <div class="dndl-topbar__tools">
+      <span class="dndl-topbar__rev">4.0.0-alpha.1</span>
+      <button class="dndl-btn dndl-btn--icon dndl-btn--sm dndl-nav-toggle" type="button" data-dndl-drawer-open="#mobile-menu" aria-label="打开导航菜单">
+        <svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-menu"></use></svg>
+      </button>
+    </div>
   </div>
 </header>
 <dialog class="dndl-drawer" id="mobile-menu" aria-label="导航菜单">
   <div class="dndl-drawer__head">
     <span class="dndl-brand__name">DNDL<sup>4.0</sup></span>
-    <button class="dndl-btn dndl-btn--icon dndl-btn--ghost dndl-btn--sm" type="button" data-dndl-dialog-close aria-label="关闭导航菜单">
+    <button class="dndl-btn dndl-btn--icon dndl-btn--sm" type="button" data-dndl-dialog-close aria-label="关闭导航菜单">
       <svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-close"></use></svg>
     </button>
   </div>
@@ -44,161 +46,173 @@
     <a href="foundations.html">基础</a>
     <a href="components.html">组件</a>
     <a href="templates.html">模板</a>
+    <a href="templates.html#templates">页面模板</a>
   </nav>
-  <div class="dndl-drawer__foot">DNDL 4.0 · Tactical Archive</div>
+  <div class="dndl-drawer__foot">DNDL 4.0 · 2026-12-19</div>
 </dialog>
 <main id="main">
-  <div class="dndl-tri" aria-hidden="true"><span></span><span></span><span></span></div>
-  <section class="dndl-hero" data-surface="ink" aria-labelledby="hero-title">
-    <div class="dndl-hero__slash" aria-hidden="true"></div>
-    <div class="dndl-container">
-      <div class="dndl-hero__layout">
-        <div>
-          <div class="dndl-cluster">
-            <span class="dndl-kicker dndl-kicker--signal">DreamNight Design Language</span>
-            <span class="dndl-label">Rev 4.0 / 2026</span>
-          </div>
-          <h1 id="hero-title" class="dndl-wordmark dndl-hero__title">Tactical<br><span class="dndl-wordmark--hollow">Archive</span><span class="cn">明日方舟视觉语言<br>通用软件设计系统</span></h1>
-          <p class="dndl-lede dndl-hero__lede">以《明日方舟：终末地》的工业视觉语言为主干：信息层级、精密几何、功能性色彩与状态反馈。</p>
-          <div class="dndl-hero__actions">
-            <a class="dndl-btn dndl-btn--primary" href="components.html">查看组件
-              <svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-arrow-right"></use></svg>
-            </a>
-            <a class="dndl-btn dndl-btn--outline" href="foundations.html">基础规范</a>
-            <a class="dndl-btn dndl-btn--ghost" href="templates.html">页面模板
-              <svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-arrow-up-right"></use></svg>
-            </a>
-          </div>
+  <section class="home-hero" data-surface="ink" aria-labelledby="hero-title">
+    <span class="home-hero__mark" aria-hidden="true">DNDL 4.0</span>
+    <div class="dndl-halftone home-hero__halftone" aria-hidden="true"></div>
+    <div class="dndl-container home-hero__inner">
+      <div>
+        <span class="dndl-kicker home-hero__kicker">DreamNight Design Language · 4.0</span>
+        <h1 id="hero-title" class="home-hero__title">明日方舟界面系统<small>服务真实软件的通用设计语言</small></h1>
+        <p class="home-hero__lede">以《明日方舟》本体的界面语言为唯一基准：档案式的信息层级、终端式的操作反馈、1px 细线与蓝色强调，以及由真实数据形成的密度。纸面与终端是同一套语法。</p>
+        <div class="dndl-cluster home-hero__actions">
+          <a class="dndl-btn dndl-btn--primary" href="components.html">查看组件<svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-arrow-right"></use></svg></a>
+          <a class="dndl-btn dndl-btn--outline" href="foundations.html">基础规范</a>
+          <a class="dndl-btn dndl-btn--ghost" href="templates.html">页面模板<svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-arrow-up-right"></use></svg></a>
         </div>
-        <aside class="dndl-hero__aside" aria-label="系统信息">
-          <div class="dndl-hero__stamp">
-            <strong>DNDL 4.0 / Alpha</strong>
-            <span>REV · 2026-12-19</span>
-            <span>TYPE · Saira / Noto Sans SC / IBM Plex Mono</span>
-            <span>SURFACE · Paper + Ink</span>
-            <span>RULES · SPEC.md</span>
-          </div>
-        </aside>
       </div>
+      <aside class="home-hero__plate" aria-label="系统信息">
+        <div class="home-hero__plate-top">
+          <div>
+            <div class="home-hero__plate-label">System Version</div>
+            <div class="home-hero__plate-version">4.0</div>
+            <div class="home-hero__plate-sub">DNDL · 2026-12-19</div>
+          </div>
+          <span class="dndl-tag dndl-tag--yellow">Alpha</span>
+        </div>
+        <dl class="doc-facts">
+          <div class="doc-facts__row"><dt>主参考</dt><dd>PRTS Design</dd></div>
+          <div class="doc-facts__row"><dt>视觉来源</dt><dd>明日方舟本体</dd></div>
+          <div class="doc-facts__row"><dt>模式</dt><dd>纸面 / 终端</dd></div>
+          <div class="doc-facts__row"><dt>字体</dt><dd>Noto Sans SC · Saira · IBM Plex Mono</dd></div>
+          <div class="doc-facts__row"><dt>组件</dt><dd>8 类 · 40 图标</dd></div>
+          <div class="doc-facts__row"><dt>模板</dt><dd>4 种页面构图</dd></div>
+        </dl>
+      </aside>
     </div>
   </section>
 
-  <div class="dndl-container">
-    <div class="dndl-index-strip dndl-index-strip--flush" role="list" aria-label="系统入口">
-      <a class="dndl-index-strip__item" href="foundations.html" role="listitem">
-        <div class="dndl-index-strip__num">01</div>
-        <div class="dndl-index-strip__label">色彩 / 字体 / 几何 / 排版</div>
-      </a>
-      <a class="dndl-index-strip__item" href="components.html" role="listitem">
-        <div class="dndl-index-strip__num">02</div>
-        <div class="dndl-index-strip__label">按钮 / 表单 / 数据 / 浮层</div>
-      </a>
-      <a class="dndl-index-strip__item" href="templates.html" role="listitem">
-        <div class="dndl-index-strip__num">03</div>
-        <div class="dndl-index-strip__label">控制台 / 目录 / 表单 / 档案</div>
-      </a>
-      <a class="dndl-index-strip__item" href="SKILL.md" role="listitem">
-        <div class="dndl-index-strip__num">04</div>
-        <div class="dndl-index-strip__label">AI Agent 接入 Skill</div>
-      </a>
+  <nav class="home-index" aria-label="快速入口">
+    <div class="dndl-container">
+      <div class="home-index__grid">
+        <a class="home-index__item" href="foundations.html"><span class="home-index__num">01</span><span class="home-index__label">基础规范</span></a>
+        <a class="home-index__item" href="components.html"><span class="home-index__num">02</span><span class="home-index__label">组件库</span></a>
+        <a class="home-index__item" href="templates.html"><span class="home-index__num">03</span><span class="home-index__label">页面模板</span></a>
+        <a class="home-index__item" href="SKILL.md"><span class="home-index__num">04</span><span class="home-index__label">AI Agent 接入 Skill</span></a>
+      </div>
     </div>
-  </div>
+  </nav>
 
   <section class="dndl-section" id="position">
     <div class="dndl-container">
       <div class="dndl-section-head">
-        <span class="dndl-section-head__index">01</span>
-        <div>
-          <span class="dndl-kicker">Position</span>
-          <h2 class="dndl-h2">一条语法，不是一套主题</h2>
+        <div class="dndl-heading">
+          <h2 class="dndl-heading__title">设计立场</h2>
         </div>
-        <span class="dndl-label dndl-section-head__meta">From composition, not decoration</span>
+        <span class="dndl-label dndl-section-head__meta">01</span>
       </div>
       <div class="dndl-split">
         <div class="dndl-stack">
           <p class="dndl-title dndl-title--xl">信息先于装饰，<br>层级来自秩序。</p>
-          <p class="dndl-body">4.0 放弃 2.0 与 3.0 的双主题与融合路线，只保留一种视觉语法：大字号标题与精细辅助信息形成对比，直角几何与精确网格构成秩序，功能色只在有含义的地方出现，编号与标签用于定位，而不是装点。</p>
-          <p class="dndl-body">纸面用于阅读、表单与长内容；墨面用于封面、导航与强调区块。二者在同一页面中按信息角色组合，不提供全局换肤。不同产品保留自己的信息架构，但共享同一套语法与组件实现。</p>
+          <p class="dndl-body">DNDL 4.0 以《明日方舟》本体的界面语言为唯一基准，主参考为 PRTS Design。纸面模式使用浅灰底与白面板，终端模式使用近黑底与冷灰面板；二者共用同一组语义 Token、排版角色和组件实现，不是两套独立主题。</p>
+          <p class="dndl-body">黑色命令栏贯穿两种模式。区块标题使用 4px 蓝色竖条，表格与日志使用 1px 细线和等宽数字，强调色只标记当前项、主操作和状态。没有切角、渐变、发光、投影卡片或装饰性编号。</p>
+          <p class="dndl-body">不同产品保留自己的信息架构；统一的是语法、组件、状态表达与验收标准。</p>
           <div class="dndl-cluster">
-            <a class="dndl-link dndl-link--arrow" href="foundations.html">阅读基础规范
-              <svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-arrow-right"></use></svg>
-            </a>
+            <a class="dndl-link dndl-link--arrow" href="foundations.html">阅读基础规范<svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-arrow-right"></use></svg></a>
             <a class="dndl-link dndl-link--arrow" href="archive/dndl-3.0/README.md">查看 3.0 归档</a>
           </div>
         </div>
         <div class="dndl-stack">
-          <div class="dndl-panel dndl-panel--cut">
+          <div class="dndl-panel">
             <div class="dndl-panel__head">
               <span class="dndl-panel__title">设计边界</span>
               <span class="dndl-panel__meta">Scope</span>
             </div>
             <div class="dndl-panel__body">
               <dl class="dndl-kv">
-                <div><dt>只做</dt><dd>统一的视觉语法、可复用组件、真实页面模板与可执行规范。</dd></div>
-                <div><dt>不做</dt><dd>多主题融合、渐变与玻璃质感、大圆角、发光阴影、装饰性英文标签。</dd></div>
-                <div><dt>不借</dt><dd>不改写游戏世界观术语，不搬运游戏解包素材、商标或受限制资源。</dd></div>
-                <div><dt>验收</dt><dd>真实构建与浏览器渲染检查。源码、Token 数量或构建通过都不能替代视觉判断。</dd></div>
+                <div><dt>只做</dt><dd>统一的视觉语法、可复用组件、四种页面模板与可执行规范。</dd></div>
+                <div><dt>不做</dt><dd>切角几何、荧光强调、渐变发光、圆角卡片与装饰性编号。</dd></div>
+                <div><dt>不借</dt><dd>游戏解包素材、官方字体与商标，游戏世界观术语。</dd></div>
+                <div><dt>验收</dt><dd>真实浏览器渲染对照参考页面。构建通过或 Token 数量不能替代视觉判断。</dd></div>
               </dl>
             </div>
           </div>
           <div class="dndl-note dndl-note--info">
             <svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-info"></use></svg>
-            <div class="dndl-note__body">
-              <span class="dndl-note__title">纸面与墨面不是两套主题</span>
-              它们共享同一组 Token 角色与组件实现，只切换明度角色。页面里可以在任意区块切换 <code class="dndl-inline-code">data-surface</code>，不需要主题切换器。
-            </div>
+            <div class="dndl-note__body"><span class="dndl-note__title">纸面与终端不是两套主题</span>它们共享同一组 Token 角色与组件。页面可在 <code class="dndl-inline-code">data-theme="dark"</code> 下整体切换到终端模式，也可用 <code class="dndl-inline-code">data-surface="ink"</code> 只标记局部深色区块。</div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="dndl-section" id="specimen">
+  <section class="dndl-section" id="entries">
     <div class="dndl-container">
       <div class="dndl-section-head">
-        <span class="dndl-section-head__index">02</span>
-        <div>
-          <span class="dndl-kicker">Surface Pair</span>
-          <h2 class="dndl-h2">同一语法，两种明度角色</h2>
+        <div class="dndl-heading">
+          <h2 class="dndl-heading__title">系统入口</h2>
         </div>
-        <span class="dndl-label dndl-section-head__meta">Paper / Ink</span>
+        <span class="dndl-label dndl-section-head__meta">12 项</span>
+      </div>
+      <div class="dndl-tile-grid">
+        <a class="dndl-tile" href="foundations.html"><svg class="dndl-tile__icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-layers"></use></svg><span class="dndl-tile__label">基础规范</span></a>
+        <a class="dndl-tile" href="components.html"><svg class="dndl-tile__icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-grid"></use></svg><span class="dndl-tile__label">组件库</span></a>
+        <a class="dndl-tile" href="templates.html"><svg class="dndl-tile__icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-file"></use></svg><span class="dndl-tile__label">页面模板</span></a>
+        <a class="dndl-tile" href="SPEC.md"><svg class="dndl-tile__icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-list"></use></svg><span class="dndl-tile__label">设计规范</span></a>
+        <a class="dndl-tile" href="SKILL.md"><svg class="dndl-tile__icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-book"></use></svg><span class="dndl-tile__label">接入 Skill</span></a>
+        <a class="dndl-tile" href="THIRD-PARTY.md"><svg class="dndl-tile__icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-link"></use></svg><span class="dndl-tile__label">来源与许可</span></a>
+        <a class="dndl-tile" href="template-console.html"><svg class="dndl-tile__icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-terminal"></use></svg><span class="dndl-tile__label">监控控制台</span></a>
+        <a class="dndl-tile" href="template-catalog.html"><svg class="dndl-tile__icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-search"></use></svg><span class="dndl-tile__label">规范目录</span></a>
+        <a class="dndl-tile" href="template-form.html"><svg class="dndl-tile__icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-sliders"></use></svg><span class="dndl-tile__label">表单流程</span></a>
+        <a class="dndl-tile" href="template-archive.html"><svg class="dndl-tile__icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-book"></use></svg><span class="dndl-tile__label">设计档案</span></a>
+        <a class="dndl-tile" href="components.html#icons"><svg class="dndl-tile__icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-shield"></use></svg><span class="dndl-tile__label">图标库</span></a>
+        <a class="dndl-tile" href="CHANGELOG.md"><svg class="dndl-tile__icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-clock"></use></svg><span class="dndl-tile__label">版本记录</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="dndl-section" id="modes">
+    <div class="dndl-container">
+      <div class="dndl-section-head">
+        <div class="dndl-heading">
+          <h2 class="dndl-heading__title">两套模式，一套语法</h2>
+        </div>
+        <span class="dndl-label dndl-section-head__meta">03</span>
       </div>
       <div class="dndl-split dndl-split--even">
         <article class="dndl-panel">
           <div class="dndl-panel__head">
-            <span class="dndl-panel__title">纸面 / Paper</span>
-            <span class="dndl-panel__meta">Default</span>
+            <span class="dndl-panel__title">纸面 · 档案模式</span>
+            <span class="dndl-panel__meta">默认</span>
           </div>
           <div class="dndl-panel__body">
-            <span class="dndl-kicker">阅读与操作</span>
-            <p class="dndl-specimen-title">信息清楚的界面，<br>不需要解释自己。</p>
-            <p class="dndl-specimen-body">用于正文、表单、表格和文档。背景是暖灰纸色，文字是近黑，线条与留白负责分组。</p>
-            <div class="dndl-cluster dndl-specimen-actions">
-              <button class="dndl-btn dndl-btn--primary" type="button">主要操作
-                <svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-arrow-right"></use></svg>
-              </button>
-              <button class="dndl-btn" type="button">次要操作</button>
-              <span class="dndl-tag dndl-tag--signal">信号色</span>
-              <span class="dndl-status dndl-status--ok">运行正常</span>
+            <span class="dndl-kicker">阅读与数据</span>
+            <p class="dndl-h2" style="margin-top:10px">白色面板，近黑正文，蓝色定位。</p>
+            <p class="dndl-body" style="margin-top:8px">用于文档、列表、表单与设置。背景是浅灰，容器是白面，结构由 1px 灰线和留白划分。主操作使用游戏内蓝 <span class="dndl-inline-code">#0098dc</span>，选中项使用浅蓝底与左色条。</p>
+            <div class="dndl-cluster" style="margin-top:16px">
+              <button class="dndl-btn dndl-btn--primary" type="button">保存更改</button>
+              <button class="dndl-btn" type="button">预览</button>
+              <span class="dndl-tag dndl-tag--soft">进行中</span>
+              <span class="dndl-status dndl-status--ok">已同步</span>
+            </div>
+            <div style="margin-top:16px">
+              <div class="dndl-progress-meta"><span>索引同步</span><strong>64%</strong></div>
+              <div class="dndl-progress"><div class="dndl-progress__fill" style="--dndl-progress:64%"></div></div>
             </div>
           </div>
         </article>
-        <article class="dndl-panel dndl-panel--cut" data-surface="ink">
+        <article class="dndl-panel" data-surface="ink">
           <div class="dndl-panel__head">
-            <span class="dndl-panel__title">墨面 / Ink</span>
-            <span class="dndl-panel__meta">Reverse</span>
+            <span class="dndl-panel__title">终端 · 深色模式</span>
+            <span class="dndl-panel__meta">data-theme="dark"</span>
           </div>
           <div class="dndl-panel__body">
-            <span class="dndl-kicker dndl-kicker--signal">封面与强调</span>
-            <p class="dndl-specimen-title">不是换肤，<br>是信息角色的切换。</p>
-            <p class="dndl-specimen-body">用于导航、封面、重点区块和深色工作台。信号色在墨面上提亮，但面积始终受控。</p>
-            <div class="dndl-cluster dndl-specimen-actions">
-              <button class="dndl-btn dndl-btn--signal" type="button">墨面操作
-                <svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-arrow-right"></use></svg>
-              </button>
-              <button class="dndl-btn" type="button">次要操作</button>
-              <span class="dndl-tag dndl-tag--signal">信号色</span>
-              <span class="dndl-status dndl-status--ok">运行正常</span>
+            <span class="dndl-kicker">控制与监控</span>
+            <p class="dndl-h2" style="margin-top:10px">冷灰面板，亮色文字，青色信号。</p>
+            <p class="dndl-body" style="margin-top:8px">用于控制台、实时监控与日志。终端模式使用官网青 <span class="dndl-inline-code">#18d1ff</span> 与黄 <span class="dndl-inline-code">#ffd800</span> 作为状态信号，仍由同一组组件实现，不单独维护样式。</p>
+            <div class="dndl-cluster" style="margin-top:16px">
+              <button class="dndl-btn dndl-btn--primary" type="button">查看活动</button>
+              <button class="dndl-btn" type="button">刷新状态</button>
+              <span class="dndl-tag dndl-tag--yellow">待复核</span>
+              <span class="dndl-status dndl-status--warn">重试中</span>
+            </div>
+            <div style="margin-top:16px">
+              <div class="dndl-progress-meta"><span>队列负载</span><strong>82%</strong></div>
+              <div class="dndl-progress dndl-progress--warning"><div class="dndl-progress__fill" style="--dndl-progress:82%"></div></div>
             </div>
           </div>
         </article>
@@ -206,68 +220,42 @@
     </div>
   </section>
 
-  <section class="dndl-section" id="templates-preview">
+  <section class="dndl-section" id="templates">
     <div class="dndl-container">
       <div class="dndl-section-head">
-        <span class="dndl-section-head__index">03</span>
-        <div>
-          <span class="dndl-kicker">Templates</span>
-          <h2 class="dndl-h2">四种页面，四种真实构图</h2>
+        <div class="dndl-heading">
+          <h2 class="dndl-heading__title">页面模板</h2>
         </div>
-        <span class="dndl-label dndl-section-head__meta">Same grammar, different structures</span>
+        <span class="dndl-label dndl-section-head__meta">04</span>
       </div>
-      <div class="dndl-template-grid">
+      <div class="doc-template-grid">
         <a class="dndl-card dndl-card--link" href="template-console.html">
-          <img class="dndl-card__img" src="assets/screenshots/template-console.png" alt="监控控制台模板：墨面页头、队列表格、活动日志与节点负载" width="1440" height="900" loading="lazy">
-          <div class="dndl-card__top">
-            <span class="dndl-kicker">Template 01</span>
-            <span class="dndl-tag">工作台</span>
-          </div>
+          <img class="dndl-card__img" src="assets/screenshots/template-console.png" alt="监控控制台模板：终端模式页头、任务表格、节点负载与实时活动" width="1440" height="900" loading="lazy">
+          <div class="dndl-card__top"><span class="dndl-label">模板 01</span><span class="dndl-tag">控制台</span></div>
           <h3 class="dndl-card__title">监控控制台</h3>
-          <p class="dndl-card__text">高密度运营界面：墨面概览、可筛选队列、活动日志与节点负载。演示数据在页面中标明。</p>
-          <div class="dndl-card__foot">
-            <span>页面模板 · 桌面优先</span>
-            <svg class="dndl-card__arrow" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-arrow-up-right"></use></svg>
-          </div>
+          <p class="dndl-card__text">终端模式。队列、节点负载与实时活动并列，演示数据在页面内标明。</p>
+          <div class="dndl-card__foot"><span>任务队列 · 日志 · 状态</span><svg class="dndl-card__arrow" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-arrow-up-right"></use></svg></div>
         </a>
         <a class="dndl-card dndl-card--link" href="template-catalog.html">
-          <img class="dndl-card__img" src="assets/screenshots/template-catalog.png" alt="资料目录模板：大字号标题、搜索与分类筛选、条目列表" width="1440" height="900" loading="lazy">
-          <div class="dndl-card__top">
-            <span class="dndl-kicker">Template 02</span>
-            <span class="dndl-tag">目录</span>
-          </div>
-          <h3 class="dndl-card__title">资料目录</h3>
-          <p class="dndl-card__text">编辑式检索界面：标题与检索区分离，分类与关键词同时过滤真实条目，空状态有明确出口。</p>
-          <div class="dndl-card__foot">
-            <span>页面模板 · 搜索优先</span>
-            <svg class="dndl-card__arrow" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-arrow-up-right"></use></svg>
-          </div>
+          <img class="dndl-card__img" src="assets/screenshots/template-catalog.png" alt="规范目录模板：标题、搜索与分类筛选、条目列表" width="1440" height="900" loading="lazy">
+          <div class="dndl-card__top"><span class="dndl-label">模板 02</span><span class="dndl-tag">目录</span></div>
+          <h3 class="dndl-card__title">规范目录</h3>
+          <p class="dndl-card__text">纸面模式。搜索与分类同时过滤真实条目，空状态提供清除筛选的出口。</p>
+          <div class="dndl-card__foot"><span>检索 · 分类 · 条目</span><svg class="dndl-card__arrow" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-arrow-up-right"></use></svg></div>
         </a>
         <a class="dndl-card dndl-card--link" href="template-form.html">
-          <img class="dndl-card__img" src="assets/screenshots/template-form.png" alt="表单流程模板：分组表单、字段错误态、提交操作" width="1440" height="900" loading="lazy">
-          <div class="dndl-card__top">
-            <span class="dndl-kicker">Template 03</span>
-            <span class="dndl-tag">表单</span>
-          </div>
-          <h3 class="dndl-card__title">申请与设置</h3>
-          <p class="dndl-card__text">编辑式表单页：左侧步骤索引，右侧分组字段，错误与帮助文字就近呈现，底部操作用明确动词。</p>
-          <div class="dndl-card__foot">
-            <span>页面模板 · 流程优先</span>
-            <svg class="dndl-card__arrow" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-arrow-up-right"></use></svg>
-          </div>
+          <img class="dndl-card__img" src="assets/screenshots/template-form.png" alt="表单流程模板：分组字段、错误状态与摘要面板" width="1440" height="900" loading="lazy">
+          <div class="dndl-card__top"><span class="dndl-label">模板 03</span><span class="dndl-tag">表单</span></div>
+          <h3 class="dndl-card__title">新建同步任务</h3>
+          <p class="dndl-card__text">分组表单与右侧摘要。原始校验错误就近显示，提交只在本地演示。</p>
+          <div class="dndl-card__foot"><span>字段 · 校验 · 摘要</span><svg class="dndl-card__arrow" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-arrow-up-right"></use></svg></div>
         </a>
         <a class="dndl-card dndl-card--link" href="template-archive.html">
-          <img class="dndl-card__img" src="assets/screenshots/template-archive.png" alt="档案详情模板：墨面封面、大标题、元数据与长文正文" width="1440" height="900" loading="lazy">
-          <div class="dndl-card__top">
-            <span class="dndl-kicker">Template 04</span>
-            <span class="dndl-tag">档案</span>
-          </div>
-          <h3 class="dndl-card__title">档案条目</h3>
-          <p class="dndl-card__text">长文阅读界面：墨面档案封面，纸面正文与侧栏事实表。内容为 DNDL 4.0 自身的版本记录。</p>
-          <div class="dndl-card__foot">
-            <span>页面模板 · 阅读优先</span>
-            <svg class="dndl-card__arrow" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-arrow-up-right"></use></svg>
-          </div>
+          <img class="dndl-card__img" src="assets/screenshots/template-archive.png" alt="设计档案模板：档案页头、元数据与长文正文" width="1440" height="900" loading="lazy">
+          <div class="dndl-card__top"><span class="dndl-label">模板 04</span><span class="dndl-tag">档案</span></div>
+          <h3 class="dndl-card__title">设计档案</h3>
+          <p class="dndl-card__text">阅读型页面。蓝色竖条标题、窄栏正文与右侧目录，长文保持稳定节奏。</p>
+          <div class="dndl-card__foot"><span>标题 · 正文 · 目录</span><svg class="dndl-card__arrow" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-arrow-up-right"></use></svg></div>
         </a>
       </div>
     </div>
@@ -276,53 +264,47 @@
   <section class="dndl-section" id="install">
     <div class="dndl-container">
       <div class="dndl-section-head">
-        <span class="dndl-section-head__index">04</span>
-        <div>
-          <span class="dndl-kicker">Adoption</span>
-          <h2 class="dndl-h2">接入真实项目</h2>
+        <div class="dndl-heading">
+          <h2 class="dndl-heading__title">接入方式</h2>
         </div>
-        <span class="dndl-label dndl-section-head__meta">Copy, compose, verify</span>
+        <span class="dndl-label dndl-section-head__meta">05</span>
       </div>
-      <div class="dndl-split">
-        <div class="dndl-step-list">
-          <div class="dndl-step">
-            <div class="dndl-step__num">01</div>
-            <div>
-              <div class="dndl-step__title">引入固定层</div>
-              <p class="dndl-step__text">复制 <code class="dndl-inline-code">tokens.css</code>、<code class="dndl-inline-code">dndl.css</code>、<code class="dndl-inline-code">js/dndl.js</code> 与 <code class="dndl-inline-code">assets/fonts</code>，保持相对路径。不要手改固定层数值。</p>
-            </div>
-          </div>
-          <div class="dndl-step">
-            <div class="dndl-step__num">02</div>
-            <div>
-              <div class="dndl-step__title">按信息角色组合表面</div>
-              <p class="dndl-step__text">页面默认纸面；封面、导航与强调区块设置 <code class="dndl-inline-code">data-surface="ink"</code>。用组件与布局类重新组织层级，而不是只替换颜色和字体。</p>
-            </div>
-          </div>
-          <div class="dndl-step">
-            <div class="dndl-step__num">03</div>
-            <div>
-              <div class="dndl-step__title">按规范验收</div>
-              <p class="dndl-step__text">真实浏览器检查 1440 与 390 宽度、键盘路径、空 / 错 / 加载态与文案。验收清单与禁止项见 <a class="dndl-link" href="SPEC.md">SPEC.md</a>，AI Agent 接入见 <a class="dndl-link" href="SKILL.md">SKILL.md</a>。</p>
-            </div>
-          </div>
-        </div>
+      <div class="doc-install-grid">
         <div class="dndl-code">
           <div class="dndl-code__head">
-            <span>接入示例 / HTML</span>
-            <button class="dndl-btn dndl-btn--sm" type="button" data-dndl-copy="#install-snippet" data-copy-label="复制" data-copy-subject="接入示例">复制</button>
+            <span>HTML · 固定层引入</span>
+            <button class="dndl-btn dndl-btn--sm" type="button" data-dndl-copy="#install-code" data-copy-subject="固定层引入代码">复制</button>
           </div>
-          <pre><code id="install-snippet"><span class="c">&lt;!-- 1. 固定层：tokens → implementation → runtime --&gt;</span>
-&lt;link rel="stylesheet" href="tokens.css"&gt;
-&lt;link rel="stylesheet" href="dndl.css"&gt;
-&lt;script src="js/dndl.js" defer&gt;&lt;/script&gt;
+<pre><code id="install-code"><span class="tok-com">&lt;!-- 复制固定层到项目的 vendor/dndl4/ --&gt;</span>
+<span class="tok-kw">&lt;link</span> rel=<span class="tok-str">"stylesheet"</span> href=<span class="tok-str">"vendor/dndl4/tokens.css"</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;link</span> rel=<span class="tok-str">"stylesheet"</span> href=<span class="tok-str">"vendor/dndl4/dndl.css"</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;script</span> src=<span class="tok-str">"vendor/dndl4/js/dndl.js"</span> defer<span class="tok-kw">&gt;&lt;/script&gt;</span>
 
-<span class="c">&lt;!-- 2. 页面默认纸面；按信息角色切换墨面 --&gt;</span>
-&lt;header class="dndl-topbar" data-surface="ink"&gt;…&lt;/header&gt;
-&lt;main class="dndl-container"&gt;
-  &lt;h1 class="dndl-title"&gt;页面标题&lt;/h1&gt;
-  &lt;button class="dndl-btn dndl-btn--primary"&gt;主要操作&lt;/button&gt;
-&lt;/main&gt;</code></pre>
+<span class="tok-com">&lt;!-- 终端模式；纸面模式不加 data-theme --&gt;</span>
+<span class="tok-kw">&lt;html</span> lang=<span class="tok-str">"zh-CN"</span> data-theme=<span class="tok-str">"dark"</span><span class="tok-kw">&gt;</span>
+<span class="tok-kw">&lt;button</span> class=<span class="tok-str">"dndl-btn dndl-btn--primary"</span><span class="tok-kw">&gt;</span>保存更改<span class="tok-kw">&lt;/button&gt;</span></code></pre>
+        </div>
+        <div class="dndl-stack">
+          <div class="dndl-panel">
+            <div class="dndl-panel__head">
+              <span class="dndl-panel__title">接入检查</span>
+              <span class="dndl-panel__meta">6 项</span>
+            </div>
+            <div class="dndl-panel__body">
+              <ul class="doc-checklist">
+                <li>复制 tokens.css、dndl.css、js/dndl.js、assets/fonts 与 assets/icons.svg</li>
+                <li>只消费 <code class="dndl-inline-code">--dndl-*</code> Token，页面 CSS 不写十六进制颜色</li>
+                <li>默认直角；按钮用动词，一屏只保留一个主操作</li>
+                <li>浮层支持 Esc 关闭并归还焦点；状态不只靠颜色</li>
+                <li>静态或演示数据在界面中明确标注</li>
+                <li>在 1440 与 390 宽真实浏览器检查并保留截图</li>
+              </ul>
+            </div>
+          </div>
+          <div class="dndl-cluster">
+            <a class="dndl-btn dndl-btn--primary" href="SKILL.md">阅读接入 Skill</a>
+            <a class="dndl-btn" href="SPEC.md">设计规范</a>
+          </div>
         </div>
       </div>
     </div>
@@ -332,33 +314,32 @@
   <div class="dndl-container">
     <div class="dndl-footer__grid">
       <div>
-        <div class="dndl-footer__title">DNDL 4.0</div>
-        <p class="dndl-small">以《明日方舟》视觉语言为唯一基准的通用软件设计系统。单一语法，纸面与墨面两种构图表面。</p>
-        <p class="dndl-label">DreamNight Design Language</p>
+        <a class="dndl-brand" href="index.html" aria-label="DNDL 4.0 首页"><svg class="dndl-brand__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="1" y="1" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2"/><rect x="6" y="6" width="5" height="20" fill="var(--dndl-header-blue)"/><rect x="15" y="6" width="11" height="5" fill="currentColor"/><rect x="15" y="15" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="dndl-brand__name">DNDL<sup>4.0</sup></span></a>
+        <p class="dndl-footer__desc">以《明日方舟》本体界面语言为唯一基准的通用软件设计系统。纸面与终端共用一套语法、组件与验收规则。</p>
       </div>
       <div>
-        <div class="dndl-label">系统</div>
+        <div class="dndl-footer__title">文档</div>
         <div class="dndl-footer__links">
-          <a href="foundations.html">视觉基础</a>
+          <a href="foundations.html">基础规范</a>
           <a href="components.html">组件库</a>
           <a href="templates.html">页面模板</a>
           <a href="archive/dndl-3.0/README.md">DNDL 3.0 归档</a>
         </div>
       </div>
       <div>
-        <div class="dndl-label">规范与资源</div>
+        <div class="dndl-footer__title">规范与资源</div>
         <div class="dndl-footer__links">
           <a href="SPEC.md">设计规范 SPEC</a>
           <a href="SKILL.md">AI Agent Skill</a>
-          <a href="THIRD-PARTY.md">研究来源与许可</a>
+          <a href="THIRD-PARTY.md">参考来源与许可</a>
           <a href="CHANGELOG.md">版本记录</a>
         </div>
       </div>
     </div>
-    <div class="dndl-footer__bottom">
+    <div class="dndl-footer__bar">
       <span>DNDL 4.0 · 2026-12-19</span>
-      <span>MIT · 不含游戏素材与商标</span>
-      <span>Documentation built from the live pages</span>
+      <span>MIT · 不含游戏素材与官方字体</span>
+      <span>PRTS Design · ak-ui · zhou-flavor-design · arknights-ui</span>
     </div>
   </div>
 </footer>

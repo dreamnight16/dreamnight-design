@@ -3,153 +3,130 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>控制台模板 · DNDL 4.0</title>
-  <meta name="description" content="DNDL 4.0 控制台模板：深色命令栏页头、任务队列、节点负载与实时活动。">
+  <title>同步控制台 · DNDL 4.0 模板</title>
+  <meta name="description" content="DNDL 4.0 控制台模板：任务队列、节点负载与最近活动。演示数据。">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="tokens.css">
   <link rel="stylesheet" href="dndl.css">
-  <link rel="stylesheet" href="docs.css">
   <link rel="stylesheet" href="template.css">
   <script src="js/dndl.js" defer></script>
 </head>
 <body>
+<a class="dndl-skip-link" href="#main">跳到主要内容</a>
 <header class="dndl-topbar" data-surface="ink">
-  <a class="dndl-brand" href="index.html" aria-label="DNDL 4.0 首页">
-    <svg class="dndl-brand__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="1" y="1" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2"></rect><path d="M7 25 19 7h6L13 25H7Z" fill="var(--dndl-signal-fill)"></path><rect x="24" y="21" width="4" height="4" fill="currentColor"></rect></svg>
-    <span class="dndl-brand__name">DNDL<sup>4.0</sup></span>
-    <span class="dndl-brand__sub">Tactical Archive</span>
-  </a>
-  <nav class="dndl-nav" aria-label="主导航">
-    <a class="dndl-nav__link" href="index.html">概览</a>
-    <a class="dndl-nav__link" href="foundations.html">基础</a>
-    <a class="dndl-nav__link" href="components.html">组件</a>
-    <a class="dndl-nav__link" href="templates.html" aria-current="page">模板</a>
-  </nav>
-  <div class="dndl-topbar__tools">
-    <span class="dndl-topbar__rev">Rev 4.0 · Alpha</span>
-    <button class="dndl-btn dndl-btn--icon dndl-btn--ghost dndl-btn--sm dndl-nav-toggle" type="button" data-dndl-drawer-open="#mobile-menu" aria-label="打开导航菜单">
-      <svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-menu"></use></svg>
-    </button>
+  <div class="dndl-container dndl-container--wide dndl-topbar__inner">
+    <a class="dndl-brand" href="index.html" aria-label="DNDL 4.0 首页">
+      <svg class="dndl-brand__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="1" y="1" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2"/><rect x="6" y="6" width="5" height="20" fill="var(--dndl-header-blue)"/><rect x="15" y="6" width="11" height="5" fill="currentColor"/><rect x="15" y="15" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+      <span class="dndl-brand__name">DNDL<sup>4.0</sup></span>
+      <span class="dndl-brand__sub">DreamNight Design Language</span>
+    </a>
+    <nav class="dndl-nav" aria-label="主导航">
+      <a class="dndl-nav__link" href="index.html">概览</a>
+      <a class="dndl-nav__link" href="foundations.html">基础</a>
+      <a class="dndl-nav__link" href="components.html">组件</a>
+      <a class="dndl-nav__link" href="templates.html" aria-current="page">模板</a>
+    </nav>
+    <div class="dndl-topbar__tools">
+      <span class="dndl-topbar__rev">4.0.0-alpha.1</span>
+      <button class="dndl-btn dndl-btn--icon dndl-btn--sm dndl-nav-toggle" type="button" data-dndl-drawer-open="#mobile-menu" aria-label="打开导航菜单"><svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-menu"></use></svg></button>
+    </div>
   </div>
 </header>
 <dialog class="dndl-drawer" id="mobile-menu" aria-label="导航菜单">
   <div class="dndl-drawer__head">
     <span class="dndl-brand__name">DNDL<sup>4.0</sup></span>
-    <button class="dndl-btn dndl-btn--icon dndl-btn--ghost dndl-btn--sm" type="button" data-dndl-dialog-close aria-label="关闭导航菜单">
-      <svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-close"></use></svg>
-    </button>
+    <button class="dndl-btn dndl-btn--icon dndl-btn--sm" type="button" data-dndl-dialog-close aria-label="关闭导航菜单"><svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-close"></use></svg></button>
   </div>
   <nav class="dndl-drawer__nav" aria-label="移动端导航">
     <a href="index.html">概览</a>
     <a href="foundations.html">基础</a>
     <a href="components.html">组件</a>
     <a href="templates.html" aria-current="page">模板</a>
+    <a href="templates.html#templates">页面模板</a>
   </nav>
-  <div class="dndl-drawer__foot">DNDL 4.0 · Tactical Archive</div>
+  <div class="dndl-drawer__foot">DNDL 4.0 · 2026-12-19</div>
 </dialog>
-
 <main id="main">
-  <div class="dndl-tri" aria-hidden="true"><span></span><span></span><span></span></div>
-  <section class="tpl-console-head" data-surface="ink">
-    <div class="dndl-container">
-      <div class="tpl-console-head__row">
-        <div>
-          <div class="tpl-console-head__super">// T-042 · Synchronization <b>运行中</b></div>
-          <h1 class="tpl-console-head__title">Sync Console<small>同步任务控制台 · 演示数据</small></h1>
-        </div>
-        <div class="tpl-jump">
-          <a class="dndl-btn dndl-btn--outline dndl-btn--sm" href="template-form.html">新建任务</a>
-          <button class="dndl-btn dndl-btn--outline dndl-btn--sm" type="button" data-dndl-refresh><span data-refresh-label>刷新状态</span></button>
-          <a class="dndl-btn dndl-btn--signal dndl-btn--sm" href="#activity">查看活动</a>
-        </div>
+  <header class="tpl-head tpl-head--dark" data-surface="ink">
+    <div class="tpl-head__inner">
+      <div class="tpl-head__main">
+        <span class="dndl-kicker">模板 01 / 控制台 · 演示数据</span>
+        <h1 class="tpl-head__title">同步控制台</h1>
+        <p class="tpl-head__sub">查看任务队列、节点负载与最近活动。页面数据为演示数据。</p>
+      </div>
+      <div class="tpl-head__actions">
+        <button class="dndl-btn dndl-btn--outline" type="button" data-dndl-toast data-toast-title="新建任务" data-toast-message="演示页面不创建真实任务。" data-toast-type="warning"><svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-plus"></use></svg>新建任务</button>
+        <button class="dndl-btn dndl-btn--outline" type="button" data-dndl-refresh><svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-refresh"></use></svg>刷新状态</button>
+        <a class="dndl-btn dndl-btn--primary" href="template-archive.html">查看活动<svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-arrow-right"></use></svg></a>
       </div>
     </div>
-  </section>
+  </header>
 
-  <div class="dndl-container dndl-section">
-    <div class="tpl-summary">
-      <div><div class="tpl-summary__label">队列长度</div><div class="tpl-summary__value">128<small>项</small></div></div>
-      <div><div class="tpl-summary__label">今日完成</div><div class="tpl-summary__value">1,204<small>项</small></div></div>
-      <div><div class="tpl-summary__label">失败率</div><div class="tpl-summary__value">0.6<small>%</small></div></div>
-      <div><div class="tpl-summary__label">平均耗时</div><div class="tpl-summary__value">42<small>秒</small></div></div>
+  <div class="tpl-wrap">
+    <div class="dndl-stat-grid tpl-kpis">
+      <div class="dndl-stat"><div class="dndl-stat__label">队列长度</div><div class="dndl-stat__value">128<span class="dndl-stat__unit">项</span></div></div>
+      <div class="dndl-stat"><div class="dndl-stat__label">今日完成</div><div class="dndl-stat__value">1,204<span class="dndl-stat__unit">项</span></div></div>
+      <div class="dndl-stat"><div class="dndl-stat__label">失败率</div><div class="dndl-stat__value">0.6<span class="dndl-stat__unit">%</span></div></div>
+      <div class="dndl-stat"><div class="dndl-stat__label">平均耗时</div><div class="dndl-stat__value">42<span class="dndl-stat__unit">秒</span></div></div>
     </div>
-    <p class="dndl-small" style="margin-top: var(--dndl-space-3)">以上为演示数据，用于展示信息密度与状态表达。</p>
 
-    <div class="tpl-console-grid" style="margin-top: var(--dndl-space-7)">
+    <div class="tpl-console-grid">
       <section class="dndl-panel tpl-queue" aria-labelledby="queue-title">
-        <div class="dndl-panel__head">
-          <h2 class="dndl-panel__title" id="queue-title">任务队列</h2>
-          <span class="dndl-panel__meta">5 条 · 演示数据</span>
+        <div class="dndl-panel__head"><span class="dndl-panel__title" id="queue-title">任务队列</span><span class="dndl-panel__meta">5 条 · 演示数据</span></div>
+        <div class="dndl-panel__body dndl-panel__body--flush">
+          <div class="dndl-table-wrap">
+            <table class="dndl-table">
+              <caption class="dndl-sr-only">任务队列，演示数据</caption>
+              <thead><tr><th>编号</th><th>任务</th><th>触发</th><th>状态</th><th class="num">耗时</th></tr></thead>
+              <tbody>
+                <tr aria-selected="true"><td><code>T-0042</code></td><td class="dndl-table__primary">同步索引</td><td>手动</td><td><span class="dndl-status dndl-status--info">运行中</span></td><td class="num">00:42</td></tr>
+                <tr><td><code>T-0041</code></td><td class="dndl-table__primary">清理缓存</td><td>定时</td><td><span class="dndl-status dndl-status--ok">完成</span></td><td class="num">00:08</td></tr>
+                <tr><td><code>T-0040</code></td><td class="dndl-table__primary">导出日志</td><td>手动</td><td><span class="dndl-status dndl-status--danger">失败</span></td><td class="num">01:15</td></tr>
+                <tr><td><code>T-0039</code></td><td class="dndl-table__primary">构建快照</td><td>Webhook</td><td><span class="dndl-status dndl-status--idle">排队</span></td><td class="num">—</td></tr>
+                <tr><td><code>T-0038</code></td><td class="dndl-table__primary">拉取源数据</td><td>定时</td><td><span class="dndl-status dndl-status--ok">完成</span></td><td class="num">00:18</td></tr>
+              </tbody>
+            </table>
+          </div>
         </div>
-        <div class="dndl-table-wrap">
-          <table class="dndl-table">
-            <thead><tr><th>编号</th><th>任务</th><th>触发</th><th>状态</th><th>耗时</th></tr></thead>
-            <tbody>
-              <tr class="is-active"><td>T-0042</td><td>同步索引</td><td>手动</td><td><span class="dndl-status dndl-status--live">运行中</span></td><td>00:42</td></tr>
-              <tr><td>T-0041</td><td>清理缓存</td><td>定时</td><td><span class="dndl-status dndl-status--ok">完成</span></td><td>00:08</td></tr>
-              <tr><td>T-0040</td><td>导出日志</td><td>手动</td><td><span class="dndl-status dndl-status--error">失败</span></td><td>01:15</td></tr>
-              <tr><td>T-0039</td><td>构建快照</td><td>Webhook</td><td><span class="dndl-status">排队</span></td><td>—</td></tr>
-              <tr><td>T-0038</td><td>拉取源数据</td><td>定时</td><td><span class="dndl-status dndl-status--ok">完成</span></td><td>00:18</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="dndl-panel__foot">
-          <nav class="dndl-pagination" aria-label="队列分页">
-            <button class="dndl-pagination__item" type="button" aria-label="上一页" disabled>‹</button>
+        <div class="tpl-queue__foot">
+          <span class="dndl-meta">第 1 / 9 页</span>
+          <nav class="dndl-pagination" aria-label="任务队列分页">
+            <button class="dndl-pagination__item" type="button" aria-label="上一页" disabled><svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-chevron-left"></use></svg></button>
             <button class="dndl-pagination__item" type="button" aria-current="page">1</button>
             <button class="dndl-pagination__item" type="button">2</button>
             <button class="dndl-pagination__item" type="button">3</button>
-            <span class="dndl-pagination__gap" aria-hidden="true">…</span>
+            <span class="dndl-pagination__gap">…</span>
             <button class="dndl-pagination__item" type="button">9</button>
-            <button class="dndl-pagination__item" type="button" aria-label="下一页">›</button>
+            <button class="dndl-pagination__item" type="button" aria-label="下一页"><svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-chevron-right"></use></svg></button>
           </nav>
         </div>
       </section>
 
-      <div class="dndl-stack">
-        <section class="dndl-panel" aria-labelledby="gauge-title">
-          <div class="dndl-panel__head">
-            <h2 class="dndl-panel__title" id="gauge-title">节点负载</h2>
-            <span class="dndl-panel__meta">采样 16:20</span>
-          </div>
+      <aside class="dndl-stack" aria-label="实时状态">
+        <section class="dndl-panel" aria-labelledby="load-title">
+          <div class="dndl-panel__head"><span class="dndl-panel__title" id="load-title">节点负载</span><span class="dndl-panel__meta">采样 16:20</span></div>
           <div class="dndl-panel__body">
-            <div class="tpl-gauges">
-              <div class="tpl-gauge">
-                <div class="tpl-gauge__head"><strong>索引节点</strong><span>64%</span></div>
-                <div class="tpl-gauge__track" role="progressbar" aria-valuenow="64" aria-valuemin="0" aria-valuemax="100" aria-label="索引节点负载"><div class="tpl-gauge__bar tpl-gauge__bar--signal" style="width: 64%"></div></div>
-              </div>
-              <div class="tpl-gauge">
-                <div class="tpl-gauge__head"><strong>快照节点</strong><span>38%</span></div>
-                <div class="tpl-gauge__track" role="progressbar" aria-valuenow="38" aria-valuemin="0" aria-valuemax="100" aria-label="快照节点负载"><div class="tpl-gauge__bar" style="width: 38%"></div></div>
-              </div>
-              <div class="tpl-gauge">
-                <div class="tpl-gauge__head"><strong>网关</strong><span>82%</span></div>
-                <div class="tpl-gauge__track" role="progressbar" aria-valuenow="82" aria-valuemin="0" aria-valuemax="100" aria-label="网关负载"><div class="tpl-gauge__bar tpl-gauge__bar--signal" style="width: 82%"></div></div>
-              </div>
+            <div class="tpl-load">
+              <div class="tpl-load__row"><div class="tpl-load__meta"><strong>索引节点</strong><span>64%</span></div><div class="dndl-progress"><div class="dndl-progress__fill tpl-w-64"></div></div></div>
+              <div class="tpl-load__row"><div class="tpl-load__meta"><strong>快照节点</strong><span>38%</span></div><div class="dndl-progress"><div class="dndl-progress__fill tpl-w-38"></div></div></div>
+              <div class="tpl-load__row"><div class="tpl-load__meta"><strong>网关</strong><span>82%</span></div><div class="dndl-progress"><div class="dndl-progress__fill tpl-w-82"></div></div></div>
             </div>
           </div>
         </section>
 
-        <section class="dndl-panel" id="activity" aria-labelledby="activity-title">
-          <div class="dndl-panel__head">
-            <h2 class="dndl-panel__title" id="activity-title">实时活动</h2>
-            <span class="dndl-panel__meta">最近 5 条</span>
-          </div>
-          <div class="dndl-panel__body">
-            <div class="tpl-activity">
-              <div class="tpl-activity__item"><time>16:20:16</time><div><strong>已重新排队</strong><p>等待第 2 次尝试，分片 7 校验失败。</p></div></div>
-              <div class="tpl-activity__item tpl-activity__item--error"><time>16:20:14</time><div><strong>校验失败</strong><p>分片 7 checksum mismatch。</p></div></div>
-              <div class="tpl-activity__item tpl-activity__item--warn"><time>16:20:11</time><div><strong>超时重试</strong><p>分片 4 响应超过 2 秒。</p></div></div>
-              <div class="tpl-activity__item"><time>16:20:09</time><div><strong>读取分片</strong><p>索引分片 3 / 12。</p></div></div>
-              <div class="tpl-activity__item"><time>16:20:08</time><div><strong>任务开始</strong><p>T-0042 由手动触发。</p></div></div>
+        <section class="dndl-panel" aria-labelledby="feed-title">
+          <div class="dndl-panel__head"><span class="dndl-panel__title" id="feed-title">实时活动</span><span class="dndl-panel__meta">最近 5 条</span></div>
+          <div class="dndl-panel__body dndl-panel__body--flush">
+            <div class="tpl-feed">
+              <div class="tpl-feed__item"><span class="tpl-feed__time">16:20:16</span><div><div class="tpl-feed__title">已重新排队</div><div class="tpl-feed__text">等待第 2 次尝试，分片 7 校验失败。</div></div></div>
+              <div class="tpl-feed__item"><span class="tpl-feed__time">16:20:14</span><div><div class="tpl-feed__title">校验失败</div><div class="tpl-feed__text">分片 7 checksum mismatch。</div></div></div>
+              <div class="tpl-feed__item"><span class="tpl-feed__time">16:20:11</span><div><div class="tpl-feed__title">超时重试</div><div class="tpl-feed__text">分片 4 响应超过 2 秒。</div></div></div>
+              <div class="tpl-feed__item"><span class="tpl-feed__time">16:20:09</span><div><div class="tpl-feed__title">读取分片</div><div class="tpl-feed__text">索引分片 3 / 12。</div></div></div>
+              <div class="tpl-feed__item"><span class="tpl-feed__time">16:20:08</span><div><div class="tpl-feed__title">任务开始</div><div class="tpl-feed__text">T-0042 由手动触发。</div></div></div>
             </div>
           </div>
-          <div class="dndl-panel__foot">
-            <a class="dndl-link" href="template-archive.html">查看发布档案</a>
-            <span class="dndl-panel__meta">日志保留 30 天</span>
-          </div>
         </section>
-      </div>
+      </aside>
     </div>
   </div>
 </main>
@@ -158,11 +135,10 @@
     <div class="dndl-footer__grid">
       <div>
         <div class="dndl-footer__title">DNDL 4.0</div>
-        <p class="dndl-small">以《明日方舟：终末地》工业视觉语言为主干的通用软件设计系统。一套语法，纸面与墨面两种表面。</p>
-        <p class="dndl-label">DreamNight Design Language</p>
+        <p class="dndl-footer__desc">以《明日方舟》本体界面语言为基准的通用软件设计系统。纸面与终端两种模式，共用一套语法、组件与验收规则。</p>
       </div>
       <div>
-        <div class="dndl-label">系统</div>
+        <div class="dndl-footer__title">系统</div>
         <div class="dndl-footer__links">
           <a href="foundations.html">视觉基础</a>
           <a href="components.html">组件库</a>
@@ -171,23 +147,21 @@
         </div>
       </div>
       <div>
-        <div class="dndl-label">规范与资源</div>
+        <div class="dndl-footer__title">规范与资源</div>
         <div class="dndl-footer__links">
           <a href="SPEC.md">设计规范 SPEC</a>
-          <a href="SKILL.md">AI Agent Skill</a>
+          <a href="SKILL.md">AI Agent 接入 Skill</a>
           <a href="THIRD-PARTY.md">研究来源与许可</a>
           <a href="CHANGELOG.md">版本记录</a>
         </div>
       </div>
     </div>
-    <div class="dndl-footer__bottom">
+    <div class="dndl-footer__bar">
       <span>DNDL 4.0 · 2026-12-19</span>
       <span>MIT · 不含游戏素材与商标</span>
-      <span>Documentation built from the live pages</span>
+      <span>DreamNight · 2026</span>
     </div>
   </div>
 </footer>
 </body>
 </html>
-
-

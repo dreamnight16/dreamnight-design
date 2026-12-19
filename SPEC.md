@@ -1,124 +1,233 @@
 # DNDL 4.0 规范
 
-DNDL 4.0 是一套以《明日方舟：终末地》工业视觉语言为主干的通用软件设计系统。它只有一套语法：纸面承载阅读与表单，墨面承载命令栏、封面与页头；黄色只作填充；默认直角，切角只留给可点对象。
+DNDL 4.0 是一套以《明日方舟》本体视觉语言为唯一基准的通用软件设计系统。它保留方舟界面的信息组织方式：近黑命令栏、纸面与终端双表面、4px 蓝色竖条、1px 细线、粗重中文标题、克制的蓝色强调，以及由真实数据形成的信息密度。
 
-DNDL 2.0 与 3.0 不再作为继承基础，旧规范归档在 `archive/dndl-3.0/`，只供查阅历史。
+DNDL 2.0 与 3.0 已完成历史归档（`archive/dndl-3.0/`），不再作为继承基础。早期基于《明日方舟：终末地》的内部草稿已整体作废，其配色、切角、斜带、荧光强调与装饰语言不进入 4.0。
 
-## 0. 三层
+## 0. 来源与优先级
+
+DNDL 4.0 不发明新的视觉哲学，而是在既定方舟语法内重建可执行的组件与规范。来源优先级：
+
+1. **《明日方舟》本体界面与官网**：最终审美标准。
+2. **PRTS Design**：核心规范与视觉基础；其浅灰纸面、白面板、蓝竖条标题、黑色命令栏与密表格是主要依据。
+3. **ak-ui**：通用组件、工程组织与令牌结构参考。
+4. **zhou-flavor-design**：构图、排版与信息层级的细节参考。
+5. **arknights-ui**：原版界面比例与交互参考。
+
+终末地相关项目已完全移出视觉参考体系。所有来源的代码、素材与字体许可见 `THIRD-PARTY.md`。
+
+## 1. 三层结构
 
 | 层 | 文件 | 职责 |
 | --- | --- | --- |
-| Tokens | `tokens.css` | 所有数值与语义角色。唯一数值来源。 |
+| Tokens | `tokens.css` | 所有数值、颜色与语义角色。唯一数值来源。 |
 | Implementation | `dndl.css`、`js/dndl.js`、`assets/` | 组件结构、状态、交互与图标。 |
-| Rules | 本文件、`SKILL.md`、`AGENTS.md` | 使用边界、验收与禁止项。 |
+| Rules | 本文件、`SKILL.md`、`AGENTS.md` | 使用边界、文案规则与验收。 |
 
-消费方整目录复制固定层，不手改数值。页面只写自有前缀的布局类，只消费语义 Token，不写十六进制颜色。数值修改必须同步 SPEC 与 CHANGELOG。
+消费方整目录复制固定层，不手改其中数值。页面只写自有前缀的布局类，只消费语义 Token，不写十六进制颜色。数值变化必须三处同步并更新 `CHANGELOG.md`。
 
-## 1. 视觉立场
+## 2. 视觉立场
 
-- **单一来源**：只以《明日方舟：终末地》的工业界面语法为主干，不引入 Metro、Fluent、Material 或旧版 Paper 主题，不做多主题融合。
-- **信息先于装饰**：每一个编号、标记、分割线、切角都必须承担分组、方位或状态含义。没有含义就不画。
-- **几何区分对象**：直角属于内容与容器；切角属于可点击、可操作的对象。三色条只在页顶与详情标题下出现。
-- **黄色是填充**：`#fffa00` 只用于当前项、主操作、选中块与警示块，不作正文色、不作渐变、不作发光。单屏面积保持克制。
-- **红是删除**：红色只用于破坏性操作与错误状态；成功与警告用墨色、薄荷条或黄块表达，不另造语义色。
-- **真实内容**：演示或静态数据必须标注。不编造实时状态、数量、更新时间或用户评价。
+- **信息先于装饰**：编号、标记、分割线、色条只在承担分组、方位或状态含义时出现。没有含义就不画。
+- **对比来自层级**：粗重标题、13px 辅助信息与 1px 细线形成秩序；不靠大圆角、渐变、投影或发光制造层次。
+- **几何区分对象**：系统默认直角，圆角为 0。系统不使用 45° 切角、斜切按钮、斜带或斜纹按钮（警示斜纹仅用于危险状态条）。区分对象依靠 4px 色条、1px 细线、2px 顶线与选中角标。
+- **蓝色是强调**：主蓝 `#0098dc` 用于色条、边线、选中与大字强调；纸面主按钮使用深一档的 `#0075a9`，保证白字对比度。信号黄 `#ffd800` 只作填充与状态色，不作正文色、不铺满页面。
+- **红色是删除与错误**：红色只给删除操作与错误状态。成功为绿、警告为琥珀、信息为蓝，均配文字或形状，不只靠颜色。
+- **真实内容**：演示或静态数据必须标注。不编造实时状态、统计、更新时间或用户评价。
+- **产品不是游戏**：不把罗德岛、泰拉、博士、干员等世界观术语写进业务界面，不复制游戏 logo、立绘、截图、贴图、官方字体或固定游戏菜单布局。
 
-## 2. 表面
+## 3. 表面与色彩
 
-| 表面 | 属性 | 背景 | 用途 |
+同一套语义角色映射到两个表面：
+
+| 表面 | 选择器 | 背景 | 用途 |
 | --- | --- | --- | --- |
-| 纸面 | 默认 / `data-surface="paper"` | `#f4f4f2` | 正文、表单、目录、档案 |
-| 墨面区域 | `data-surface="ink"` | `#191919` | 命令栏、封面、页头、深色面板 |
-| 整页深色 | `:root[data-theme="dark"]` | `#191919` | 需要长时间深色工作的工具 |
+| 纸面（默认） | `:root` / `[data-surface="paper"]` | `#f5f5f5` | 阅读、目录、表单、管理页面 |
+| 终端（全页深色） | `:root[data-theme="dark"]` | `#0f0f10` | 需要长时间深色工作的工具、控制台 |
+| 墨面区块 | `[data-surface="ink"]` | `#0f0f10` | 深色封面、命令页头、深色面板 |
 
-墨面可以嵌在纸面中；嵌套的 `data-surface="paper"` 会恢复纸面角色。组件在任意表面自动换用当前 Token，不为深色另写一套类名。
+命令栏（`--dndl-header-`*）在两种表面下保持同一组近黑值，是方舟界面的标志性外壳。深色页面内的 `data-surface="paper"` 嵌套区块会恢复纸面令牌与环境背景。
 
-## 3. 色彩
+| 角色 | 纸面 | 终端 | 用法 |
+| --- | --- | --- | --- |
+| `--dndl-canvas` | `#f5f5f5` | `#0f0f10` | 页面底色 |
+| `--dndl-surface` | `#ffffff` | `#1a1b1c` | 面板、卡片、输入框 |
+| `--dndl-surface-sunken` | `#ebebeb` | `#141516` | 面板头、凹陷区域、禁用底 |
+| `--dndl-ink` | `#1d1f20` | `#f0f0f0` | 正文、标题 |
+| `--dndl-ink-secondary` | `#454647` | `#c9c9c9` | 次要正文 |
+| `--dndl-ink-muted` | `#626262` | `#8d8d8d` | 12px 辅助文字 |
+| `--dndl-line` | `#d9dbdc` | `#2f3133` | 1px 分隔线 |
+| `--dndl-accent` | `#0098dc` | `#18d1ff` | 色条、边线、大字强调 |
+| `--dndl-primary` | `#0075a9` | `#18d1ff` | 主按钮填充 |
+| `--dndl-on-primary` | `#ffffff` | `#000000` | 主按钮文字 |
+| `--dndl-link` | `#0072a8` | `#5ddcff` | 链接与小号强调文字 |
+| `--dndl-yellow` | `#ffd800` | `#ffd800` | 高亮填充、NEW 状态 |
+| `--dndl-success` | `#17764d` | `#4fd18f` | 成功文字与图元 |
+| `--dndl-warning` | `#8f5b00` | `#ffb340` | 警告文字与图元 |
+| `--dndl-danger` | `#c8102e` | `#ff5c5c` | 错误文字、删除文字 |
+| `--dndl-danger-fill` | `#c82a36` | `#c82a36` | 删除按钮填充 |
 
-- **纸面**：canvas `#f4f4f2`，surface/raised `#ffffff`，sunken `#e4e4e0`，ink `#161616`，secondary/muted `#5c5c5c`，line `#d9d9d6`，line-strong `#161616`。
-- **墨面**：canvas `#191919`，surface `#222222`，raised `#2a2a2a`，sunken `#2e2e2e`，ink `#ededed`，secondary/muted `#a3a3a3`，line `#353535`，line-strong `#ededed`。
-- **常量**：accent `#fffa00`，on-accent `#161616`，tri-a `#ff00f0`，tri-b `#fffa00`，tri-c `#00ffa2`，red-fill `#b3261e`，on-red `#ffffff`。
-- **命令栏**：`#161616` 背景、`#ededed` 文字、`#a3a3a3` 次文字、`#353535` 分割线，两种表面上都不变。
-- 语义角色 `success/warning/info` 在 4.0 中映射到墨色与黄色（软底为 sunken 或 accent），不另设绿/蓝/紫。状态必须同时有文字或形状，不能只靠颜色。
+规则：
+
+- 页面 CSS 不写十六进制、`rgb()` 或 `hsl()`。颜色一律引用语义 Token。品牌色块与色卡展示除外。
+- `#0098dc` 白字对比度为 3.22:1，不达 AA，只用于色条、边线、图标与 20px 以上强调字，不承载小号正文；需要白字填充时使用 `--dndl-primary`（5.10:1）。
+- `#8d8d8d` 在纸面上低于 4.5:1，只用于装饰性分隔或禁用内容；文本使用 `#626262` 或更深。
+- 状态色不单独承载信息：运行中、完成、警告、失败、排队必须同时有文字和方形状态点或形状。
 
 ## 4. 字体与排版
 
-三个字族，四个角色：
+三个字族，各司其职：
 
 | 角色 | 字族 | 用法 |
 | --- | --- | --- |
-| Display | Saira（可变宽度，125% 宽体）800 | 页面主标题、Wordmark、章节号、统计数字、编号 |
+| Display | Saira（可变宽度，标题 84%、标签 92%） | 拉丁标题、数字、Wordmark、编号、指标 |
 | Sans | Noto Sans SC | 中文标题、正文、控件、表格 |
-| Mono | IBM Plex Mono | 时间戳、编号、代码、元数据、label |
+| Mono | IBM Plex Mono | 时间戳、代码、指标标签、元数据、编号 |
 
-- 标题采用 Saira 宽体大写压住中文副标题：拉丁负责体量与结构，中文负责信息。中文标题用 700–800，不套用宽体拉伸。
-- Display 字号 `clamp(3rem, 8.6vw, 8rem)`，Title `clamp(2rem, 4vw, 2.5rem)`；正文 15px / 1.85，UI 行高 1.6，标题 1.25，展示 0.95。
-- 12px 是中文最小值；11px 只用于字距放大的拉丁或数字 label，且字距不小于 0.08em。
-- 正文行宽上限 `40em`。长文、表单、目录各自选择行宽，不把内容拉满整屏。
-- 编号、时间、指标使用等宽或 Display，tabular 对齐。
-- 眉标写作 `// NAME`（等宽大写 + 小号中英配对），不堆叠无意义的英文装饰。编号、字段名等英文只在真实充当标签时出现。
+不随系统分发官方游戏字体（Bender、Novecento）；Bender/Novecento 不在本仓库中。
 
-## 5. 几何
+- 大标题与页面标题用中文，字重 800–900，负字距 `-0.02em`，保持 1.05–1.15 行高。
+- 拉丁主标题使用 Saira 84% 宽度、800 字重；不要拉伸中文去模拟宽体。
+- 正文 15px、行高 1.7、行宽不超过 `40em`；辅助文字 12px、行高 1.5；10–11px 仅用于大写字距标签（字距不小于 `0.08em`）。
+- 时间、代码、编号使用等宽字体；表格中的数值右对齐并使用等宽数字。
+- 中文不小于 12px。不把正文整段改为大写或过宽字距。
+- 字号阶梯：11 / 12 / 13 / 14 / 15 / 16 / 18 / 20 / 22 / 24 / 26 / 32 / 40 / 48 / 56 / 64；语义字号 `--dndl-fs-display`、`--dndl-fs-title`、`--dndl-fs-section` 随视口收敛。
+- 文字类：`.dndl-display`、`.dndl-title`、`.dndl-h2`、`.dndl-h3`、`.dndl-h4`、`.dndl-body`、`.dndl-lede`、`.dndl-meta`、`.dndl-label`、`.dndl-kicker`、`.dndl-num`、`.dndl-mono`。
 
-- 默认圆角 0。任何卡片、输入框、面板、按钮不得改成圆角或胶囊。
-- 切角（`clip-path`）只用于按钮、分段选中项等可点对象，尺寸 7px（小）或 8px（中）。容器、面板、输入框保持直角。切角意味着可点，不可点的装饰不得切角。
-- 描边 1px，强调 2px；分割线是主要的结构手段：章节底线用墨色，列表行用浅线。
-- 三色条（品红/黄/薄荷，各 3px）只出现在页面顶边与详情标题下方，作为系统签名，不作为任意装饰。
-- 斜线纹（hatch）与等高线只作低对比背景，不能影响文字对比度。
-- 阴影为 `none`。层级由边框、墨色底与切角表达，不使用模糊投影、发光或玻璃亚克力。
+## 5. 几何、材质与装饰
+
+- 圆角：`--dndl-radius: 0px`。不使用圆角卡片、胶囊按钮或胶囊输入框。
+- 线：`1px` 细线用于分隔与面板边框；`2px` 用于选中态或强调顶部；`4px` 蓝色竖条用于区块标题与面板头左侧。
+- 选中角标：`10px` 左上三角，用于卡片选中态，不叠加阴影与放大。
+- 纹理：半调网点（`.dndl-halftone`）只用于小面积主视觉或命令栏背景，不铺满页面；网格（`.dndl-grid-bg`）只用于版面示意；警示斜纹只用于危险状态条，不作按钮背景。
+- 阴影为 `none`。不使用投影、内阴影、模糊、毛玻璃 `backdrop-filter`、发光、线性渐变或霓虹光晕。
+- 背景与前景关系由色块、细线、色条与留白承担，不靠叠层阴影。
 
 ## 6. 间距与布局
 
-- 间距只取 4px 倍数：`--dndl-space-1..13` = 4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 80, 96, 128。
-- 最大宽度 1440px；gutter 16px，宽屏 40px；topbar 高 56px；栏间距 20/32px。
-- 控件高度：32（小）/40（默认）/48（大）；触控目标不小于 44px。
-- 页面必须明确选择构图（见模板）：控制台、目录、表单、档案。不同产品与功能允许不同构图，但不得改变语法。
-- 禁止所有页面套同一个布局模板。列表、详情、表单、长文、仪表盘各自有合适的密度与主次关系。
+- 间距取 4px 的倍数：`--dndl-space-1..13` = 4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 80, 96, 128。
+- 容器最大宽度 1240px（宽版 1440px），两侧留白 24px（移动端 16px）。
+- 顶栏高 56px（移动端 52px）；侧栏固定宽 200px，900px 以下置于顶部或折叠。
+- 栅格 12 列，间距 24px；大屏 32px。
+- 控件高度：`24 / 30 / 36 / 44 / 48px`。触摸目标不小于 44px，小号控件仅用于密集表格与工具栏。
+- 表格与其他宽内容在窄屏下由容器横向滚动，不压窄列导致文字竖排。
+- 版式类：`.dndl-container`、`.dndl-split`、`.dndl-grid--2/3/4`、`.dndl-section`、`.dndl-stack`、`.dndl-rule`。
 
-## 7. 组件清单
+## 7. 动效
 
-基础组件位于 `dndl.css`，全部为原生 CSS 与渐进增强 JS，不依赖框架。
+- 时长：`80ms` 即时（按下、切换、复选框）、`150ms` 快速（悬停、焦点、按钮反馈）、`250ms` 标准（展开、浮层、抽屉）、`400ms` 较慢（页面级状态切换）。
+- 缓动：`--dndl-ease` 用于一般状态，`--dndl-ease-out` 用于入场，`--dndl-ease-in` 用于离场，`--dndl-ease-sharp` 用于吸附与切换。不使用回弹与弹跳曲线。
+- 动效只解释状态：悬停、展开、切换、校验、加载。不加入场装饰动画、视差、无限闪烁或滚动劫持。
+- 在 `prefers-reduced-motion: reduce` 下，过渡与位移动画归零，内容立即可见，加载状态仍保留文字说明。
+- 无限循环只允许加载指示器（方框旋转），并必须带可读标签或 `aria-label`。
 
-- 按钮：`.dndl-btn` 默认、`.dndl-btn--primary`、`--signal`、`--outline`、`--ghost`、`--danger`；尺寸 `--sm`/默认/`--lg`；图标按钮 `--icon` 必须有 `aria-label`。一个视图只保留一个主要操作。
-- 表单：`.dndl-field`、`.dndl-input`、`.dndl-select`、`.dndl-textarea`、`.dndl-input-group`、`.dndl-check`、`.dndl-radio`、`.dndl-choice`、`.dndl-switch`、`.dndl-seg`、`.dndl-searchbar`。标签在上，帮助文字在下，错误信息替换帮助并配图标与 `aria-invalid="true"`。
-- 布局与结构：`.dndl-container`、`.dndl-section`、`.dndl-page-head`、`.dndl-section-head`、`.dndl-topbar`、`.dndl-footer`、`.dndl-doc-nav`、`.dndl-rail`。
-- 展示：`.dndl-panel`（`--cut`/`--plain`/`--accent-top`/`--selected`）、`.dndl-card`、`.dndl-stat`、`.dndl-table`、`.dndl-kv`、`.dndl-tag`、`.dndl-status`、`.dndl-progress`、`.dndl-code`、`.dndl-log`、`.dndl-timeline`、`.dndl-note`。
-- 导航与反馈：`.dndl-tabs`、`.dndl-accordion`、`.dndl-pagination`、`.dndl-empty`、`.dndl-skeleton`、`.dndl-dialog`、`.dndl-drawer`、`.dndl-menu`、`.dndl-toast`、`.dndl-tooltip`。
-- 图标：`assets/icons.svg`，40 个 24 视口线性图标，`stroke: currentColor`，1.75 描边，方形端点。只用于功能性控件与状态，不用于标题装饰。
-- 运行时的数据钩子：`data-dndl-dialog-open`、`data-dndl-dialog-close`、`data-dndl-tabs`、`data-dndl-seg`、`data-dndl-menu-toggle`、`data-dndl-copy`、`data-filter-item`/`data-filter-cat`、`data-dndl-filter`、`data-dndl-toast`、`data-dndl-refresh`、`data-dndl-demo-form`、`data-dndl-review`。页面关闭 JS 后仍必须可读、可操作。
+## 8. 组件清单
 
-## 8. 动效
+| 组件 | 类名 | 要点 |
+| --- | --- | --- |
+| 命令顶栏 | `.dndl-topbar` | 近黑背景、白色品牌标、激活项 3px 蓝色底边、右侧版本与菜单 |
+| 侧栏 | `.dndl-rail` | 200px；当前项浅蓝底 + 蓝字 + 左色条 |
+| 文档目录 | `.dndl-doc-nav` / `.doc-nav` | 滚动跟踪 `aria-current="true"` |
+| 页脚 | `.dndl-footer` | 近黑底、三列链接、底部元信息 |
+| 按钮 | `.dndl-btn--primary / --dark / --yellow / --outline / --ghost / --danger / --link` | 直角；主操作每个视图最多一个；图标按钮必须带 `aria-label`；危险按钮红色填充 |
+| 尺寸 | `--xs / --sm / --lg / --xl / --icon / --block` | 24 / 30 / 44 / 48px |
+| 表单 | `.dndl-field`、`.dndl-input`、`.dndl-select`、`.dndl-textarea`、`.dndl-input-group` | 标签在上、帮助文字在下、错误替换帮助并配 `aria-invalid`；使用原生校验 |
+| 选择 | `.dndl-choice`、`.dndl-switch`、`.dndl-seg`、`.dndl-search` | 方形复选与开关；分段控件按下态为主蓝底 |
+| 面板 | `.dndl-panel`、`--accent`、`--selected`、`--plain` | 1px 边、头部浅灰底、左 4px 蓝条；`[data-surface="ink"]` 自动换暗色 |
+| 卡片 | `.dndl-card`、`--link`、`--selected` | 只用于并列可点击入口；选中为左上角标 + 边线，不用阴影 |
+| 入口宫格 | `.dndl-tile-grid`、`.dndl-tile` | 白色方块，图标在上、文字在下，1px 边线 |
+| 表格 | `.dndl-table-wrap`、`.dndl-table`、`--striped` | 细线分隔、表头浅灰、选中行浅蓝 + 左条；数字右对齐 |
+| 键值表 | `.dndl-kv`、`.dndl-kv--bordered` | 左侧字段、右值；用于单个对象 |
+| 标记 | `.dndl-tag`、`.dndl-badge`、`.dndl-status` | 状态同时用文字 + 方形点；`--new` 为黄底。
+| 指标 | `.dndl-stat-grid`、`.dndl-stat` | 2px 蓝色顶线、大号数字、单位与变化值 |
+| 时间线 | `.dndl-timeline` | 蓝色方形节点、标题、时间、描述 |
+| 日志 | `.dndl-log` | 暗底等宽，INFO / OK / WARN / ERROR 带文字级别 |
+| 进度 | `.dndl-progress`、`--success`、`--warning`、`--danger` | 6px 高，同时给出文字状态，不只靠颜色 |
+| 加载 | `.dndl-spinner`、`.dndl-skeleton` | 方框旋转与骨架屏；骨架保留原布局 |
+| 空状态 | `.dndl-empty` | 说明为什么为空与下一步，配一个可执行操作 |
+| 标签页 | `.dndl-tabs`、`.dndl-tab`、`.dndl-tabpanel` | 2px 蓝色底线，方向键 / Home / End 切换 |
+| 折叠 | `.dndl-accordion` | 原生 `details/summary`，默认只展开第一项 |
+| 分页 | `.dndl-pagination` | 方按钮，当前页主蓝底、白字；箭头图标 16px |
+| 代码块 | `.dndl-code`、`.dndl-code__head` | 暗底等宽，带复制按钮；横向滚动不换行 |
+| 提示条 | `.dndl-note`、`--info/--success/--warning/--danger/--neutral` | 左侧 4px 色条 + 图标 + 文字 |
+| 对话框 | `dialog.dndl-dialog` | 原生 `<dialog>`；标题、正文、操作脚；Esc 关闭并归还焦点 |
+| 抽屉 | `dialog.dndl-drawer` | 移动端导航；Esc 关闭并归还焦点 |
+| 菜单 | `.dndl-menu-wrap`、`.dndl-menu` | 方向键移动、Esc 关闭并归还焦点 |
+| 轻提示 | `.dndl-toasts` / `.dndl-toast` | JS 生成；类型 success / error / warning |
+| 提示气泡 | `.dndl-tooltip` | 悬停或聚焦显示，不承载唯一关键信息 |
+| 图标 | `assets/icons.svg` | 40 个 24px 视口线性图标，1.75 描边、方形端点、继承 `currentColor` |
 
-- 短促、机械、无回弹：100ms（瞬时反馈）/200ms（悬停、聚焦、擦入）/280ms（面板、状态变化）/320ms（覆盖层进入）/360ms（较大位移）。
-- 缓动：`--dndl-ease-out`、`--dndl-ease-mech`、`--dndl-ease-snap`。禁止弹簧、回弹与弹性缩放。
-- 只做解释状态的动效：悬停擦入、展开、切换、校验反馈、加载指示。禁止装饰性循环动画、滚动劫持与全页视差。
-- `prefers-reduced-motion: reduce` 下位移与过渡归零，加载指示退化为静态或低频提示。
+## 9. 交互契约（js/dndl.js）
 
-## 9. 无障碍
+脚本无依赖，加载即初始化；页面不需要写内联脚本。
 
-- 焦点必须可见：2px 实线 `--dndl-focus`，偏移 2px，在深色表面自动变黄。
-- Dialog、抽屉、菜单支持 Esc 关闭并把焦点还给触发元素；点击遮罩关闭。
-- 所有图标按钮有 `aria-label`；装饰性 SVG 有 `aria-hidden="true"` 与 `focusable="false"`。
-- 状态不能只靠颜色。对比度：正文 ≥ 4.5:1，大字 ≥ 3:1。
-- 语义结构：一个页面一个 `h1`；导航链接当前项用 `aria-current="page"`；表单 label 与控件通过 `for/id` 关联。
+| 钩子 | 行为 |
+| --- | --- |
+| `data-dndl-dialog-open="#id"` / `data-dndl-dialog-close` | 打开 / 关闭对话框，记录并归还触发元素焦点，背景点击关闭 |
+| `data-dndl-drawer-open="#id"` | 打开抽屉导航 |
+| `data-dndl-menu-toggle="menu-id"` | 打开菜单并聚焦首项，支持方向键、Home / End、Esc、点击外部关闭 |
+| `data-dndl-tabs` | 标签页 `role="tab"`，方向键 / Home / End 切换，并隐藏非激活面板 |
+| `data-dndl-seg` | 分段控件 `aria-pressed` 切换并派发 `dndl:segment` 事件 |
+| `data-dndl-copy="#selector"` | 复制目标文本，失败时回退 `execCommand`，触发轻提示 |
+| `input[data-dndl-filter="#scope"]` | 按 `data-filter-text` 与 `data-cat` 实时筛选 `[data-filter-item]`，更新计数与空状态 |
+| `[data-filter-cat]` | 分类按钮，`aria-pressed` 状态 |
+| `[data-dndl-doc-nav]` | 滚动跟踪，维护 `aria-current="true"` |
+| `[data-dndl-refresh]` | 加载态 700ms 后给出本地演示提示 |
+| `[data-dndl-toast]` | 触发轻提示；`data-toast-type` 指定类型 |
+| `form[data-dndl-demo-form]` | 原生校验通过后给出本地演示提示，不清空填写内容 |
+| `form[data-dndl-review="#summary"]` | 输入时把 `[data-review-field]` 同步到摘要，并切换 `aria-invalid` 与错误文字显隐 |
 
-## 10. 验收
+## 10. 四种页面构图
 
-一个页面或组件完成前必须逐项确认：
+| 模板 | 文件 | 构图 |
+| --- | --- | --- |
+| 控制台 | `template-console.html` | 深色命令页头、顶部指标条、左侧任务队列与右负载/活动栏；用于持续操作与监控 |
+| 目录 | `template-catalog.html` | 页头文档信息、左侧类别栏、搜索与计数、纵向条目索引；用于检索与筛选 |
+| 表单 | `template-form.html` | 页头、分段表单主列、右侧实时摘要；用于录入与校验 |
+| 档案 | `template-archive.html` | 页头元信息、居中长文栏、右侧目录与版本信息；用于发布说明、研究与长文 |
 
-1. 真实构建/运行后可打开，控制台无错误，无 404。
-2. 1440px 与 390px 视口无横向溢出，无内容被固定宽高裁切。
-3. 字体加载成功（Saira、Noto Sans SC、IBM Plex Mono）。
-4. 主操作唯一；切角只出现在可点对象；无圆角、渐变、发光、模糊阴影。
-5. 页面样式无十六进制颜色；间距为 4 的倍数 Token。
-6. 键盘走查：Tab 顺序、焦点可见、Esc 关闭浮层并归还焦点、方向键可切换菜单和标签页。
-7. 空、错、加载状态与正常态使用同一布局，不跳版。
-8. 中文 12px 下限；标签可读；无未标注的演示数据。
-9. 截图留存并实际查看，不能只凭构建通过判定视觉完成。
-10. 不修改业务逻辑、数据、权限与 API 兼容性。
+同一设计语言下不同产品按真实功能选择构图，不把每个页面套成同一模板。模板文件与 `template.css` 只作参考，产品写自有前缀的页面样式。
 
-## 11. 不使用
+## 11. 文案规则
 
-- 不使用游戏解包素材、官方商标、官方字体二进制或受限资源。Saira 来自 SIL OFL 1.1，Noto Sans SC 与 IBM Plex Mono 来自 SIL OFL / Apache 2.0。
-- 不使用 `endfield-ui-skill` 的代码或模板（PolyForm Noncommercial 1.0.0）。只参考其方法并在本仓库重写。
-- 不使用卡片堆叠仪表盘、无意义渐变、大圆角、发光、营销式首页、装饰性英文眉标与空泛宣传文案。
+- 文案自然、准确、简短，有明确信息价值。产品名、真实字段名、版本号与日期保留。
+- 删除空泛宣传词（赋能、驱动、重塑、革新、打造、引领）、空泛体验词（沉浸式、无缝、智能化）、无依据修饰（一站式、全方位、下一代、革命性）与三段式排比。
+- 删除为每个页面强行添加的解释性副标题、无信息欢迎语、过度热情提示、重复界面已有信息的文字。
+- 删除无意义的英文标签、缩写、编号与装饰性文字。编号只在真实用于排序、指针或版本标识时出现。
+- 不虚构系统状态、统计数据、功能名称、更新时间与技术能力。演示数据必须标注“演示数据”或“本地演示”。
+- 不为了“明日方舟风格”把正常功能改写成罗德岛、泰拉、博士、干员等世界观术语。
+- 错误信息说明原因与下一步；空状态说明为什么为空与可以做什么。
+
+## 12. 无障碍
+
+- 焦点环 2px，偏移 2px，`:focus-visible` 可见；不要在输入框与按钮上移除焦点样式。
+- 对话框、抽屉与菜单打开时限制焦点，Esc 关闭并把焦点归还触发元素。
+- 状态不只靠颜色；图标按钮必须有 `aria-label`；装饰图标 `aria-hidden="true"`。
+- 对比度按 WCAG 2.1 AA 检查：正文 4.5:1，大号文字 3:1，非文本控件 3:1。主要组合实测：正文 `#1d1f20` / `#ffffff` 16.55:1；次文字 `#454647` / `#f5f5f5` 8.68:1；辅助文字 `#626262` / `#ffffff` 6.10:1；主按钮白字 / `#0075a9` 5.10:1；终端主按钮黑字 / `#18d1ff` 11.60:1；终端正文 `#f0f0f0` / `#1a1b1c` 15.14:1。
+- 支持 `prefers-reduced-motion`；减少动效时位移与过渡归零，加载保留文字说明。
+- 中文不小于 12px；正文行宽不超过 40em。
+
+## 13. 验收
+
+每次交付前运行：
+
+```bash
+node tools/export-tokens.mjs   # tokens.css → tokens.json / Qt / Unity
+node tools/verify.mjs          # 令牌一致、页面 CSS 纪律、引用存在
+node tools/serve.mjs 4321      # 本地静态服务
+```
+
+并进行真实浏览器检查与截图：
+
+1. 1440×900 与 390×844 两个视口，8 个文档/模板页面无横向溢出（可滚动代码块与表格容器除外）、无控制台错误、无 404、字体加载成功。
+2. 交互走查：对话框与抽屉 Esc 关闭并归还焦点、菜单方向键与 Esc、标签页方向键、分段控件、复制提示、目录筛选与空状态、表单摘要与校验、刷新演示、目录滚动跟踪。
+3. 对照 `template-*.html` 与截图检查层级、构图、留白与状态反馈是否属于同一语言，而不是只看构建成功。
+
+## 14. 不做什么
+
+- 不把风格理解为黑白灰配色加工业装饰、斜切角、大量边框、编号或无意义英文。
+- 不为风格破坏产品可用性；不为了统一让所有页面共用同一布局模板。
+- 不引入框架、CDN、跟踪脚本或网络数据。
+- 不复制游戏解包素材、官方商标、官方字体或非商业许可项目的代码与模板。
+- 不在页面 CSS 中写十六进制颜色、非令牌圆角、阴影、渐变或 `!important`。
+- 不修改已排除项目（天童爱丽丝生日会、Mizuki 博客）及其专属资源。

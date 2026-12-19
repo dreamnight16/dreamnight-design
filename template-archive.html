@@ -3,120 +3,111 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>档案模板 · DNDL 4.0</title>
-  <meta name="description" content="DNDL 4.0 档案模板：墨面封面、宽体大标题、元数据、长文正文与页边注。">
+  <title>DNDL 4.0 发布说明 · 档案模板</title>
+  <meta name="description" content="DNDL 4.0 设计语言重构发布说明：变更、固定层边界、迁移规则与已知限制。">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="tokens.css">
   <link rel="stylesheet" href="dndl.css">
-  <link rel="stylesheet" href="docs.css">
   <link rel="stylesheet" href="template.css">
   <script src="js/dndl.js" defer></script>
 </head>
 <body>
+<a class="dndl-skip-link" href="#main">跳到主要内容</a>
 <header class="dndl-topbar" data-surface="ink">
-  <a class="dndl-brand" href="index.html" aria-label="DNDL 4.0 首页">
-    <svg class="dndl-brand__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="1" y="1" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2"></rect><path d="M7 25 19 7h6L13 25H7Z" fill="var(--dndl-signal-fill)"></path><rect x="24" y="21" width="4" height="4" fill="currentColor"></rect></svg>
-    <span class="dndl-brand__name">DNDL<sup>4.0</sup></span>
-    <span class="dndl-brand__sub">Tactical Archive</span>
-  </a>
-  <nav class="dndl-nav" aria-label="主导航">
-    <a class="dndl-nav__link" href="index.html">概览</a>
-    <a class="dndl-nav__link" href="foundations.html">基础</a>
-    <a class="dndl-nav__link" href="components.html">组件</a>
-    <a class="dndl-nav__link" href="templates.html" aria-current="page">模板</a>
-  </nav>
-  <div class="dndl-topbar__tools">
-    <span class="dndl-topbar__rev">Rev 4.0 · Alpha</span>
-    <button class="dndl-btn dndl-btn--icon dndl-btn--ghost dndl-btn--sm dndl-nav-toggle" type="button" data-dndl-drawer-open="#mobile-menu" aria-label="打开导航菜单">
-      <svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-menu"></use></svg>
-    </button>
+  <div class="dndl-container dndl-container--wide dndl-topbar__inner">
+    <a class="dndl-brand" href="index.html" aria-label="DNDL 4.0 首页">
+      <svg class="dndl-brand__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="1" y="1" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2"/><rect x="6" y="6" width="5" height="20" fill="var(--dndl-header-blue)"/><rect x="15" y="6" width="11" height="5" fill="currentColor"/><rect x="15" y="15" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+      <span class="dndl-brand__name">DNDL<sup>4.0</sup></span>
+      <span class="dndl-brand__sub">DreamNight Design Language</span>
+    </a>
+    <nav class="dndl-nav" aria-label="主导航">
+      <a class="dndl-nav__link" href="index.html">概览</a>
+      <a class="dndl-nav__link" href="foundations.html">基础</a>
+      <a class="dndl-nav__link" href="components.html">组件</a>
+      <a class="dndl-nav__link" href="templates.html" aria-current="page">模板</a>
+    </nav>
+    <div class="dndl-topbar__tools">
+      <span class="dndl-topbar__rev">4.0.0-alpha.1</span>
+      <button class="dndl-btn dndl-btn--icon dndl-btn--sm dndl-nav-toggle" type="button" data-dndl-drawer-open="#mobile-menu" aria-label="打开导航菜单"><svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-menu"></use></svg></button>
+    </div>
   </div>
 </header>
 <dialog class="dndl-drawer" id="mobile-menu" aria-label="导航菜单">
   <div class="dndl-drawer__head">
     <span class="dndl-brand__name">DNDL<sup>4.0</sup></span>
-    <button class="dndl-btn dndl-btn--icon dndl-btn--ghost dndl-btn--sm" type="button" data-dndl-dialog-close aria-label="关闭导航菜单">
-      <svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-close"></use></svg>
-    </button>
+    <button class="dndl-btn dndl-btn--icon dndl-btn--sm" type="button" data-dndl-dialog-close aria-label="关闭导航菜单"><svg aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-close"></use></svg></button>
   </div>
   <nav class="dndl-drawer__nav" aria-label="移动端导航">
     <a href="index.html">概览</a>
     <a href="foundations.html">基础</a>
     <a href="components.html">组件</a>
     <a href="templates.html" aria-current="page">模板</a>
+    <a href="templates.html#templates">页面模板</a>
   </nav>
-  <div class="dndl-drawer__foot">DNDL 4.0 · Tactical Archive</div>
+  <div class="dndl-drawer__foot">DNDL 4.0 · 2026-12-19</div>
 </dialog>
-
 <main id="main">
-  <div class="dndl-tri" aria-hidden="true"><span></span><span></span><span></span></div>
-  <section class="tpl-archive-cover" data-surface="ink">
-    <div class="dndl-container">
-      <div class="tpl-archive-cover__meta">
-        <span>Archive 04</span>
-        <span>Rev <b>4.0.0-alpha.1</b></span>
-        <span>2026-12-19</span>
-        <span>MIT</span>
+  <header class="tpl-article-head">
+    <div class="tpl-wrap">
+      <div class="tpl-article-head__meta">
+        <span>ARCHIVE 04</span><span>REV 4.0.0-ALPHA.1</span><span>2026-12-19</span><span>MIT</span>
       </div>
-      <h1 class="tpl-archive-cover__title">DNDL 4.0<span>设计语言重构 · 发布说明</span></h1>
+      <h1 class="tpl-article-head__title">DNDL 4.0</h1>
+      <p class="tpl-article-head__sub">设计语言重构 · 发布说明</p>
     </div>
-  </section>
+  </header>
 
-  <div class="dndl-container dndl-section">
-    <div class="tpl-archive-layout">
-      <article class="tpl-article">
-        <p>DNDL 4.0 以《明日方舟：终末地》的工业视觉语言为主干重建。DNDL 2.0 与 3.0 不再作为继承基础，旧规范归档到 <code>archive/dndl-3.0/</code>，只供查阅历史决策。</p>
+  <div class="tpl-wrap tpl-article-layout">
+    <article class="tpl-article">
+      <p class="tpl-article__lead">DNDL 4.0 以《明日方舟》本体的界面语言为唯一基准重建。DNDL 2.0 与 3.0 不再作为继承基础，旧规范归档到 <a href="archive/dndl-3.0/README.md">archive/dndl-3.0/</a>，只供查阅历史决策。</p>
 
-        <h2 id="what">这次改了什么</h2>
-        <p>旧版的双表面、纸墨配色与组件结构被完整替换。新版本只有一套语法：纸面承载阅读与表单，墨面承载命令栏、封面与页头；黄色只作填充，不作正文色与渐变。</p>
-        <ul>
-          <li>色彩：纸面 <code>#f4f4f2</code>、墨面 <code>#191919</code>，信号色统一为 <code>#fffa00</code>，只用于按钮填充与选中块。</li>
-          <li>字体：Saira 宽体承担标题与编号，Noto Sans SC 承担中文正文，IBM Plex Mono 承担时间戳、代码与技术信息。</li>
-          <li>几何：默认直角；切角只留给可点击、可操作的对象。页顶与详情标题下允许一条三色条。</li>
-          <li>动效：短促、机械、无回弹。悬停、展开、切换、校验各有固定时长，减弱动效偏好下退化为即时切换。</li>
-        </ul>
+      <h2 id="changes">这次改了什么</h2>
+      <p>旧版的视觉方向、组件实现与构建方式整体替换。新版本保留两套表面：纸面用于阅读、目录与表单，终端用于命令栏、封面与强调区块。两套表面共用同一组语义角色，不是两套独立主题。</p>
+      <ul>
+        <li><strong>色彩</strong>：纸面底色 <code>#f5f5f5</code>，面板 <code>#ffffff</code>，正文 <code>#1d1f20</code>；终端底色 <code>#0f0f10</code>，面板 <code>#1a1b1c</code>，正文 <code>#f0f0f0</code>。强调蓝 <code>#0098dc</code>（终端 <code>#18d1ff</code>），信号黄 <code>#ffd800</code> 只作填充，红色只给删除与错误。</li>
+        <li><strong>字体</strong>：Noto Sans SC 承担标题与正文，Saira 以 84% 宽度承担拉丁标题与编号，IBM Plex Mono 承担时间戳与代码。官方字体 Bender、Novecento 不随系统分发。</li>
+        <li><strong>几何</strong>：默认直角，圆角为 0；不使用切角、斜带或荧光描边。区分对象依靠 4px 色条、1px 细线与 2px 顶线。</li>
+        <li><strong>动效</strong>：短促、线性、无回弹；在 <code>prefers-reduced-motion</code> 下退化为即时切换。</li>
+      </ul>
 
-        <h2 id="boundary">固定层边界</h2>
-        <p>固定层由 <code>tokens.css</code>、<code>dndl.css</code>、<code>js/dndl.js</code>、<code>assets/</code> 组成，消费方整目录复制，不手改数值。页面只写自有前缀的布局类，并使用语义 Token，不写十六进制颜色。</p>
+      <h2 id="boundary">固定层边界</h2>
+      <p>固定层由 <code>tokens.css</code>、<code>dndl.css</code>、<code>js/dndl.js</code> 与 <code>assets/</code> 组成。消费方整目录复制固定层，不手改其中数值；页面只写自有前缀的布局类，颜色、间距、字号全部引用语义 Token，页面样式不写十六进制颜色。</p>
 
-        <h2 id="migration">迁移规则</h2>
-        <table>
-          <thead><tr><th>项目</th><th>状态</th><th>说明</th></tr></thead>
+      <h2 id="migration">迁移规则</h2>
+      <div class="dndl-table-wrap">
+        <table class="dndl-table">
+          <caption class="dndl-sr-only">DNDL 4.0 迁移规则</caption>
+          <thead><tr><th>项目</th><th>动作</th><th>说明</th></tr></thead>
           <tbody>
-            <tr><td>tokens.css</td><td>替换</td><td>变量名保留，数值与语义全部重写</td></tr>
-            <tr><td>dndl.css</td><td>替换</td><td>组件实现重写，类名保持兼容</td></tr>
-            <tr><td>js/dndl.js</td><td>替换</td><td>交互 API 不变，新增筛选与演示表单支持</td></tr>
-            <tr><td>页面样式</td><td>重写</td><td>去掉旧版装饰，按新构图组织页面</td></tr>
+            <tr><td><code>tokens.css</code></td><td>替换</td><td>改为方舟语义令牌，不保留旧值。</td></tr>
+            <tr><td><code>dndl.css</code></td><td>替换</td><td>组件实现重写，类名统一为 <code>dndl-*</code>。</td></tr>
+            <tr><td><code>js/dndl.js</code></td><td>替换</td><td>保留交互 API，新增筛选、表单摘要与提示。</td></tr>
+            <tr><td>页面样式</td><td>重写</td><td>去掉旧版装饰与多主题，按四种构图组织页面。</td></tr>
           </tbody>
         </table>
+      </div>
 
-        <h2 id="limits">已知限制</h2>
-        <p>当前版本为 alpha.1。没有引入构建工具，全部页面是静态 HTML 加原生 CSS 与 JavaScript；图标为自绘线性图标，不包含游戏素材或官方字体。外部参考仓仅作研究与规则对照，代码没有直接拷入。</p>
-        <p>发现视觉或可用性问题时，直接修改固定层与页面，并更新本档案与 <code>CHANGELOG.md</code>。</p>
-      </article>
+      <h2 id="limits">已知限制</h2>
+      <p>当前版本为 alpha.1。系统没有构建工具，直接使用静态 HTML、原生 CSS 与 JavaScript。图标为自绘线性图标，不含游戏素材或官方字体。</p>
+      <p>固定层依据 PRTS Design 等 MIT 许可的参考实现重新编写，未直接复制游戏资源。发现视觉或可用性问题时，直接修改固定层与页面，并更新本档案与 <a href="CHANGELOG.md">CHANGELOG.md</a>。</p>
+    </article>
 
-      <aside class="tpl-margin" aria-label="页边注">
-        <div class="tpl-margin__block">
-          <h2>目录</h2>
-          <p><a href="#what">这次改了什么</a></p>
-          <p><a href="#boundary">固定层边界</a></p>
-          <p><a href="#migration">迁移规则</a></p>
-          <p><a href="#limits">已知限制</a></p>
+    <aside class="tpl-article-aside" aria-label="文档信息">
+      <nav class="tpl-toc" aria-label="本页目录">
+        <div class="tpl-toc__title">目录</div>
+        <div class="tpl-toc__list">
+          <a href="#changes">这次改了什么</a>
+          <a href="#boundary">固定层边界</a>
+          <a href="#migration">迁移规则</a>
+          <a href="#limits">已知限制</a>
         </div>
-        <div class="tpl-margin__block">
-          <h2>版本</h2>
-          <p>4.0.0-alpha.1<br>2026-12-19</p>
-        </div>
-        <div class="tpl-margin__block">
-          <h2>责任</h2>
-          <p>DreamNight 设计系统维护者。修改固定层前先在测试页验证。</p>
-        </div>
-        <div class="tpl-margin__block">
-          <h2>许可</h2>
-          <p>MIT。不包含游戏解包素材、官方商标或受限资源。</p>
-        </div>
-      </aside>
-    </div>
+      </nav>
+      <dl class="tpl-aside-meta">
+        <div><dt>版本</dt><dd>4.0.0-alpha.1<br>2026-12-19</dd></div>
+        <div><dt>责任</dt><dd>DreamNight 设计系统维护者。修改固定层前先在测试页验证。</dd></div>
+        <div><dt>许可</dt><dd>MIT。不包含游戏解包素材、官方商标或受限资源。</dd></div>
+      </dl>
+    </aside>
   </div>
 </main>
 <footer class="dndl-footer" data-surface="ink">
@@ -124,11 +115,10 @@
     <div class="dndl-footer__grid">
       <div>
         <div class="dndl-footer__title">DNDL 4.0</div>
-        <p class="dndl-small">以《明日方舟：终末地》工业视觉语言为主干的通用软件设计系统。一套语法，纸面与墨面两种表面。</p>
-        <p class="dndl-label">DreamNight Design Language</p>
+        <p class="dndl-footer__desc">以《明日方舟》本体界面语言为基准的通用软件设计系统。纸面与终端两种模式，共用一套语法、组件与验收规则。</p>
       </div>
       <div>
-        <div class="dndl-label">系统</div>
+        <div class="dndl-footer__title">系统</div>
         <div class="dndl-footer__links">
           <a href="foundations.html">视觉基础</a>
           <a href="components.html">组件库</a>
@@ -137,23 +127,21 @@
         </div>
       </div>
       <div>
-        <div class="dndl-label">规范与资源</div>
+        <div class="dndl-footer__title">规范与资源</div>
         <div class="dndl-footer__links">
           <a href="SPEC.md">设计规范 SPEC</a>
-          <a href="SKILL.md">AI Agent Skill</a>
+          <a href="SKILL.md">AI Agent 接入 Skill</a>
           <a href="THIRD-PARTY.md">研究来源与许可</a>
           <a href="CHANGELOG.md">版本记录</a>
         </div>
       </div>
     </div>
-    <div class="dndl-footer__bottom">
+    <div class="dndl-footer__bar">
       <span>DNDL 4.0 · 2026-12-19</span>
       <span>MIT · 不含游戏素材与商标</span>
-      <span>Documentation built from the live pages</span>
+      <span>DreamNight · 2026</span>
     </div>
   </div>
 </footer>
 </body>
 </html>
-
-
