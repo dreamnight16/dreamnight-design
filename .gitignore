@@ -14,3 +14,6 @@ screenshots/_raw/
 tools/.cache/
 dist/qt/*.exe
 examples/*.exe
+
+.vercel
+.env*
